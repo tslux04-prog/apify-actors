@@ -36,7 +36,12 @@ async function fetchDetails(serviceKey, noticeNumber) {
         return null;
     }
     const { header, items } = extractPage(json);
-    if (!detailsLogged && !items.length) log.info(`Detail API empty answer: ${text.slice(0, 400)}`);
+    const gatewayError = json.OpenAPI_ServiceResponse?.cmmMsgHeader;
+    if (gatewayError) {
+        log.warning(`Detail API refused: ${gatewayError.errMsg} (${gatewayError.returnAuthMsg}). Continuing without prices.`);
+        detailsAvailable = false;
+        return null;
+    }
     if (header.resultCode && !['00', '0', '000'].includes(String(header.resultCode))) {
         log.warning(`Detail API error ${header.resultCode}: ${header.resultMsg}. Continuing without prices.`);
         detailsAvailable = false;
