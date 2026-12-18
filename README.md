@@ -5,3 +5,4 @@ Each folder is one Apify actor. In Apify, link the actor to this repository with
 
 - `korea-onbid-public-auctions` – Onbid public auction notices
 - `korea-onbid-bid-results` – Onbid public auction results
+- `korea-onbid-property-listings` – Onbid real estate currently for sale

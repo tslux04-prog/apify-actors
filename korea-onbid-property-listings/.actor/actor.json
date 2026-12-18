@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-onbid-property-listings",
+  "title": "Korea Public Auction Properties for Sale (Onbid / KAMCO)",
+  "description": "Real estate currently offered at South Korean government and trust public auctions (KAMCO Onbid), via the official open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}
