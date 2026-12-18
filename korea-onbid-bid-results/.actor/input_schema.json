@@ -119,6 +119,12 @@
       "minimum": 1,
       "maximum": 5000,
       "default": 100
+    },
+    "includePrices": {
+      "title": "Include prices",
+      "type": "boolean",
+      "description": "Add winning price, appraisal value, minimum bid and bidder count for each notice (one extra API call per notice).",
+      "default": true
     }
   }
 }

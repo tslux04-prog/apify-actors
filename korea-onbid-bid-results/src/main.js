@@ -17,6 +17,38 @@ const BID_METHOD = { internet: '0001', onsite: '0002' };
 const DISPOSAL_METHOD = { sale: '0001', lease: '0002' };
 const PAGE_SIZE = 100;
 
+// 한국자산관리공사_차세대 온비드 공고 입찰결과상세 조회서비스 (data.go.kr 15157258): prices per notice.
+const DETAIL_ENDPOINT = process.env.ONBID_RESULT_DETAIL_ENDPOINT
+    || 'https://apis.data.go.kr/B010003/OnbidPbancBidRsltDtlSrvc2/getPbancBidRsltDtl2';
+let detailsAvailable = true;
+
+// Fetch the bid result details (winning price, appraisal, minimum bid, bidders) of one notice.
+// Returns null when the detail API is not available, so the list still works without it.
+async function fetchDetails(serviceKey, noticeNumber) {
+    if (!detailsAvailable || !noticeNumber) return null;
+    const params = new URLSearchParams({ serviceKey, resultType: 'json', pageNo: '1', numOfRows: '100', pbancMngNo: noticeNumber });
+    const res = await fetch(`${DETAIL_ENDPOINT}?${params}`, { headers: { Accept: 'application/json' } });
+    const text = await res.text();
+    let json;
+    try { json = JSON.parse(text); } catch {
+        log.warning(`Detail API unavailable (HTTP ${res.status}): ${text.slice(0, 200)}. Continuing without prices.`);
+        detailsAvailable = false;
+        return null;
+    }
+    const { header, items } = extractPage(json);
+    if (header.resultCode && !['00', '0', '000'].includes(String(header.resultCode))) {
+        log.warning(`Detail API error ${header.resultCode}: ${header.resultMsg}. Continuing without prices.`);
+        detailsAvailable = false;
+        return null;
+    }
+    if (!detailsLogged && items[0]) {
+        detailsLogged = true;
+        log.info(`Detail API field names: ${Object.keys(items[0]).map((k) => JSON.stringify(k)).join(', ')}`);
+    }
+    return items;
+}
+let detailsLogged = false;
+
 // Today in Korea time as YYYY-MM-DD.
 function todayKst() {
     return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -166,6 +198,9 @@ for (let page = 1; pushed < maxItems; page++) {
     if (page === 1) log.info(`API field names: ${Object.keys(items[0]).map((k) => JSON.stringify(k)).join(', ')}`);
 
     const batch = items.slice(0, maxItems - pushed).map((item) => normalize(item, propertyType));
+    if (input.includePrices !== false) {
+        for (const row of batch) row.bidResults = await fetchDetails(serviceKey, row.noticeNumber);
+    }
     await Actor.pushData(batch);
     pushed += batch.length;
     log.info(`Page ${page}: saved ${batch.length} results (total ${pushed} of ${totalCount})`);
