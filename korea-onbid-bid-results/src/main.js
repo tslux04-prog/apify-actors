@@ -60,7 +60,7 @@ const DISPOSAL_EN = { '0001': 'sale', '0002': 'lease' };
 // Field names from the API can differ in case or underscores, so match loosely.
 const looseKey = (k) => String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
 
-// Every field the API returns (checked against a real response on 2026-12-18), in output order.
+// Every field the API returns (bid-results API, checked against a real response on 2026-12-18), in output order.
 // [API field, English name, how to convert]
 const FIELDS = [
     ['onbidPbancNo', 'noticeId'],
@@ -73,11 +73,9 @@ const FIELDS = [
     ['prptDivNm', 'assetCategoryKo'],
     ['dspsMthodCd', 'disposalMethod', 'disposal'],
     ['dspsMthodNm', 'disposalMethodKo'],
-    ['bidDivCd', 'bidMethod', 'bidMethod'],
-    ['bidDivNm', 'bidMethodKo'],
-    ['cltrBidBgngDt', 'bidStart', 'date'],
-    ['cltrBidEndDt', 'bidEnd', 'date'],
     ['cltrOpbdDt', 'bidOpening', 'date'],
+    ['exctStatNm', 'resultStatusKo'],
+    ['exctStatCd', 'resultStatusCode'],
     ['pbancKindNm', 'noticeType'],
     ['pbancKindCd', 'noticeTypeCode'],
     ['pbctNo', 'auctionId'],
@@ -170,7 +168,7 @@ for (let page = 1; pushed < maxItems; page++) {
     const batch = items.slice(0, maxItems - pushed).map((item) => normalize(item, propertyType));
     await Actor.pushData(batch);
     pushed += batch.length;
-    log.info(`Page ${page}: saved ${batch.length} notices (total ${pushed} of ${totalCount})`);
+    log.info(`Page ${page}: saved ${batch.length} results (total ${pushed} of ${totalCount})`);
 
     if (page * PAGE_SIZE >= totalCount) break;
 }
