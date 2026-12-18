@@ -176,6 +176,54 @@ if (DISPOSAL_METHOD[input.disposalMethod]) baseParams.dspsMthodCd = DISPOSAL_MET
 
 log.info(`Searching Onbid bid results: ${propertyType}, bid opening ${from} to ${to}, up to ${maxItems} results`);
 
+const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
+const RESULT_STATUS_EN = { 낙찰: 'sold', 유찰: 'no_sale', 취소: 'cancelled', 개찰완료: 'opened' };
+
+// One row per auctioned property, with prices, from the bid result detail API.
+function propertyRows(noticeRow, detail) {
+    const rows = [];
+    for (const d of detail ?? []) {
+        const noticeExtra = {
+            pricingMethodKo: d.bidMthodNm ?? null,
+            competitionTypeKo: d.cptnMthodNm ?? null,
+            priceBasisKo: d.totalamtUnpcDivNm ?? null,
+            bidAmountsPublic: d.bidAmtRlsYn === 'Y' ? true : d.bidAmtRlsYn === 'N' ? false : null,
+        };
+        for (const c of d.cltrBidRsltClgList ?? []) {
+            const appraisal = num(c.apslEvlAmt);
+            const minimumBid = num(c.lowstBidPrcIndctCont);
+            const winningBid = num(c.scfbAmt);
+            const category = [c.cltrUsgLclsCtgrNm, c.cltrUsgMclsCtgrNm, c.cltrUsgSclsCtgrNm].filter(Boolean).join(' > ');
+            const prop = {
+                propertyId: c.cltrMngNo ?? null,
+                propertyName: c.onbidCltrNm ?? null,
+                usageCategoryKo: category || null,
+                resultStatus: RESULT_STATUS_EN[c.pbctStatNm] ?? null,
+                resultStatusKo: c.pbctStatNm ?? null,
+                appraisalKrw: appraisal,
+                minimumBidKrw: minimumBid,
+                winningBidKrw: winningBid,
+                winningBidToAppraisalPct: winningBid && appraisal ? Math.round((winningBid / appraisal) * 1000) / 10 : null,
+                validBidders: num(c.vldBddrNope),
+                invalidBidders: num(c.nfctBddrNope),
+                landAreaSqm: num(c.landSqms),
+                buildingAreaSqm: num(c.bldSqms),
+                bundleBid: c.batcBidYn === 'Y',
+                vehicleYear: c.yrmdl ?? null,
+                vehicleMileageKm: num(c.drvDstc),
+                vehicleFuel: c.fuelCont ?? null,
+                engineDisplacementCc: num(c.dsvlm),
+                bidOpening: kstDateTime(c.cltrOpbdDt) ?? noticeRow.bidOpening,
+                auctionRound: c.pbctNsq ?? noticeRow.auctionRound,
+            };
+            // Notice fields follow; the property's own values win, and the notice-level status code is dropped.
+            const rest = Object.entries(noticeRow).filter(([k]) => !(k in prop) && k !== 'resultStatusCode');
+            rows.push({ ...prop, ...Object.fromEntries(rest), ...noticeExtra });
+        }
+    }
+    return rows;
+}
+
 let pushed = 0;
 for (let page = 1; pushed < maxItems; page++) {
     const params = new URLSearchParams({ ...baseParams, pageNo: String(page) });
@@ -203,16 +251,25 @@ for (let page = 1; pushed < maxItems; page++) {
     if (items.length === 0) break;
     if (page === 1) log.info(`API field names: ${Object.keys(items[0]).map((k) => JSON.stringify(k)).join(', ')}`);
 
-    const batch = items.slice(0, maxItems - pushed).map((item) => normalize(item, propertyType));
-    if (input.includePrices !== false) {
-        for (const row of batch) row.bidResults = await fetchDetails(serviceKey, row.noticeNumber);
+    const notices = items.map((item) => normalize(item, propertyType));
+    let saved = 0;
+    for (const notice of notices) {
+        if (pushed >= maxItems) break;
+        let rows = [notice];
+        if (input.includePrices !== false) {
+            const detail = await fetchDetails(serviceKey, notice.noticeNumber);
+            const props = propertyRows(notice, detail);
+            if (props.length) rows = props;
+        }
+        rows = rows.slice(0, maxItems - pushed);
+        await Actor.pushData(rows);
+        pushed += rows.length;
+        saved += rows.length;
     }
-    await Actor.pushData(batch);
-    pushed += batch.length;
-    log.info(`Page ${page}: saved ${batch.length} results (total ${pushed} of ${totalCount})`);
+    log.info(`Page ${page}: saved ${saved} rows (total ${pushed}, ${totalCount} notices found)`);
 
     if (page * PAGE_SIZE >= totalCount) break;
 }
 
-log.info(`Done. ${pushed} bid results saved.`);
+log.info(`Done. ${pushed} rows saved.`);
 await Actor.exit();

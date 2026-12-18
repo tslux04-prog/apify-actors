@@ -115,7 +115,7 @@
     "maxItems": {
       "title": "Max results",
       "type": "integer",
-      "description": "You are charged per result, so set a limit.",
+      "description": "Maximum rows (properties). You are charged per row, so set a limit.",
       "minimum": 1,
       "maximum": 5000,
       "default": 100
@@ -123,7 +123,7 @@
     "includePrices": {
       "title": "Include prices",
       "type": "boolean",
-      "description": "Add winning price, appraisal value, minimum bid and bidder count for each notice (one extra API call per notice).",
+      "description": "One row per auctioned property with appraisal value, minimum bid, winning bid and bidder count (one extra API call per notice). Off: one row per notice, no prices.",
       "default": true
     }
   }
