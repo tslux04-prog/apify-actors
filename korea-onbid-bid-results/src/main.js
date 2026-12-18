@@ -2,7 +2,9 @@ import { Actor, log } from 'apify';
 
 // Request URL of 한국자산관리공사_차세대 온비드 공고 입찰결과목록 조회서비스 (data.go.kr 15157222),
 // base + operation, e.g. https://apis.data.go.kr/B010003/<service>/<operation>. Filled in after the API application.
-const ENDPOINT = process.env.ONBID_RESULT_ENDPOINT || '';
+// Base URL from the data.go.kr catalog; the operation name follows the notice-list API's pattern (getPbancList2).
+const ENDPOINT = process.env.ONBID_RESULT_ENDPOINT
+    || 'https://apis.data.go.kr/B010003/OnbidPbancBidRsltListSrvc2/getPbancBidRsltList2';
 
 const PROPERTY_TYPE = { realEstate: '0001', vehicle: '0002', movable: '0003' };
 const ASSET_CATEGORY = {
@@ -110,7 +112,7 @@ await Actor.init();
 
 const input = (await Actor.getInput()) ?? {};
 const serviceKey = process.env.ONBID_SERVICE_KEY;
-if (!serviceKey || !ENDPOINT) {
+if (!serviceKey) {
     throw new Error('Actor owner setup missing: set ONBID_SERVICE_KEY (secret) and the API endpoint.');
 }
 
