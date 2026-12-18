@@ -1,0 +1,124 @@
+{
+  "title": "Onbid auction results search",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "propertyType": {
+      "title": "Property type",
+      "type": "string",
+      "description": "What kind of asset is being auctioned.",
+      "editor": "select",
+      "enum": [
+        "realEstate",
+        "vehicle",
+        "movable"
+      ],
+      "enumTitles": [
+        "Real estate (부동산)",
+        "Vehicle (자동차)",
+        "Movable property (동산)"
+      ],
+      "default": "realEstate"
+    },
+    "assetCategories": {
+      "title": "Asset categories",
+      "type": "array",
+      "description": "Leave empty for all categories.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "seized",
+          "national",
+          "public",
+          "financialCollateral",
+          "surplus",
+          "otherGeneral",
+          "foreclosed",
+          "trust",
+          "publicDevelopment",
+          "bankruptcy"
+        ],
+        "enumTitles": [
+          "Seized for tax (압류재산)",
+          "National property (국유재산)",
+          "Public property (공유재산)",
+          "Financial collateral (금융권담보재산)",
+          "Surplus goods (불용품)",
+          "Other general (기타일반재산)",
+          "Foreclosed (수탁재산)",
+          "Trust (신탁재산)",
+          "Public development (공공개발)",
+          "Bankruptcy (파산재산)"
+        ]
+      },
+      "default": []
+    },
+    "bidOpenFrom": {
+      "title": "Bid opening date from (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Default: 30 days before the end date.",
+      "editor": "textfield"
+    },
+    "bidOpenTo": {
+      "title": "Bid opening date to (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Default: today (Korea time).",
+      "editor": "textfield"
+    },
+    "keyword": {
+      "title": "Notice name contains",
+      "type": "string",
+      "description": "Optional keyword in Korean, e.g. 아파트, 서울.",
+      "editor": "textfield"
+    },
+    "agency": {
+      "title": "Agency name",
+      "type": "string",
+      "description": "Optional. Name of the agency that posted the notice.",
+      "editor": "textfield"
+    },
+    "bidMethod": {
+      "title": "Bid method",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "internet",
+        "onsite"
+      ],
+      "enumTitles": [
+        "Any",
+        "Internet bidding",
+        "On-site bidding"
+      ],
+      "default": "any",
+      "description": "Filter by bid method. Leave empty for all."
+    },
+    "disposalMethod": {
+      "title": "Sale or lease",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "any",
+        "sale",
+        "lease"
+      ],
+      "enumTitles": [
+        "Any",
+        "Sale (매각)",
+        "Lease (임대)"
+      ],
+      "default": "any",
+      "description": "Filter by sale or lease. Leave empty for all."
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "You are charged per result, so set a limit.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100
+    }
+  }
+}

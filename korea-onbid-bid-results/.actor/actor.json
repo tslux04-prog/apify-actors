@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-onbid-bid-results",
+  "title": "Korea Public Auction Results (Onbid / KAMCO)",
+  "description": "Winning bids and results of South Korean government public auctions (real estate, vehicles, movable property) from KAMCO Onbid via the official open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

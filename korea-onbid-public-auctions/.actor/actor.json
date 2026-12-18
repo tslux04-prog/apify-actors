@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-onbid-public-auctions",
+  "title": "Korea Public Auctions (Onbid / KAMCO) - English-ready",
+  "description": "Search official South Korean government public auction notices (real estate, vehicles, movable property) from KAMCO Onbid via the official open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

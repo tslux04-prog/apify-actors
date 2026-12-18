@@ -1,0 +1,13 @@
+{
+  "name": "korea-onbid-bid-results",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Korea Onbid (KAMCO) public auction bid results via the official data.go.kr API",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}
