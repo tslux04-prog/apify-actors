@@ -177,7 +177,7 @@ if (DISPOSAL_METHOD[input.disposalMethod]) baseParams.dspsMthodCd = DISPOSAL_MET
 log.info(`Searching Onbid bid results: ${propertyType}, bid opening ${from} to ${to}, up to ${maxItems} results`);
 
 const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
-const RESULT_STATUS_EN = { 낙찰: 'sold', 유찰: 'no_sale', 취소: 'cancelled', 개찰완료: 'opened' };
+const RESULT_STATUS_EN = { 낙찰: 'sold', 유찰: 'no_sale', 수의계약가능: 'private_sale_available', 취소: 'cancelled', 개찰완료: 'opened' };
 
 // One row per auctioned property, with prices, from the bid result detail API.
 function propertyRows(noticeRow, detail) {
