@@ -62,7 +62,7 @@ for (const place of places) {
         const city = json.CITYDATA;
         if (!city) { log.warning(`${place}: ${JSON.stringify(json.RESULT ?? json).slice(0, 200)}`); continue; }
         if (!saved) log.info(`API field names: ${Object.keys(city).join(', ')} | weather: ${Object.keys((Array.isArray(city.WEATHER_STTS) ? city.WEATHER_STTS[0] : city.WEATHER_STTS) ?? {}).join(', ')}`);
-        const row = { ...summarize(city), fetchedAt: new Date().toISOString(), source: 'Seoul Metropolitan Government (data.seoul.go.kr)' };
+        const row = { ...summarize(city), fetchedAt: new Date().toISOString() };
         if (input.includeRaw) row.raw = city;
         await Actor.pushData(row);
         saved++;
