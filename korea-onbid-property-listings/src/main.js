@@ -1,9 +1,9 @@
 import { Actor, log } from 'apify';
 
 // 한국자산관리공사_차세대 온비드 부동산 물건목록 조회서비스 (data.go.kr 15157207).
-// Operation name follows the other Onbid APIs' pattern (getPbancList2, getPbancBidRsltList2).
+// Operation name confirmed from the data.go.kr application page.
 const ENDPOINT = process.env.ONBID_PROPERTY_ENDPOINT
-    || 'https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getRlstList2';
+    || 'https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getRlstCltrList2';
 
 const ASSET_CATEGORY = {
     public: '0002', financialCollateral: '0003', surplus: '0004', otherGeneral: '0005',
