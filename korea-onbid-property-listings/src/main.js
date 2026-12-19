@@ -33,14 +33,70 @@ function extractPage(json) {
     return { header, items, totalCount: Number(body.totalCount ?? items.length) };
 }
 
-// Field names are mapped to English once a real response has been seen; until then rows keep the API's names.
-function normalize(item) {
-    return {
-        assetCategory: ASSET_CATEGORY_EN[item.prptDivCd] ?? null,
-        ...item,
-        source: 'onbid.co.kr (KAMCO) via data.go.kr',
-        fetchedAt: new Date().toISOString(),
-    };
+const looseKey = (k) => String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
+const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
+const yn = (v) => (v === 'Y' ? true : v === 'N' ? false : null);
+const CODE_EN = {
+    assetCategory: (v) => ASSET_CATEGORY_EN[v] ?? v,
+    disposal: (v) => ({ '0001': 'sale', '0002': 'lease' }[v] ?? v),
+    bidMethod: (v) => ({ '0001': 'internet', '0002': 'onsite' }[v] ?? v),
+    date: kstDateTime, num, yn,
+};
+
+// Every field the API returns (checked against a real response on 2026-12-19), in output order.
+// Fields whose meaning is not certain are kept under their original names.
+const FIELDS = [
+    ['onbidCltrNm', 'propertyName'],
+    ['lctnSdnm', 'province'], ['lctnSggnm', 'city'], ['lctnEmdNm', 'town'],
+    ['pbctStatNm', 'statusKo'],
+    ['apslEvlAmt', 'appraisalKrw', 'num'],
+    ['lowstBidPrcIndctCont', 'minimumBidKrw', 'num'],
+    ['apslPrcCtrsLowstBidRto', 'minimumBidToAppraisalPct', 'num'],
+    ['frstBidPrc', 'firstRoundMinimumBidKrw', 'num'],
+    ['frstCtrsLowstBidPrcRto', 'minimumBidToFirstRoundPct', 'num'],
+    ['usbdNft', 'failedRounds', 'num'],
+    ['cltrBidBgngDt', 'bidStart', 'date'], ['cltrBidEndDt', 'bidEnd', 'date'],
+    ['landSqms', 'landAreaSqm', 'num'], ['bldSqms', 'buildingAreaSqm', 'num'],
+    ['pvctTrgtYn', 'privateSaleAvailable', 'yn'], ['batcBidYn', 'bundleBid', 'yn'],
+    ['collbBidPsblYn', 'jointBidAllowed', 'yn'], ['subtBidPsblYn', 'proxyBidAllowed', 'yn'],
+    ['evcRsbyTrgtCont', 'evictionResponsibilityKo'],
+    ['prptDivCd', 'assetCategory', 'assetCategory'], ['prptDivNm', 'assetCategoryKo'],
+    ['dspsMthodCd', 'disposalMethod', 'disposal'], ['dspsMthodNm', 'disposalMethodKo'],
+    ['bidDivCd', 'bidMethod', 'bidMethod'], ['bidDivNm', 'bidMethodKo'],
+    ['bidMthodNm', 'pricingMethodKo'], ['cptnMthodNm', 'competitionTypeKo'], ['totalamtUnpcDivNm', 'priceBasisKo'],
+    ['orgNm', 'agency'], ['rqstOrgNm', 'requestingAgency'],
+    ['thnlImgUrlAdr', 'thumbnailUrl'],
+    ['ltnoPnu', 'lotPnu'], ['rdnmPnu', 'roadAddressCode'],
+    ['onbidCltrno', 'listingId'], ['cltrMngNo', 'propertyId'], ['onbidPbancNo', 'noticeId'],
+    ['pbctNo', 'auctionId'], ['pbctNsq', 'auctionRound'], ['pbctsn', 'auctionSequence'], ['pbctCdtnNo', 'auctionConditionId'],
+    ['pbctStatCd', 'statusCode'], ['rentMthodNm', 'leaseMethodKo'], ['rentPerdCont', 'leasePeriodKo'],
+    ['mdfcnDt', 'updatedAt', 'date'],
+];
+// Codes already given as names, and the category ids, are dropped.
+const DROPPED = ['bidMthodCd', 'cptnMthodCd', 'totalamtUnpcDivCd', 'cltrUsgLclsCtgrId', 'cltrUsgMclsCtgrId', 'cltrUsgSclsCtgrId',
+    'cltrUsgLclsCtgrNm', 'cltrUsgMclsCtgrNm', 'cltrUsgSclsCtgrNm'];
+const KNOWN = new Set([...FIELDS.map(([api]) => api), ...DROPPED].map(looseKey));
+
+function normalize(raw) {
+    const byLoose = {};
+    for (const [k, v] of Object.entries(raw)) byLoose[looseKey(k)] = v;
+    const category = [raw.cltrUsgLclsCtgrNm, raw.cltrUsgMclsCtgrNm, raw.cltrUsgSclsCtgrNm].filter(Boolean).join(' > ');
+    const out = { usageCategoryKo: category || null };
+    for (const [api, name, conv] of FIELDS) {
+        if (!name) continue;
+        const v = byLoose[looseKey(api)];
+        out[name] = v === undefined || v === null || v === '' || v === '-' ? null : conv ? CODE_EN[conv](v) : v;
+    }
+    for (const [k, v] of Object.entries(raw)) if (!KNOWN.has(looseKey(k))) out[k] = v;
+    out.source = 'onbid.co.kr (KAMCO) via data.go.kr';
+    out.fetchedAt = new Date().toISOString();
+    return out;
+}
+
+// Listings with no real bid date (placeholder year 2999) or whose bidding already ended.
+function isScheduled(row) {
+    const end = row.bidEnd ? new Date(row.bidEnd) : null;
+    return end && !Number.isNaN(end.getTime()) && end.getFullYear() < 2900 && end >= new Date();
 }
 
 await Actor.init();
@@ -63,7 +119,8 @@ const baseParams = {
 log.info(`Searching Onbid real estate listings, up to ${maxItems} results`);
 
 let pushed = 0;
-for (let page = 1; pushed < maxItems; page++) {
+const MAX_PAGES = Number(input.maxPages ?? 50);
+for (let page = 1; pushed < maxItems && page <= MAX_PAGES; page++) {
     const url = `${ENDPOINT}?${new URLSearchParams({ ...baseParams, pageNo: String(page) })}`;
     let json;
     for (let attempt = 1; ; attempt++) {
@@ -82,10 +139,14 @@ for (let page = 1; pushed < maxItems; page++) {
     if (items.length === 0) break;
     if (page === 1) log.info(`API field names: ${Object.keys(items[0]).map((k) => JSON.stringify(k)).join(', ')}`);
 
-    const batch = items.slice(0, maxItems - pushed).map(normalize);
+    const region = (input.region ?? '').trim();
+    const rows = items.map(normalize)
+        .filter((r) => input.includeUnscheduled || isScheduled(r))
+        .filter((r) => !region || [r.province, r.city, r.town, r.propertyName].some((v) => v && String(v).includes(region)));
+    const batch = rows.slice(0, maxItems - pushed);
     await Actor.pushData(batch);
     pushed += batch.length;
-    log.info(`Page ${page}: saved ${batch.length} listings (total ${pushed} of ${totalCount})`);
+    log.info(`Page ${page}: saved ${batch.length} of ${items.length} listings (total ${pushed}, ${totalCount} in Onbid)`);
     if (page * PAGE_SIZE >= totalCount) break;
 }
 

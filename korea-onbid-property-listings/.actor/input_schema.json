@@ -3,6 +3,12 @@
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "region": {
+      "title": "Region contains",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean: province, city or town, e.g. 서울, 강남구, 해운대구."
+    },
     "assetCategories": {
       "title": "Asset categories",
       "type": "array",
@@ -50,6 +56,20 @@
       "minimum": 1,
       "maximum": 5000,
       "default": 100
+    },
+    "includeUnscheduled": {
+      "title": "Include listings without an upcoming bid date",
+      "type": "boolean",
+      "description": "Off: only listings whose bidding has not ended yet.",
+      "default": false
+    },
+    "maxPages": {
+      "title": "Max pages to scan",
+      "type": "integer",
+      "description": "Each page reads 100 Onbid listings before filters. Raise it for narrow regions.",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 50
     }
   }
 }
