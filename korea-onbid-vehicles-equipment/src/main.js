@@ -46,7 +46,12 @@ const CODE_EN = {
 // Every field the API returns (checked against a real response on 2026-12-19), in output order.
 // Fields whose meaning is not certain are kept under their original names.
 const FIELDS = [
-    ['onbidCltrNm', 'propertyName'],
+    ['onbidCltrNm', 'itemTitle'],
+    ['prptNm', 'itemName'], ['mvastCmdtyNm', 'itemDescriptionKo'],
+    ['cltrMkrNm', 'maker'], ['mdlNm', 'model'], ['mnftYr', 'manufactureYear'], ['qntyCont', 'quantity'],
+    ['mvastSizeCont', 'sizeKo'], ['cltrWt', 'weight'], ['prdlcPlorCont', 'originKo'], ['usePerdQnty', 'usagePeriod'],
+    ['autrNm', 'artistKo'], ['mbsNm', 'membershipName'], ['mbsSctnoCont', 'membershipNumber'],
+    ['cltrCstdPlcNm', 'storageLocationKo'],
     ['lctnSdnm', 'province'], ['lctnSggnm', 'city'], ['lctnEmdNm', 'town'],
     ['pbctStatNm', 'statusKo'],
     ['apslEvlAmt', 'appraisalKrw', 'num'],
@@ -56,24 +61,21 @@ const FIELDS = [
     ['frstCtrsLowstBidPrcRto', 'minimumBidToFirstRoundPct', 'num'],
     ['usbdNft', 'failedRounds', 'num'],
     ['cltrBidBgngDt', 'bidStart', 'date'], ['cltrBidEndDt', 'bidEnd', 'date'],
-    ['landSqms', 'landAreaSqm', 'num'], ['bldSqms', 'buildingAreaSqm', 'num'],
     ['pvctTrgtYn', 'privateSaleAvailable', 'yn'], ['batcBidYn', 'bundleBid', 'yn'],
     ['collbBidPsblYn', 'jointBidAllowed', 'yn'], ['subtBidPsblYn', 'proxyBidAllowed', 'yn'],
-    ['evcRsbyTrgtCont', 'evictionResponsibilityKo'],
     ['prptDivCd', 'assetCategory', 'assetCategory'], ['prptDivNm', 'assetCategoryKo'],
     ['dspsMthodCd', 'disposalMethod', 'disposal'], ['dspsMthodNm', 'disposalMethodKo'],
     ['bidDivCd', 'bidMethod', 'bidMethod'], ['bidDivNm', 'bidMethodKo'],
     ['bidMthodNm', 'pricingMethodKo'], ['cptnMthodNm', 'competitionTypeKo'], ['totalamtUnpcDivNm', 'priceBasisKo'],
     ['orgNm', 'agency'], ['rqstOrgNm', 'requestingAgency'],
     ['thnlImgUrlAdr', 'thumbnailUrl'],
-    ['ltnoPnu', 'lotPnu'], ['rdnmPnu', 'roadAddressCode'],
     ['onbidCltrno', 'listingId'], ['cltrMngNo', 'propertyId'], ['onbidPbancNo', 'noticeId'],
     ['pbctNo', 'auctionId'], ['pbctNsq', 'auctionRound'], ['pbctsn', 'auctionSequence'], ['pbctCdtnNo', 'auctionConditionId'],
     ['pbctStatCd', 'statusCode'], ['rentMthodNm', 'leaseMethodKo'], ['rentPerdCont', 'leasePeriodKo'],
     ['mdfcnDt', 'updatedAt', 'date'],
 ];
 // Codes already given as names, and the category ids, are dropped.
-const DROPPED = ['bidMthodCd', 'cptnMthodCd', 'totalamtUnpcDivCd', 'cltrUsgLclsCtgrId', 'cltrUsgMclsCtgrId', 'cltrUsgSclsCtgrId',
+const DROPPED = ['landSqms', 'bldSqms', 'evcRsbyTrgtCont', 'cltrPrdctNm', 'ltnoPnu', 'rdnmPnu', 'bidMthodCd', 'cptnMthodCd', 'totalamtUnpcDivCd', 'cltrUsgLclsCtgrId', 'cltrUsgMclsCtgrId', 'cltrUsgSclsCtgrId',
     'cltrUsgLclsCtgrNm', 'cltrUsgMclsCtgrNm', 'cltrUsgSclsCtgrNm'];
 const KNOWN = new Set([...FIELDS.map(([api]) => api), ...DROPPED].map(looseKey));
 
@@ -142,7 +144,7 @@ for (let page = 1; pushed < maxItems && page <= MAX_PAGES; page++) {
     const region = (input.region ?? '').trim();
     const rows = items.map(normalize)
         .filter((r) => input.includeUnscheduled || isScheduled(r))
-        .filter((r) => !region || [r.province, r.city, r.town, r.propertyName].some((v) => v && String(v).includes(region)));
+        .filter((r) => !region || [r.province, r.city, r.town, r.itemTitle, r.itemName, r.itemDescriptionKo, r.maker, r.model].some((v) => v && String(v).includes(region)));
     const batch = rows.slice(0, maxItems - pushed);
     await Actor.pushData(batch);
     pushed += batch.length;
