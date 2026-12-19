@@ -12,3 +12,6 @@ Each folder is one Apify actor. In Apify, link the actor to this repository with
 - `korea-onbid-bargains` – Onbid biggest price drops, most watched, most viewed
 - `korea-energy-efficiency` – Korea Energy Agency efficiency grades by model
 - `korea-building-register` – MOLIT building register by lot
+- `korea-food-recalls` – MFDS food recalls (식품안전나라)
+- `korea-assembly-bills` – National Assembly bills (열린국회정보)
+- `seoul-realtime-city-data` – Seoul real-time crowds, weather, traffic

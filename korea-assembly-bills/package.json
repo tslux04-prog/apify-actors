@@ -1,0 +1,9 @@
+{
+  "name": "korea-assembly-bills",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Bills in the South Korean National Assembly: proposer, committee, status and result, via the official 열린국회정보 open API.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.0" }
+}

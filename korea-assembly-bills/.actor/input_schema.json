@@ -1,0 +1,13 @@
+{
+  "title": "Korea National Assembly bills",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "assemblyTerm": { "title": "Assembly term", "type": "integer", "description": "22 is the current National Assembly (2024-2028).", "minimum": 16, "maximum": 30, "default": 22 },
+    "billName": { "title": "Bill name contains", "type": "string", "editor": "textfield", "description": "Optional, in Korean, e.g. 인공지능, 개인정보, 전자상거래." },
+    "proposer": { "title": "Proposer", "type": "string", "editor": "textfield", "description": "Optional, in Korean: lawmaker name." },
+    "committee": { "title": "Committee", "type": "string", "editor": "textfield", "description": "Optional, in Korean, e.g. 과학기술정보방송통신위원회." },
+    "result": { "title": "Result", "type": "string", "editor": "textfield", "description": "Optional, in Korean, e.g. 원안가결, 수정가결, 대안반영폐기, 철회." },
+    "maxItems": { "title": "Max results", "type": "integer", "description": "Newest first. You are charged per result, so set a limit.", "minimum": 1, "maximum": 50000, "default": 100 }
+  }
+}

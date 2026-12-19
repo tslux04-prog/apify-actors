@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "seoul-realtime-city-data",
+  "title": "Seoul Real-time City Data - Crowds, Weather, Traffic",
+  "description": "Real-time crowd level, weather, traffic and parking at Seoul's major places from the Seoul Metropolitan Government open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

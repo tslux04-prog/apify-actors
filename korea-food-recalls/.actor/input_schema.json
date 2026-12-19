@@ -1,0 +1,10 @@
+{
+  "title": "Korea food recalls",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": { "title": "Keyword", "type": "string", "editor": "textfield", "description": "Optional, in Korean: product, company or reason, e.g. 김치, 대장균, 농심." },
+    "registeredDate": { "title": "Registered on (YYYY-MM-DD)", "type": "string", "editor": "textfield", "description": "Optional. Only recalls registered on this date." },
+    "maxItems": { "title": "Max results", "type": "integer", "description": "Newest first. You are charged per result, so set a limit.", "minimum": 1, "maximum": 20000, "default": 100 }
+  }
+}

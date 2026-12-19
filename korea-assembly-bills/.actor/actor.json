@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-assembly-bills",
+  "title": "Korea National Assembly Bills (열린국회정보)",
+  "description": "Bills in the South Korean National Assembly: proposer, committee, status and result, via the official 열린국회정보 open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Seoul real-time city data",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "places": { "title": "Places", "type": "array", "editor": "stringList", "description": "Place names in Korean as Seoul publishes them, e.g. 명동 관광특구, 강남역, 경복궁. Leave empty for 10 popular places.", "default": [] },
+    "includeRaw": { "title": "Include full raw data", "type": "boolean", "description": "Adds every field Seoul publishes (parking lots, transit, bike stations) under raw.", "default": false }
+  }
+}
