@@ -1,0 +1,13 @@
+{
+  "name": "seoul-cultural-events",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Concerts, exhibitions, festivals and classes in Seoul with dates, venue, district, fee, free flag, coordinates and links, via Seoul Open Data Plaza.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

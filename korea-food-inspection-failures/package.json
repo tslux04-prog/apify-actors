@@ -1,0 +1,13 @@
+{
+  "name": "korea-food-inspection-failures",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "South Korean food products that failed official safety inspections: product, company, failed test item, standard vs result, via the official 식품안전나라 open API.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

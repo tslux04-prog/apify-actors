@@ -1,0 +1,13 @@
+{
+  "name": "korea-assembly-votes",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "How each South Korean lawmaker voted (yes, no, abstain, absent) on plenary bills, via the official 열린국회정보 open API.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

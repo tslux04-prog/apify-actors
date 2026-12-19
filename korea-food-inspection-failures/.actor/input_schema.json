@@ -1,0 +1,21 @@
+{
+  "title": "Korea food inspection failures",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean: matches any field, e.g. a product or company name."
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "You are charged per result, so set a limit.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 100
+    }
+  }
+}

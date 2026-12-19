@@ -1,0 +1,27 @@
+{
+  "title": "Korea National Assembly members",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "party": {
+      "title": "Party",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean, e.g. 더불어민주당, 국민의힘."
+    },
+    "name": {
+      "title": "Name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, lawmaker name in Korean."
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "You are charged per result, so set a limit.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 300
+    }
+  }
+}

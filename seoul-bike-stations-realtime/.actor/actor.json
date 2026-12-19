@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "seoul-bike-stations-realtime",
+  "title": "Seoul Public Bike (Ttareungyi) Real-time Availability",
+  "description": "Real-time bikes available at every Seoul public bike (따릉이) station: station name, coordinates, racks, bikes parked, via Seoul Open Data Plaza.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,47 @@
+import { Actor, log } from 'apify';
+const BASE = 'http://openapi.foodsafetykorea.go.kr/api';
+const SERVICE = 'I2620'; // 검사부적합(국내)
+const PAGE = 500;
+const FIELDS = {
+    PRDTNM: 'productName', PRDT_NM: 'productName', BSSH_NM: 'companyName', BSSHNM: 'companyName', ADDR: 'companyAddressKo', SITE_ADDR: 'companyAddressKo',
+    PRDLST_CD_NM: 'productTypeKo', PRDLST_NM: 'productTypeKo', TEST_ITMNM: 'failedTestItemKo', TESTITM_NM: 'failedTestItemKo', STDR_STND: 'standardKo',
+    TESTANALS_RSLT: 'resultKo', TEST_RSLT: 'resultKo', INSPCT_INSTT_NM: 'inspectionAgencyKo', INSTT_NM: 'inspectionAgencyKo', CRET_DTM: 'registeredAt',
+    MNFDT: 'manufactureDateKo', DISTBTMLMT: 'expiryKo', LCNS_NO: 'businessLicenseNumber', PRDLST_REPORT_NO: 'productReportNumber', BRCDNO: 'barcode',
+    FRMLCUNIT: 'packageUnit', IMG_FILE_PATH: 'imageUrl', TELNO: 'phone', INDUTY_NM: 'businessTypeKo', ADM_DISPS_NM: 'actionKo',
+};
+const clean = (v) => { if (typeof v === 'string') v = v.trim(); return v === '' || v === undefined || v === '데이터없음' ? null : v; };
+function mapRow(item) {
+    const out = {};
+    for (const [api, name] of Object.entries(FIELDS)) if (api in item && out[name] == null) out[name] = clean(item[api]);
+    for (const [k, v] of Object.entries(item)) if (!(k in FIELDS)) out[k] = clean(v);
+    if (out.registeredAt) { const m = String(out.registeredAt).match(/^(\d{4})-?(\d{2})-?(\d{2})/); if (m) out.registeredAt = `${m[1]}-${m[2]}-${m[3]}`; }
+    out.source = 'Ministry of Food and Drug Safety (foodsafetykorea.go.kr)';
+    return out;
+}
+await Actor.init();
+const input = (await Actor.getInput()) ?? {};
+const key = process.env.FOODSAFETY_KEY;
+if (!key) throw new Error('Actor owner setup missing: set the FOODSAFETY_KEY environment variable (secret).');
+const maxItems = Math.min(Number(input.maxItems ?? 100), 20000);
+const keyword = (input.keyword ?? '').trim();
+let pushed = 0; let logged = false;
+for (let start = 1; pushed < maxItems; start += PAGE) {
+    const res = await fetch(`${BASE}/${encodeURIComponent(key)}/${SERVICE}/json/${start}/${start + PAGE - 1}`);
+    const text = await res.text();
+    let json;
+    try { json = JSON.parse(text); } catch { throw new Error(`Food Safety Korea returned non-JSON (HTTP ${res.status}): ${text.slice(0, 300)}`); }
+    const body = json[SERVICE] ?? json;
+    const code = body.RESULT?.CODE;
+    if (code && code !== 'INFO-000') { if (code === 'INFO-200') break; throw new Error(`Food Safety Korea error ${code}: ${body.RESULT?.MSG}`); }
+    const items = body.row ?? [];
+    if (!items.length) break;
+    if (!logged) { logged = true; log.info(`API field names: ${Object.keys(items[0]).join(', ')}`); }
+    const rows = items.map(mapRow).filter((r) => !keyword || JSON.stringify(r).includes(keyword)).slice(0, maxItems - pushed);
+    if (rows.length) await Actor.pushData(rows);
+    pushed += rows.length;
+    const total = Number(body.total_count ?? 0);
+    log.info(`Records ${start}-${start + items.length - 1}: saved ${rows.length} (total ${pushed}, ${total} available)`);
+    if (start + PAGE > total) break;
+}
+log.info(`Done. ${pushed} records saved.`);
+await Actor.exit();

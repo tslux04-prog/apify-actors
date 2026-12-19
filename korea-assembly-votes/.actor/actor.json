@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-assembly-votes",
+  "title": "Korea National Assembly Plenary Votes by Lawmaker",
+  "description": "How each South Korean lawmaker voted (yes, no, abstain, absent) on plenary bills, via the official 열린국회정보 open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

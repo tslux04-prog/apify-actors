@@ -1,0 +1,13 @@
+{
+  "name": "seoul-bike-stations-realtime",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Real-time bikes available at every Seoul public bike (따릉이) station: station name, coordinates, racks, bikes parked, via Seoul Open Data Plaza.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

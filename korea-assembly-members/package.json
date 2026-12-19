@@ -1,0 +1,13 @@
+{
+  "name": "korea-assembly-members",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Current South Korean lawmakers: name (Korean, Hanja, English), party, constituency, committees, terms, contact, via the official 열린국회정보 open API.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

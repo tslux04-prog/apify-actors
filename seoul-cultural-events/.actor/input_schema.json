@@ -1,0 +1,39 @@
+{
+  "title": "Seoul cultural events",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "category": {
+      "title": "Category",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean, e.g. 전시/미술, 클래식, 축제-문화/예술, 콘서트, 뮤지컬/오페라, 교육/체험."
+    },
+    "district": {
+      "title": "District",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean, e.g. 종로구, 강남구."
+    },
+    "upcomingOnly": {
+      "title": "Only current and upcoming",
+      "type": "boolean",
+      "description": "Skip events that already ended.",
+      "default": true
+    },
+    "freeOnly": {
+      "title": "Free events only",
+      "type": "boolean",
+      "description": "Only events marked free.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "You are charged per result, so set a limit.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 200
+    }
+  }
+}

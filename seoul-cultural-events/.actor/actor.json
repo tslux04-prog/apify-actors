@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "seoul-cultural-events",
+  "title": "Seoul Cultural Events: Concerts, Exhibitions, Festivals",
+  "description": "Concerts, exhibitions, festivals and classes in Seoul with dates, venue, district, fee, free flag, coordinates and links, via Seoul Open Data Plaza.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

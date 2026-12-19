@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-assembly-members",
+  "title": "Korea National Assembly Members (열린국회정보)",
+  "description": "Current South Korean lawmakers: name (Korean, Hanja, English), party, constituency, committees, terms, contact, via the official 열린국회정보 open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}
