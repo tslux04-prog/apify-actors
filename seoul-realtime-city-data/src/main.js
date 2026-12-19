@@ -41,6 +41,7 @@ function summarize(city) {
         roadSpeedKmh: num(road.ROAD_TRAFFIC_SPD),
         roadMessageKo: road.ROAD_MSG ?? null,
         parkingLots: (city.PRK_STTS ?? []).length,
+        source: 'Seoul Metropolitan Government, Seoul Open Data Plaza real-time city data (data.seoul.go.kr, OA-21285)',
         events: (city.EVENT_STTS ?? []).map((e) => ({ name: e.EVENT_NM, period: e.EVENT_PERIOD, place: e.EVENT_PLACE, url: e.URL })),
     };
 }
