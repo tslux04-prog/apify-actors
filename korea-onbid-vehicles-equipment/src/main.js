@@ -86,7 +86,8 @@ function normalize(raw) {
     const out = { usageCategoryKo: category || null };
     for (const [api, name, conv] of FIELDS) {
         if (!name) continue;
-        const v = byLoose[looseKey(api)];
+        const rawValue = byLoose[looseKey(api)];
+        const v = typeof rawValue === 'string' ? rawValue.trim() : rawValue;
         out[name] = v === undefined || v === null || v === '' || v === '-' ? null : conv ? CODE_EN[conv](v) : v;
     }
     for (const [k, v] of Object.entries(raw)) if (!KNOWN.has(looseKey(k))) out[k] = v;
