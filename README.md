@@ -15,3 +15,4 @@ Each folder is one Apify actor. In Apify, link the actor to this repository with
 - `korea-food-recalls` – MFDS food recalls (식품안전나라)
 - `korea-assembly-bills` – National Assembly bills (열린국회정보)
 - `seoul-realtime-city-data` – Seoul real-time crowds, weather, traffic
+- `korean-document-to-markdown` – Korean HWP / HWPX documents to Markdown or RAG chunks

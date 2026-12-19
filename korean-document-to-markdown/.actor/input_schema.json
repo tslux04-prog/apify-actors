@@ -1,0 +1,69 @@
+{
+  "title": "Korean document to Markdown",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "fileUrls": {
+      "title": "Document URLs",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Direct download links to Korean documents: .hwp (HWP 5.x and 3.x), .hwpx or .hwpml. PDF, DOCX and XLSX links also work. One document per line."
+    },
+    "outputFormat": {
+      "title": "Output format",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "markdown",
+        "chunks",
+        "plain"
+      ],
+      "enumTitles": [
+        "Markdown",
+        "RAG chunks (with heading path)",
+        "Plain Markdown (no bold, links or image placeholders)"
+      ],
+      "default": "markdown",
+      "description": "Markdown keeps headings, lists and tables. RAG chunks split the document along its heading and numbering structure (□ ○ - 1. 가.) and give each chunk its heading path. Plain Markdown keeps the structure but drops bold, links and image placeholders."
+    },
+    "tableFormat": {
+      "title": "Table format",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "gfm",
+        "html"
+      ],
+      "enumTitles": [
+        "Markdown tables only",
+        "HTML for merged tables (keeps rowspan / colspan)"
+      ],
+      "default": "gfm",
+      "description": "Korean official documents often merge cells. Markdown tables repeat merged values so every row stands alone; the HTML option keeps merged and nested tables exactly as HTML and the rest as Markdown."
+    },
+    "pages": {
+      "title": "Sections to read",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, e.g. 1-3 or 1,4. For HWP files this counts sections, which roughly match pages."
+    },
+    "password": {
+      "title": "Document password",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true,
+      "description": "Optional, for password-protected documents."
+    },
+    "maxFileSizeMb": {
+      "title": "Max file size (MB)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 30,
+      "description": "Larger files are skipped and not charged."
+    }
+  },
+  "required": [
+    "fileUrls"
+  ]
+}
