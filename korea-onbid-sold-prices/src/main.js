@@ -23,9 +23,18 @@ const FIELDS = [
     ['vldBddrNope', 'validBidders', 'num'],
     ['cltrOpbdDt', 'bidOpening', 'date'],
     ['prptDivCd', 'assetCategory', 'asset'], ['prptDivNm', 'assetCategoryKo'],
+    ['apslPrcCtrsScfbPrcRto', 'winningBidToAppraisalPct', 'num'],
+    ['lowstBidCtrsScfbPrcRto', 'winningBidToMinimumBidPct', 'num'],
+    ['nfctBddrNope', 'invalidBidders', 'num'],
+    ['cltrMkrNm', 'maker'], ['carMdlNm', 'model'], ['yrmdl', 'modelYear'], ['drvDstc', 'mileageKm', 'num'],
+    ['fuelCont', 'fuelKo'], ['dsvlm', 'engineDisplacementCc', 'num'],
+    ['landSqms', 'landAreaSqm', 'num'], ['bldSqms', 'buildingAreaSqm', 'num'],
+    ['dspsMthodNm', 'disposalMethodKo'], ['pbctNsq', 'auctionRound'],
     ['orgNm', 'agency'],
-    ['cltrMngNo', 'propertyId'], ['pbctCdtnNo', 'auctionConditionId'], ['pbancMngNo', 'noticeNumber'],
+    ['cltrMngNo', 'propertyId'], ['pbctCdtnNo', 'auctionConditionId'], ['onbidCltrno', 'listingId'],
+    ['onbidPbancNo', 'noticeId'], ['pbctNo', 'auctionId'], ['pbctStatCd', 'resultStatusCode'],
 ];
+const DROPPED = ['dspsMthodCd', 'cltrUsgLclsCtgrId', 'cltrUsgMclsCtgrId', 'cltrUsgSclsCtgrId', 'cltrUsgLclsCtgrNm', 'cltrUsgMclsCtgrNm', 'cltrUsgSclsCtgrNm', 'pbctsn'];
 const CONVERT = { num, date: kstDateTime, asset: (v) => ASSET_CATEGORY_EN[v] ?? v };
 
 await Actor.init();
@@ -49,9 +58,9 @@ const endpoint = await resolveEndpoint(BASE, OPERATIONS, params);
 const pushed = await crawl({
     endpoint, params, maxItems: Math.min(Number(input.maxItems ?? 100), 10000), maxPages: Number(input.maxPages ?? 50),
     toRows: (item) => {
-        const row = mapFields(item, FIELDS, [], CONVERT);
+        const row = mapFields(item, FIELDS, DROPPED, CONVERT);
         row.resultStatus = STATUS_EN[row.resultStatusKo] ?? null;
-        row.winningBidToAppraisalPct = row.winningBidKrw && row.appraisalKrw ? Math.round((row.winningBidKrw / row.appraisalKrw) * 1000) / 10 : null;
+        row.usageCategoryKo = [item.cltrUsgLclsCtgrNm, item.cltrUsgMclsCtgrNm, item.cltrUsgSclsCtgrNm].filter(Boolean).join(' > ') || null;
         row.propertyType = propertyType;
         row.source = 'onbid.co.kr (KAMCO) via data.go.kr';
         if (input.soldOnly && row.resultStatus !== 'sold') return [];

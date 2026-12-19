@@ -38,7 +38,11 @@ for (const lot of lots) {
     if (pad4(lot.subLotNumber)) params.ji = pad4(lot.subLotNumber);
     pushed += await crawl({
         endpoint: ENDPOINT, params, maxItems: maxItems - pushed, maxPages: Number(input.maxPages ?? 20),
-        toRows: (item) => [{ ...mapFields(item, FIELDS, [], { num, date: kstDateTime }), source: 'MOLIT building register via data.go.kr' }],
+        toRows: (item) => {
+            const row = mapFields(item, FIELDS, ['rnum', 'regstrKindCd', 'mainAtchGbCd', 'strctCd', 'mainPurpsCd', 'roofCd'], { num, date: kstDateTime });
+            for (const k of Object.keys(row)) if (row[k] === '') row[k] = null;
+            return [{ ...row, source: 'MOLIT building register via data.go.kr' }];
+        },
     });
     if (pushed >= maxItems) break;
 }

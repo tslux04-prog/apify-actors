@@ -21,6 +21,10 @@ const FIELDS = [
     ['SHIP_PRARG_DD', 'shipmentDate', 'date'],
     ['DATA_REG_DT', 'registeredAt', 'date'],
     ['APP_NO', 'applicationNumber'],
+    ['EFFIC', 'efficiency'], ['CONS_EFFIC', 'energyEfficiency'], ['SAMPLE_EFFIC', 'sampleEfficiency'],
+    ['INPUT_PWR', 'inputPower'], ['MEAS_CONS_PWR', 'measuredPowerConsumption'], ['WAIT_PWR', 'standbyPower'],
+    ['CAPA', 'capacity'], ['MAX_CAPA', 'maxCapacity'], ['STANDARD_CONS_AREA', 'standardCoverageArea'],
+    ['FAN_DIAMETER', 'fanDiameter'], ['FORM_CODE', 'formKo'], ['BR_NUM', 'businessRegistrationNumber'],
 ];
 
 await Actor.init();
@@ -38,7 +42,12 @@ for (const op of groups) {
     try {
         pushed += await crawl({
             endpoint: `${BASE}/${op}`, params, maxItems: maxItems - pushed, maxPages: Number(input.maxPages ?? 20), label: op,
-            toRows: (item) => [{ ...mapFields(item, FIELDS, [], { num, date: kstDateTime }), productGroup: op, source: 'Korea Energy Agency via data.go.kr' }],
+            toRows: (item) => {
+                const row = mapFields(item, FIELDS, [], { num, date: kstDateTime });
+                for (const k of Object.keys(row)) if (row[k] === 'NULL') row[k] = null;
+                if (!row.model && !row.company) return [];
+                return [{ ...row, productGroup: op, source: 'Korea Energy Agency via data.go.kr' }];
+            },
         });
     } catch (e) {
         log.warning(`${op}: ${e.message.slice(0, 200)}`);

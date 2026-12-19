@@ -11,13 +11,20 @@ const RANKINGS = {
 const ITEM_TYPE = { realEstate: '부동산', movable: '동산', vehicle: '자동차' };
 
 const FIELDS = [
-    ['rnk', 'rank', 'num'], ['rank', 'rank', 'num'],
+    ['sn', 'rank', 'num'],
     ['onbidCltrNm', 'itemTitle'],
+    ['pbctStatNm', 'statusKo'],
     ['apslEvlAmt', 'appraisalKrw', 'num'],
     ['lowstBidPrcIndctCont', 'minimumBidKrw', 'num'],
-    ['cltrBidEndDt', 'bidEnd', 'date'],
-    ['cltrMngNo', 'propertyId'], ['pbctCdtnNo', 'auctionConditionId'],
+    ['apslPrcCtrsLowstBidRto', 'minimumBidToAppraisalPct', 'num'],
+    ['frstCtrsLowstBidPrcRto', 'minimumBidToFirstRoundPct', 'num'],
+    ['cltrBidBgngDt', 'bidStart', 'date'], ['cltrBidEndDt', 'bidEnd', 'date'],
+    ['prptDivNm', 'assetCategoryKo'], ['dspsMthodNm', 'disposalMethodKo'],
+    ['thnlImgUrlAdr', 'thumbnailUrl'], ['totDt', 'rankingDate', 'date'],
+    ['cltrMngNo', 'propertyId'], ['pbctCdtnNo', 'auctionConditionId'], ['onbidPbancNo', 'noticeId'], ['pbctNo', 'auctionId'],
 ];
+const DROPPED = ['cltrDivNm', 'prptDivCd', 'dspsMthodCd', 'pbctStatCd', 'cltrUsgLclsCtgrId', 'cltrUsgMclsCtgrId', 'cltrUsgSclsCtgrId',
+    'cltrUsgLclsCtgrNm', 'cltrUsgMclsCtgrNm', 'cltrUsgSclsCtgrNm'];
 
 await Actor.init();
 const input = (await Actor.getInput()) ?? {};
@@ -31,8 +38,8 @@ const endpoint = await resolveEndpoint(RANKINGS[ranking].base, RANKINGS[ranking]
 const pushed = await crawl({
     endpoint, params, maxItems: Math.min(Number(input.maxItems ?? 100), 1000), maxPages: 10,
     toRows: (item) => {
-        const row = mapFields(item, FIELDS, [], { num, date: kstDateTime });
-        if (row.minimumBidKrw && row.appraisalKrw) row.minimumBidToAppraisalPct = Math.round((row.minimumBidKrw / row.appraisalKrw) * 1000) / 10;
+        const row = mapFields(item, FIELDS, DROPPED, { num, date: kstDateTime });
+        row.usageCategoryKo = [item.cltrUsgLclsCtgrNm, item.cltrUsgMclsCtgrNm, item.cltrUsgSclsCtgrNm].filter(Boolean).join(' > ') || null;
         return [{ ranking, itemType, ...row, source: 'onbid.co.kr (KAMCO) via data.go.kr', fetchedAt: new Date().toISOString() }];
     },
 });
