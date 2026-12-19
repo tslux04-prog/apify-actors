@@ -1,0 +1,9 @@
+{
+  "name": "korea-building-register",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "South Korean building register (MOLIT): building use, structure, floors, area and approval date by lot, via the official open API.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.0" }
+}

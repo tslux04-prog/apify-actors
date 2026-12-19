@@ -1,0 +1,15 @@
+{
+  "title": "Onbid sold prices",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "propertyType": { "title": "Property type", "type": "string", "description": "What kind of asset.", "editor": "select", "enum": ["vehicle", "movable", "realEstate"], "enumTitles": ["Vehicles (자동차)", "Equipment and goods (동산)", "Real estate (부동산)"], "default": "vehicle" },
+    "soldOnly": { "title": "Sold items only", "type": "boolean", "description": "Only items with a winning bid.", "default": true },
+    "keyword": { "title": "Keyword", "type": "string", "editor": "textfield", "description": "Optional, in Korean: maker, model or region, e.g. 현대, 포터, 서울." },
+    "bidOpenFrom": { "title": "Bid opening date from (YYYY-MM-DD)", "type": "string", "editor": "textfield", "description": "Default: 30 days before the end date." },
+    "bidOpenTo": { "title": "Bid opening date to (YYYY-MM-DD)", "type": "string", "editor": "textfield", "description": "Default: today (Korea time). Past dates only." },
+    "assetCategories": { "title": "Asset categories", "type": "array", "editor": "select", "description": "Leave empty for all categories.", "items": { "type": "string", "enum": ["seized", "national", "public", "financialCollateral", "surplus", "otherGeneral", "foreclosed", "trust", "publicDevelopment", "bankruptcy"] }, "default": [] },
+    "maxItems": { "title": "Max results", "type": "integer", "description": "You are charged per result, so set a limit.", "minimum": 1, "maximum": 10000, "default": 100 },
+    "maxPages": { "title": "Max pages to scan", "type": "integer", "description": "Each page reads 100 results before filters.", "minimum": 1, "maximum": 300, "default": 50 }
+  }
+}

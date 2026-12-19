@@ -1,0 +1,10 @@
+{
+  "title": "Onbid rankings",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "ranking": { "title": "Ranking", "type": "string", "description": "Which list to get.", "editor": "select", "enum": ["bargains", "mostWatched", "mostViewed"], "enumTitles": ["Biggest price drops (저감률)", "Most watched (관심물건)", "Most viewed (조회수)"], "default": "bargains" },
+    "itemType": { "title": "Item type", "type": "string", "description": "Real estate, equipment and goods, or vehicles.", "editor": "select", "enum": ["realEstate", "movable", "vehicle"], "enumTitles": ["Real estate (부동산)", "Equipment and goods (동산)", "Vehicles (자동차)"], "default": "realEstate" },
+    "maxItems": { "title": "Max results", "type": "integer", "description": "You are charged per result.", "minimum": 1, "maximum": 1000, "default": 50 }
+  }
+}

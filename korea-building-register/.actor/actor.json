@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-building-register",
+  "title": "Korea Building Register - Building Info by Address (MOLIT)",
+  "description": "South Korean building register (MOLIT): building use, structure, floors, area and approval date by lot, via the official open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

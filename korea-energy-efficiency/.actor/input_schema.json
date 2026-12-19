@@ -1,0 +1,12 @@
+{
+  "title": "Korea energy efficiency ratings",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "model": { "title": "Model name contains", "type": "string", "editor": "textfield", "description": "Optional, e.g. RF85 or AF17." },
+    "company": { "title": "Company", "type": "string", "editor": "textfield", "description": "Optional, in Korean, e.g. 삼성전자, 엘지전자." },
+    "productGroups": { "title": "Product groups", "type": "array", "editor": "stringList", "description": "Optional list like EEP_01_LIST. Leave empty for all groups (refrigerators, air conditioners, washing machines, TVs, lamps, motors and more).", "default": [] },
+    "maxItems": { "title": "Max results", "type": "integer", "description": "You are charged per result, so set a limit.", "minimum": 1, "maximum": 50000, "default": 100 },
+    "maxPages": { "title": "Max pages per product group", "type": "integer", "description": "Each page reads 100 products.", "minimum": 1, "maximum": 500, "default": 20 }
+  }
+}

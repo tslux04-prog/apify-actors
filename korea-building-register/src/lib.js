@@ -1,0 +1,111 @@
+// Shared helpers for data.go.kr actors: paging, error handling, field-name logging.
+import { Actor, log } from 'apify';
+
+export const PAGE_SIZE = 100;
+
+export function kstDateTime(v) {
+    const m = /^(\d{4})-?(\d{2})-?(\d{2})(\d{2})?(\d{2})?/.exec(String(v ?? ''));
+    if (!m) return v ?? null;
+    if (!m[4]) return `${m[1]}-${m[2]}-${m[3]}`;
+    return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5] ?? '00'}:00+09:00`;
+}
+
+export function todayKst() {
+    return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+export function addDays(isoDate, days) {
+    const d = new Date(`${isoDate}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+}
+
+export const num = (v) => (v === null || v === undefined || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
+const looseKey = (k) => String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
+
+// fields: [[apiName, englishName, convert?]]; unknown fields are kept under their API names.
+export function mapFields(raw, fields, dropped = [], convert = {}) {
+    const byLoose = {};
+    for (const [k, v] of Object.entries(raw)) byLoose[looseKey(k)] = typeof v === 'string' ? v.trim() : v;
+    const known = new Set([...fields.map(([a]) => a), ...dropped].map(looseKey));
+    const out = {};
+    for (const [api, name, conv] of fields) {
+        const v = byLoose[looseKey(api)];
+        if (out[name] !== undefined && (v === undefined || v === null || v === '')) continue;
+        out[name] = v === undefined || v === null || v === '' || v === '-' ? null : conv ? (convert[conv] ?? ((x) => x))(v) : v;
+    }
+    for (const [k, v] of Object.entries(raw)) if (!known.has(looseKey(k))) out[k] = typeof v === 'string' ? v.trim() : v;
+    return out;
+}
+
+function extractPage(json) {
+    const gateway = json.OpenAPI_ServiceResponse?.cmmMsgHeader;
+    if (gateway) throw new Error(`data.go.kr refused the request: ${gateway.errMsg} (${gateway.returnAuthMsg})`);
+    const root = json.response ?? json;
+    const header = root.header ?? {};
+    const body = root.body ?? root;
+    let items = body.items?.item ?? body.items ?? body.item ?? body.data ?? [];
+    if (!Array.isArray(items)) items = items ? [items] : [];
+    return { header, items, totalCount: Number(body.totalCount ?? items.length) };
+}
+
+export async function fetchPage(endpoint, params) {
+    const url = `${endpoint}?${new URLSearchParams(params)}`;
+    for (let attempt = 1; ; attempt++) {
+        const res = await fetch(url, { headers: { Accept: 'application/json' } });
+        const text = await res.text();
+        let json;
+        try { json = JSON.parse(text); } catch {
+            if (attempt >= 3) throw new Error(`API returned non-JSON (HTTP ${res.status}): ${text.slice(0, 300)}`);
+            log.warning(`Non-JSON answer (HTTP ${res.status}), retrying in ${attempt * 2}s`);
+            await new Promise((r) => setTimeout(r, attempt * 2000));
+            continue;
+        }
+        const page = extractPage(json);
+        const code = page.header.resultCode ?? json.resultCode;
+        if (code && !['00', '0', '000', 'INFO-000'].includes(String(code))) {
+            throw new Error(`API error ${code}: ${page.header.resultMsg ?? json.resultMsg}`);
+        }
+        return page;
+    }
+}
+
+// Pages through an API until maxItems rows are saved. toRows(item) returns rows (0 or more) to save.
+export async function crawl({ endpoint, params, maxItems, toRows, maxPages = 100, label = 'API' }) {
+    let pushed = 0;
+    let logged = false;
+    for (let page = 1; pushed < maxItems && page <= maxPages; page++) {
+        const { items, totalCount } = await fetchPage(endpoint, { ...params, pageNo: String(page), numOfRows: String(PAGE_SIZE) });
+        if (!items.length) break;
+        if (!logged) { logged = true; log.info(`${label} field names: ${Object.keys(items[0]).map((k) => JSON.stringify(k)).join(', ')}`); }
+        const rows = (await Promise.all(items.map(toRows))).flat().slice(0, maxItems - pushed);
+        if (rows.length) await Actor.pushData(rows);
+        pushed += rows.length;
+        log.info(`Page ${page}: saved ${rows.length} (total ${pushed}, ${totalCount} available)`);
+        if (page * PAGE_SIZE >= totalCount) break;
+    }
+    return pushed;
+}
+
+export function requireKey() {
+    const key = process.env.DATA_GO_KR_KEY || process.env.ONBID_SERVICE_KEY;
+    if (!key) throw new Error('Actor owner setup missing: set the ONBID_SERVICE_KEY environment variable (secret).');
+    return key;
+}
+
+// Some operation names are not published; try candidates in order and remember the first that answers.
+export async function resolveEndpoint(base, candidates, params) {
+    let lastError;
+    for (const op of candidates) {
+        const endpoint = `${base}/${op}`;
+        try {
+            await fetchPage(endpoint, { ...params, pageNo: '1', numOfRows: '1' });
+            log.info(`Using ${endpoint}`);
+            return endpoint;
+        } catch (e) {
+            if (/refused the request/.test(e.message) && !/NOT_FOUND|NO_OPENAPI/i.test(e.message)) throw e;
+            lastError = e;
+        }
+    }
+    throw new Error(`No working operation among ${candidates.join(', ')}: ${lastError?.message}`);
+}

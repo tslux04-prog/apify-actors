@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-energy-efficiency",
+  "title": "Korea Energy Efficiency Ratings - Appliances by Model (KEA)",
+  "description": "South Korean energy efficiency grade database (Korea Energy Agency): appliances by model with grade, power use and manufacturer, via the official open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

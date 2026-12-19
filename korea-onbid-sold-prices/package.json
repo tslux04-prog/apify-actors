@@ -1,0 +1,9 @@
+{
+  "name": "korea-onbid-sold-prices",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Winning bids and results of South Korean public auctions for vehicles, equipment and real estate (KAMCO Onbid), via the official open API.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.0" }
+}

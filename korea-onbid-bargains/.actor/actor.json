@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-onbid-bargains",
+  "title": "Korea Public Auction Bargains & Trending (Onbid / KAMCO)",
+  "description": "Biggest price drops, most-watched and most-viewed items at South Korean public auctions (KAMCO Onbid), via the official open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

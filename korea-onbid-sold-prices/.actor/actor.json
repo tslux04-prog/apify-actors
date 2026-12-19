@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-onbid-sold-prices",
+  "title": "Korea Public Auction Sold Prices - Cars, Equipment, Property (Onbid)",
+  "description": "Winning bids and results of South Korean public auctions for vehicles, equipment and real estate (KAMCO Onbid), via the official open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

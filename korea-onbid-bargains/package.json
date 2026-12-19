@@ -1,0 +1,9 @@
+{
+  "name": "korea-onbid-bargains",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Biggest price drops, most-watched and most-viewed items at South Korean public auctions (KAMCO Onbid), via the official open API.",
+  "main": "src/main.js",
+  "scripts": { "start": "node src/main.js" },
+  "dependencies": { "apify": "^3.2.0" }
+}

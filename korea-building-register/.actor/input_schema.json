@@ -1,0 +1,13 @@
+{
+  "title": "Korea building register",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "legalDongCode": { "title": "Legal dong code (10 digits)", "type": "string", "editor": "textfield", "description": "법정동코드, e.g. 1168010100 for Yeoksam-dong, Gangnam-gu, Seoul.", "default": "1168010100" },
+    "mainLotNumber": { "title": "Main lot number (본번)", "type": "string", "editor": "textfield", "description": "Optional, e.g. 736. Leave empty for every building in the dong." },
+    "subLotNumber": { "title": "Sub lot number (부번)", "type": "string", "editor": "textfield", "description": "Optional, e.g. 1." },
+    "lots": { "title": "Several lots", "type": "array", "editor": "json", "description": "Optional list instead of the fields above: [{\"legalDongCode\":\"1168010100\",\"mainLotNumber\":\"736\",\"subLotNumber\":\"1\"}]", "default": [] },
+    "maxItems": { "title": "Max results", "type": "integer", "description": "You are charged per result, so set a limit.", "minimum": 1, "maximum": 20000, "default": 100 },
+    "maxPages": { "title": "Max pages per lot", "type": "integer", "description": "Each page reads 100 buildings.", "minimum": 1, "maximum": 500, "default": 20 }
+  }
+}
