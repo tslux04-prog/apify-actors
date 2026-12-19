@@ -27,10 +27,13 @@ function summarize(city) {
         populationTime: p.PPLTN_TIME ?? null,
         forecast: (p.FCST_PPLTN ?? []).map((f) => ({ time: f.FCST_TIME, congestion: CONGESTION_EN[f.FCST_CONGEST_LVL] ?? f.FCST_CONGEST_LVL, peopleMin: num(f.FCST_PPLTN_MIN), peopleMax: num(f.FCST_PPLTN_MAX) })),
         temperatureC: num(w.TEMP),
-        feelsLikeC: num(w.SENSIBLE_TEMP),
+        feelsLikeC: num(w.SENSIBLE_TEMP ?? w.SENSIBLE_TEMPERATURE ?? w.FEEL_TEMP),
+        humidityPct: num(w.HUMIDITY),
+        airQualityKo: w.AIR_IDX ?? null,
         pm10: num(w.PM10),
         pm25: num(w.PM25),
         precipitationMessageKo: w.PCP_MSG ?? null,
+        roadTraffic: ({ 원활: 'smooth', 서행: 'slow', 정체: 'congested' })[road.ROAD_TRAFFIC_IDX] ?? null,
         roadTrafficKo: road.ROAD_TRAFFIC_IDX ?? null,
         roadSpeedKmh: num(road.ROAD_TRAFFIC_SPD),
         roadMessageKo: road.ROAD_MSG ?? null,
@@ -54,7 +57,7 @@ for (const place of places) {
         const json = JSON.parse(text);
         const city = json.CITYDATA;
         if (!city) { log.warning(`${place}: ${JSON.stringify(json.RESULT ?? json).slice(0, 200)}`); continue; }
-        if (!saved) log.info(`API field names: ${Object.keys(city).join(', ')}`);
+        if (!saved) log.info(`API field names: ${Object.keys(city).join(', ')} | weather: ${Object.keys((Array.isArray(city.WEATHER_STTS) ? city.WEATHER_STTS[0] : city.WEATHER_STTS) ?? {}).join(', ')}`);
         const row = { ...summarize(city), fetchedAt: new Date().toISOString(), source: 'Seoul Metropolitan Government (data.seoul.go.kr)' };
         if (input.includeRaw) row.raw = city;
         await Actor.pushData(row);
