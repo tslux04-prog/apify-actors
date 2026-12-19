@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "korea-onbid-vehicles-equipment",
-  "title": "Korea Public Auction Equipment, Goods & Memberships (Onbid / KAMCO)",
+  "title": "Korea Public Auction Equipment & Goods (Onbid / KAMCO)",
   "description": "Machinery, IT equipment, surplus goods, memberships and other movable property at South Korean government public auctions (KAMCO Onbid), via the official open API.",
   "version": "0.1",
   "input": "./input_schema.json",
