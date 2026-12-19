@@ -1,0 +1,13 @@
+{
+  "name": "korea-onbid-vehicles",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Korea Onbid (KAMCO) vehicle auction listings via the official data.go.kr API",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

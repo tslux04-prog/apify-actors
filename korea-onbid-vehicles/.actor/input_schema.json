@@ -1,0 +1,75 @@
+{
+  "title": "Onbid vehicles",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "region": {
+      "title": "Region or name contains",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean: region, maker or model, e.g. 서울, 현대, 포터, 쏘나타."
+    },
+    "assetCategories": {
+      "title": "Asset categories",
+      "type": "array",
+      "description": "Leave empty for all categories.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "seized",
+          "national",
+          "public",
+          "financialCollateral",
+          "surplus",
+          "otherGeneral",
+          "foreclosed",
+          "trust",
+          "publicDevelopment",
+          "bankruptcy"
+        ],
+        "enumTitles": [
+          "Seized for tax (압류재산)",
+          "National property (국유재산)",
+          "Public property (공유재산)",
+          "Financial collateral (금융권담보재산)",
+          "Surplus goods (불용품)",
+          "Other general (기타일반재산)",
+          "Foreclosed (수탁재산)",
+          "Trust (신탁재산)",
+          "Public development (공공개발)",
+          "Bankruptcy (파산재산)"
+        ]
+      },
+      "default": []
+    },
+    "privateSaleOnly": {
+      "title": "Private sale only",
+      "type": "boolean",
+      "description": "Only properties that failed at auction and can now be bought by private contract (수의계약).",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "You are charged per result, so set a limit.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 100
+    },
+    "includeUnscheduled": {
+      "title": "Include listings without an upcoming bid date",
+      "type": "boolean",
+      "description": "Off: only listings whose bidding has not ended yet.",
+      "default": false
+    },
+    "maxPages": {
+      "title": "Max pages to scan",
+      "type": "integer",
+      "description": "Each page reads 100 Onbid listings before filters. Raise it for narrow regions.",
+      "minimum": 1,
+      "maximum": 300,
+      "default": 50
+    }
+  }
+}
