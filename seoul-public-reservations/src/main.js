@@ -47,8 +47,10 @@ for (let start = 1; pushed < maxItems; start += 1000) {
         const o = {};
         for (const [api, name] of Object.entries(FIELDS)) o[name] = clean(r[api]);
         for (const [k, v] of Object.entries(r)) if (!(k in FIELDS)) o[k] = clean(v);
+        for (const k of ['serviceStart', 'serviceEnd', 'bookingStart', 'bookingEnd']) { const m = String(o[k] ?? '').match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}:\d{2})/); if (m) o[k] = `${m[1]}T${m[2]}+09:00`; }
         o.latitude = num(o.latitude); o.longitude = num(o.longitude);
         o.status = STATUS_EN[o.statusKo] ?? null;
+        for (const k of ['DIV', 'SERVICE']) delete o[k];
         o.isFree = o.feeKo ? /무료/.test(o.feeKo) : null;
         o.source = '서울특별시 공공데이터 (Seoul Open Data Plaza, public service reservations). Not affiliated with Seoul Metropolitan Government.';
         if (input.category && !`${o.categoryKo} ${o.subcategoryKo} ${o.kindKo}`.includes(input.category)) continue;
