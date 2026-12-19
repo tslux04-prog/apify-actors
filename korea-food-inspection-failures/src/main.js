@@ -29,8 +29,8 @@ const key = process.env.FOODSAFETY_KEY;
 if (!key) throw new Error('Actor owner setup missing: set the FOODSAFETY_KEY environment variable (secret).');
 const maxItems = Math.min(Number(input.maxItems ?? 100), 20000);
 const keyword = (input.keyword ?? '').trim();
-let pushed = 0; let logged = false;
-for (let start = 1; pushed < maxItems; start += PAGE) {
+let pushed = 0; let logged = false; const all = [];
+for (let start = 1; start < 200000; start += PAGE) {
     const res = await fetch(`${BASE}/${encodeURIComponent(key)}/${SERVICE}/json/${start}/${start + PAGE - 1}`);
     const text = await res.text();
     let json;
@@ -41,12 +41,14 @@ for (let start = 1; pushed < maxItems; start += PAGE) {
     const items = body.row ?? [];
     if (!items.length) break;
     if (!logged) { logged = true; log.info(`API field names: ${Object.keys(items[0]).join(', ')}`); }
-    const rows = items.map(mapRow).filter((r) => !keyword || JSON.stringify(r).includes(keyword)).slice(0, maxItems - pushed);
-    if (rows.length) await Actor.pushData(rows);
-    pushed += rows.length;
+    all.push(...items.map(mapRow).filter((r) => !keyword || JSON.stringify(r).includes(keyword)));
     const total = Number(body.total_count ?? 0);
-    log.info(`Records ${start}-${start + items.length - 1}: saved ${rows.length} (total ${pushed}, ${total} available)`);
+    log.info(`Fetched ${start + items.length - 1} of ${total}`);
     if (start + PAGE > total) break;
 }
-log.info(`Done. ${pushed} records saved.`);
+all.sort((a, b) => String(b.registeredAt ?? '').localeCompare(String(a.registeredAt ?? ''))); // newest first
+const rows = all.slice(0, maxItems);
+if (rows.length) await Actor.pushData(rows);
+pushed = rows.length;
+log.info(`Done. ${pushed} records saved (newest first).`);
 await Actor.exit();
