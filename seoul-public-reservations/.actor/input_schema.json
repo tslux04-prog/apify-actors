@@ -1,0 +1,33 @@
+{
+  "title": "Seoul public reservations",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "category": {
+      "title": "Category contains",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean, e.g. 체육시설, 교육, 문화행사, 시설대관."
+    },
+    "district": {
+      "title": "District",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean, e.g. 마포구."
+    },
+    "openOnly": {
+      "title": "Only open for booking",
+      "type": "boolean",
+      "description": "Only items whose status is 접수중 (accepting).",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "You are charged per result, so set a limit.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 200
+    }
+  }
+}

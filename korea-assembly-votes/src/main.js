@@ -30,7 +30,8 @@ const BILL_TALLY_CANDIDATES = ['ncocpgfiaoituanbr', 'nwbpacrgavhjryiph']; // 의
 const BILLS = 'nzmimeepazxkubdpn';
 const VOTE_EN = { 찬성: 'yes', 반대: 'no', 기권: 'abstain', 불참: 'absent' };
 const FIELDS = { HG_NM: 'nameKo', HJ_NM: 'nameHanja', POLY_NM: 'partyKo', ORIG_NM: 'constituencyKo', MEMBER_NO: 'memberNumber', MONA_CD: 'memberCode',
-    RESULT_VOTE_MOD: 'voteKo', BILL_ID: 'billId', BILL_NO: 'billNumber', BILL_NAME: 'billNameKo', VOTE_DATE: 'voteDate', AGE: 'assemblyTerm', CURR_COMMITTEE: 'committeeKo', BILL_URL: 'billUrl', LAW_TITLE: 'lawTitleKo', DEPT_CD: 'deptCode', CURR_COMMITTEE_ID: 'committeeId', DISP_ORDER: 'order', BILL_NAME_URL: 'billNameUrl', SESSION_CD: 'session', CURRENTS_CD: 'sitting' };
+    RESULT_VOTE_MOD: 'voteKo', BILL_ID: 'billId', BILL_NO: 'billNumber', BILL_NAME: 'billNameKo', VOTE_DATE: 'voteDate', AGE: 'assemblyTerm', CURR_COMMITTEE: 'committeeKo', BILL_URL: 'billUrl', LAW_TITLE: 'lawTitleKo', DEPT_CD: 'deptCode', CURR_COMMITTEE_ID: 'committeeId', DISP_ORDER: 'order', BILL_NAME_URL: 'billNameUrl', SESSION_CD: 'session', CURRENTS_CD: 'sitting', POLY_CD: 'partyCode', ORIG_CD: 'constituencyCode' };
+const PARTY_EN = { 더불어민주당: 'Democratic Party of Korea', 국민의힘: 'People Power Party', 조국혁신당: 'Rebuilding Korea Party', 개혁신당: 'Reform Party', 진보당: 'Progressive Party', 기본소득당: 'Basic Income Party', 사회민주당: 'Social Democratic Party', 무소속: 'Independent' };
 await Actor.init();
 const input = (await Actor.getInput()) ?? {};
 const key = process.env.ASSEMBLY_KEY;
@@ -71,7 +72,7 @@ for (const billId of billIds) {
         const { rows, total } = await asmPage(key, VOTES, { AGE: age, BILL_ID: billId }, page, 300);
         if (!rows.length) break;
         if (!logged) { logged = true; log.info(`API field names: ${Object.keys(rows[0]).join(', ')}`); }
-        const out = rows.map((r) => { const o = mapFields(r, FIELDS); o.vote = VOTE_EN[o.voteKo] ?? null; o.source = 'Korean National Assembly (open.assembly.go.kr)'; return o; }).slice(0, maxItems - pushed);
+        const out = rows.map((r) => { const o = mapFields(r, FIELDS); o.vote = VOTE_EN[o.voteKo] ?? null; o.party = PARTY_EN[o.partyKo] ?? null; o.assemblyTerm = o.assemblyTerm ? Number(o.assemblyTerm) : null; { const m = String(o.voteDate ?? '').match(/^(\d{4})(\d{2})(\d{2})\s*(\d{2})?(\d{2})?(\d{2})?/); if (m) o.voteDate = m[4] ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}+09:00` : `${m[1]}-${m[2]}-${m[3]}`; } o.source = 'Korean National Assembly (open.assembly.go.kr)'; return o; }).slice(0, maxItems - pushed);
         await Actor.pushData(out);
         pushed += out.length; n += out.length;
         if (page * 300 >= total) break;

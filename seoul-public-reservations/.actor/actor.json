@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "seoul-public-reservations",
+  "title": "Seoul Public Facility & Program Reservations",
+  "description": "Bookable Seoul city services: sports facilities, classes, cultural programs, venues, with status, dates, fee, place, coordinates and booking link, via Seoul Open Data Plaza.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

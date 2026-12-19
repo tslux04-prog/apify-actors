@@ -23,7 +23,7 @@ const SERVICE = 'culturalEventInfo';
 const FIELDS = { CODENAME: 'categoryKo', GUNAME: 'districtKo', TITLE: 'titleKo', DATE: 'dateTextKo', PLACE: 'venueKo', ORG_NAME: 'organizerKo',
     USE_TRGT: 'audienceKo', USE_FEE: 'feeKo', PLAYER: 'performersKo', PROGRAM: 'programKo', ETC_DESC: 'notesKo', ORG_LINK: 'detailUrl',
     MAIN_IMG: 'imageUrl', RGSTDATE: 'registeredDate', TICKET: 'ticketTypeKo', STRTDATE: 'startDate', END_DATE: 'endDate', THEMECODE: 'themeKo',
-    LOT: 'longitudeRaw', LAT: 'latitudeRaw', IS_FREE: 'isFreeKo', HMPG_ADDR: 'seoulCultureUrl' };
+    LOT: 'longitudeRaw', LAT: 'latitudeRaw', IS_FREE: 'isFreeKo', HMPG_ADDR: 'seoulCultureUrl', INQUIRY: 'contactPhone', PRO_TIME: 'timeKo' };
 const CAT_EN = { '전시/미술': 'exhibition_art', 클래식: 'classical', '축제-문화/예술': 'festival_culture_art', '축제-전통/역사': 'festival_tradition', '축제-자연/경관': 'festival_nature', '축제-시민화합': 'festival_community', '축제-기타': 'festival_other', 콘서트: 'concert', '뮤지컬/오페라': 'musical_opera', '연극': 'theater', 무용: 'dance', 국악: 'korean_traditional_music', '독주/독창회': 'recital', '교육/체험': 'education_experience', '영화': 'film', 기타: 'other' };
 await Actor.init();
 const input = (await Actor.getInput()) ?? {};

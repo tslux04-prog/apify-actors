@@ -1,0 +1,29 @@
+{
+  "title": "Korea National Assembly vote results",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "assemblyTerm": {
+      "title": "Assembly term",
+      "type": "integer",
+      "description": "22 is the current National Assembly (2024-2028).",
+      "minimum": 20,
+      "maximum": 30,
+      "default": 22
+    },
+    "billName": {
+      "title": "Bill name contains",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean, e.g. 인공지능, 세법."
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "You are charged per result, so set a limit.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 200
+    }
+  }
+}

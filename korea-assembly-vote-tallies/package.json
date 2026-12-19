@@ -1,0 +1,13 @@
+{
+  "name": "korea-assembly-vote-tallies",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Plenary vote results for South Korean bills: yes, no, abstain counts, result and date, via the official 열린국회정보 open API.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

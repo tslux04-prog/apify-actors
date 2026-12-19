@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "korea-assembly-vote-tallies",
+  "title": "Korea National Assembly Plenary Vote Results by Bill",
+  "description": "Plenary vote results for South Korean bills: yes, no, abstain counts, result and date, via the official 열린국회정보 open API.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}
