@@ -41,17 +41,18 @@ const CODE_EN = {
     disposal: (v) => ({ '0001': 'sale', '0002': 'lease' }[v] ?? v),
     bidMethod: (v) => ({ '0001': 'internet', '0002': 'onsite' }[v] ?? v),
     date: kstDateTime, num, yn,
+    fuel: (v) => ({ 가솔린: 'gasoline', 휘발유: 'gasoline', 디젤: 'diesel', 경유: 'diesel', LPG: 'lpg', 전기: 'electric', 하이브리드: 'hybrid', 수소: 'hydrogen', CNG: 'cng' }[v] ?? null),
+    transmission: (v) => ({ 오토: 'automatic', 자동: 'automatic', 수동: 'manual' }[v] ?? null),
 };
 
 // Every field the API returns (checked against a real response on 2026-12-19), in output order.
 // Fields whose meaning is not certain are kept under their original names.
 const FIELDS = [
     ['onbidCltrNm', 'itemTitle'],
-    ['prptNm', 'itemName'], ['mvastCmdtyNm', 'itemDescriptionKo'],
-    ['cltrMkrNm', 'maker'], ['mdlNm', 'model'], ['mnftYr', 'manufactureYear'], ['qntyCont', 'quantity'],
-    ['mvastSizeCont', 'sizeKo'], ['cltrWt', 'weight'], ['prdlcPlorCont', 'originKo'], ['usePerdQnty', 'usagePeriod'],
-    ['autrNm', 'artistKo'], ['mbsNm', 'membershipName'], ['mbsSctnoCont', 'membershipNumber'],
-    ['cltrCstdPlcNm', 'storageLocationKo'],
+    ['cltrMkrNm', 'maker'], ['carMdlNm', 'model'], ['yrmdl', 'modelYear'],
+    ['drvDstc', 'mileageKm', 'num'], ['fuelCont', 'fuel', 'fuel'], ['fuelCont', 'fuelKo'],
+    ['pnsNm', 'transmission', 'transmission'], ['dsvlm', 'engineDisplacementCc', 'num'],
+    ['carVhknNm', 'vehicleClassKo'], ['carColrNm', 'colorKo'], ['vhrnoCont', 'plateNumber'], ['qntyCont', 'quantityKo'],
     ['lctnSdnm', 'province'], ['lctnSggnm', 'city'], ['lctnEmdNm', 'town'],
     ['pbctStatNm', 'statusKo'],
     ['apslEvlAmt', 'appraisalKrw', 'num'],
@@ -75,7 +76,7 @@ const FIELDS = [
     ['mdfcnDt', 'updatedAt', 'date'],
 ];
 // Codes already given as names, and the category ids, are dropped.
-const DROPPED = ['landSqms', 'bldSqms', 'evcRsbyTrgtCont', 'cltrPrdctNm', 'ltnoPnu', 'rdnmPnu', 'bidMthodCd', 'cptnMthodCd', 'totalamtUnpcDivCd', 'cltrUsgLclsCtgrId', 'cltrUsgMclsCtgrId', 'cltrUsgSclsCtgrId',
+const DROPPED = ['prptNm', 'mvastCmdtyNm', 'mdlNm', 'mnftYr', 'mvastSizeCont', 'cltrWt', 'prdlcPlorCont', 'usePerdQnty', 'autrNm', 'mbsNm', 'mbsSctnoCont', 'cltrCstdPlcNm', 'landSqms', 'bldSqms', 'evcRsbyTrgtCont', 'cltrPrdctNm', 'ltnoPnu', 'rdnmPnu', 'bidMthodCd', 'cptnMthodCd', 'totalamtUnpcDivCd', 'cltrUsgLclsCtgrId', 'cltrUsgMclsCtgrId', 'cltrUsgSclsCtgrId',
     'cltrUsgLclsCtgrNm', 'cltrUsgMclsCtgrNm', 'cltrUsgSclsCtgrNm'];
 const KNOWN = new Set([...FIELDS.map(([api]) => api), ...DROPPED].map(looseKey));
 
@@ -144,7 +145,7 @@ for (let page = 1; pushed < maxItems && page <= MAX_PAGES; page++) {
     const region = (input.region ?? '').trim();
     const rows = items.map(normalize)
         .filter((r) => input.includeUnscheduled || isScheduled(r))
-        .filter((r) => !region || [r.province, r.city, r.town, r.itemTitle, r.itemName, r.itemDescriptionKo, r.maker, r.model].some((v) => v && String(v).includes(region)));
+        .filter((r) => !region || [r.province, r.city, r.town, r.itemTitle, r.maker, r.model, r.vehicleClassKo].some((v) => v && String(v).includes(region)));
     const batch = rows.slice(0, maxItems - pushed);
     await Actor.pushData(batch);
     pushed += batch.length;

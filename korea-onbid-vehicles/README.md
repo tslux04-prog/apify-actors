@@ -1,20 +1,20 @@
-# Korea Public Auction Equipment, Goods & Memberships (Onbid / KAMCO)
+# Korea Public Auction Cars & Vehicles (Onbid / KAMCO)
 
-Movable property offered at official South Korean government and public-agency auctions on **Onbid**, run by KAMCO (Korea Asset Management Corporation): rights and memberships, machinery, IT and office equipment, medical and lab equipment, agricultural goods, art and recyclables. About 2,100 items are listed at any time. Data comes from the official open API on data.go.kr.
+Cars, trucks, vans, buses, motorcycles, fire and special vehicles, and forklifts offered at official South Korean government and public-agency auctions on **Onbid**, run by KAMCO (Korea Asset Management Corporation). Data comes from the official open API on data.go.kr, not scraping.
 
 ## What you get
 
-One row per item: title and description, maker, model, year, quantity, size, storage location, appraisal value, current minimum bid, failed rounds, bid start and end, agency and a thumbnail image URL.
+One row per vehicle: maker, model, model year, mileage (km), fuel, transmission, engine size, vehicle class, color, plate number, location, appraisal value, current minimum bid, failed rounds, bid start and end, selling agency and a thumbnail URL. Fuel and transmission are also given in English.
 
 ## Use cases
 
-- Dealers and resellers sourcing surplus government equipment
-- Buyers of memberships and rights sold at public auction
-- AI agents answering "which government-surplus servers are up for auction in Korea this week?"
+- Used car exporters sourcing low-mileage ex-government vehicles from Korea
+- Dealers watching fire trucks, buses and special vehicles from public agencies
+- AI agents answering "which Hyundai trucks are up for government auction in Korea this week, and at what minimum bid?"
 
 ## Input
 
-Keyword (Korean region, maker or item word, e.g. 서울, 삼성, 지게차), asset categories, private-sale-only switch, upcoming-only filter (default on), max results.
+Keyword (Korean region, maker or model, e.g. 현대, 포터, 서울), asset categories, private-sale-only switch, upcoming-only filter (default on), max results.
 
 ## Pricing
 
@@ -22,4 +22,4 @@ Pay per result.
 
 ## Source
 
-한국자산관리공사_차세대 온비드 동산 물건목록 조회서비스, data.go.kr (free public data, no usage restrictions).
+한국자산관리공사_차세대 온비드 차량 물건목록 조회서비스, data.go.kr (free public data, no usage restrictions).
