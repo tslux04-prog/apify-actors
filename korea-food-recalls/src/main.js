@@ -22,10 +22,20 @@ function mapRow(item) {
         out[name] = v === '' || v === undefined ? null : v;
     }
     for (const [k, v] of Object.entries(item)) if (!(k in FIELDS)) out[k] = v;
-    if (out.registeredAt && /^\d{8}/.test(out.registeredAt)) {
+    for (const k of Object.keys(out)) if (out[k] === '데이터없음' || out[k] === '없음') out[k] = null;
+    if (out.registeredAt) {
         const s = String(out.registeredAt);
-        out.registeredAt = `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
+        const m = s.match(/^(\d{4})-?(\d{2})-?(\d{2})(?:[ T](\d{2}):(\d{2}):(\d{2}))?/);
+        if (m) out.registeredAt = m[4] ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}+09:00` : `${m[1]}-${m[2]}-${m[3]}`;
     }
+    const g = String(out.recallGradeKo ?? '').match(/(\d)/);
+    out.recallGrade = g ? Number(g[1]) : null; // 1 = most serious (health hazard), 3 = least
+    out.imageUrls = out.imageUrl ? String(out.imageUrl).split(',').map((u) => u.trim()).filter(Boolean) : [];
+    delete out.imageUrl;
+    const ex = String(out.expiryKo ?? '').match(/(\d{4}-\d{2}-\d{2})/);
+    out.expiryDate = ex ? ex[1] : null;
+    out.expiryType = /소비기한/.test(out.expiryKo ?? '') ? 'use_by' : /유통기한/.test(out.expiryKo ?? '') ? 'sell_by' : null;
+    out.foodCategory = { 가공식품: 'processed_food', 축산물: 'livestock_product', 농산물: 'agricultural_product', 수산물: 'fishery_product', 건강기능식품: 'health_functional_food', 식품첨가물: 'food_additive', '기구 및 용기·포장': 'utensil_container_packaging' }[out.foodCategoryKo] ?? null;
     out.source = 'Ministry of Food and Drug Safety (foodsafetykorea.go.kr)';
     return out;
 }
