@@ -20,7 +20,18 @@ function mapRow(item) {
         out[name] = v === '' || v === undefined ? null : v;
     }
     for (const [k, v] of Object.entries(item)) if (!(k in FIELDS)) out[k] = v;
-    out.status = out.resultKo ? 'decided' : 'pending';
+    const split = (v) => (v ? String(v).split(',').map((x) => x.trim()).filter(Boolean) : []);
+    out.coProposersKo = split(out.coProposersKo);
+    out.leadProposerMemberCodes = split(item.RST_MONA_CD);
+    out.coProposerMemberCodes = split(item.PUBL_MONA_CD);
+    out.committeeSubmittedDate = item.CMT_PRESENT_DT || null;
+    out.legislationCommitteeReferralDate = item.LAW_SUBMIT_DT || null;
+    out.legislationCommitteeSubmittedDate = item.LAW_PRESENT_DT || null;
+    for (const k of ['RST_MONA_CD', 'PUBL_MONA_CD', 'CMT_PRESENT_DT', 'LAW_SUBMIT_DT', 'LAW_PRESENT_DT']) delete out[k];
+    if (out.assemblyTerm) out.assemblyTerm = Number(out.assemblyTerm);
+    const RESULT_EN = { 원안가결: 'passed', 수정가결: 'passed_amended', 대안반영폐기: 'merged_into_alternative', 수정안반영폐기: 'merged_into_amendment', 폐기: 'discarded', 철회: 'withdrawn', 부결: 'rejected', 임기만료폐기: 'expired', 회기불계속폐기: 'expired' };
+    out.result = out.resultKo ? (RESULT_EN[out.resultKo.replace(/\s/g, '')] ?? 'other') : null;
+    out.status = out.resultKo ? 'decided' : out.committeeKo ? 'in_committee' : 'proposed';
     out.source = 'Korean National Assembly (open.assembly.go.kr)';
     return out;
 }
