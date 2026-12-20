@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "pptx-translation-fitter",
+  "title": "PPTX Translation Fitter – Put Translations Back into PowerPoint",
+  "description": "Put translated text back into the original PowerPoint deck and get a ready-to-deliver PPTX: overflowing text is shrunk to fit, tables are resized, emphasis is kept, and you get a PDF preview plus the list of slides a person should check.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

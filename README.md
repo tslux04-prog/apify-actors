@@ -16,3 +16,4 @@ Each folder is one Apify actor. In Apify, link the actor to this repository with
 - `korea-assembly-bills` – National Assembly bills (열린국회정보)
 - `seoul-realtime-city-data` – Seoul real-time crowds, weather, traffic
 - `korean-document-to-markdown` – Korean HWP / HWPX documents to Markdown or RAG chunks
+- `pptx-translation-fitter` – Put translations back into a PowerPoint deck, fit overflowing text and tables, list slides to review
