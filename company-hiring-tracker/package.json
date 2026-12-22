@@ -1,0 +1,14 @@
+{
+  "name": "company-hiring-tracker",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Track hiring at any company on Greenhouse, Lever or Ashby. One report per company: new jobs, closed jobs, pay changes, department growth and tools named in job ads since your last run.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

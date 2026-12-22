@@ -17,3 +17,9 @@ Each folder is one Apify actor. In Apify, link the actor to this repository with
 - `seoul-realtime-city-data` – Seoul real-time crowds, weather, traffic
 - `korean-document-to-markdown` – Korean HWP / HWPX documents to Markdown or RAG chunks
 - `pptx-translation-fitter` – Put translations back into a PowerPoint deck, fit overflowing text and tables, list slides to review
+- `company-profile-hiring-signals` – Company website to contacts, tech stack, email provider and hiring data
+- `company-hiring-tracker` – New, closed and changed jobs per company between runs
+- `job-salary-skills-benchmark` – Pay percentiles and skills per job title from live job ads
+- `website-seo-ai-visibility-audit` – SEO checks and AI crawler access per page
+
+`src/ats.js`, `src/tools.js` and `src/web.js` are copied between the last four, because Apify builds each folder on its own. Change them in `company-profile-hiring-signals` first, then copy.

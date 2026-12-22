@@ -1,0 +1,31 @@
+{
+  "title": "Company Profile: Contacts, Tech Stack & Hiring Signals",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "websites": {
+      "title": "Company websites",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Domains or addresses, one per line. You pay per company saved. Websites that fail are free.",
+      "prefill": [
+        "gitlab.com"
+      ]
+    },
+    "includeHiring": {
+      "title": "Add hiring data",
+      "type": "boolean",
+      "description": "Looks for the company's Greenhouse, Lever or Ashby job board and adds open jobs, departments and tools named in job ads.",
+      "default": true
+    },
+    "jobBoards": {
+      "title": "Known job boards",
+      "type": "object",
+      "editor": "json",
+      "description": "Optional. Set the job board for a website when you know it, for example {\"gitlab.com\": \"greenhouse:gitlab\"}."
+    }
+  },
+  "required": [
+    "websites"
+  ]
+}

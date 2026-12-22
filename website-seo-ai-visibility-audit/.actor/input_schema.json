@@ -1,0 +1,34 @@
+{
+  "title": "Website SEO & AI Search Visibility Audit",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "websites": {
+      "title": "Websites",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Domains or page addresses, one per line.",
+      "prefill": [
+        "nodejs.org"
+      ]
+    },
+    "maxPagesPerSite": {
+      "title": "Pages per website",
+      "type": "integer",
+      "description": "The start page and the main linked pages. You pay per page audited.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 5
+    },
+    "pageSpeedApiKey": {
+      "title": "Google PageSpeed API key",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional and free from Google. Adds Lighthouse scores and the speed measured by real Chrome visitors.",
+      "isSecret": true
+    }
+  },
+  "required": [
+    "websites"
+  ]
+}

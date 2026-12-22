@@ -1,0 +1,14 @@
+{
+  "name": "job-salary-skills-benchmark",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "What do employers pay for a role today, and which skills do they ask for? Salary percentiles, pay by level, top skills, remote share and top employers, computed from live job ads at tech companies.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

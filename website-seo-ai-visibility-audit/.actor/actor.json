@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "website-seo-ai-visibility-audit",
+  "title": "Website SEO & AI Search Visibility Audit",
+  "description": "Check whether Google and AI assistants can find, read and quote your pages. SEO checks, access for 15 search and AI crawlers, structured data, llms.txt and optional Google speed data in one row per page.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

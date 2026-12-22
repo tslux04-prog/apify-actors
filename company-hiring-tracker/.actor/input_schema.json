@@ -1,0 +1,39 @@
+{
+  "title": "Company Hiring Tracker: New, Closed & Changed Jobs",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Company job boards",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Job board links or names, for example https://jobs.lever.co/palantir, greenhouse:gitlab or ashby:notion. A plain name is tried on all three systems.",
+      "prefill": [
+        "greenhouse:gitlab",
+        "ashby:notion"
+      ]
+    },
+    "titleKeywords": {
+      "title": "Only job titles with",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. Keeps only jobs whose title contains one of these words, for example engineer."
+    },
+    "onlyChanges": {
+      "title": "Skip companies without changes",
+      "type": "boolean",
+      "description": "When on, a company with no new, closed or changed jobs since the last run gives no row and is not charged.",
+      "default": false
+    },
+    "trackerName": {
+      "title": "Tracker name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Runs with the same name are compared with each other. Use different names for separate watch lists.",
+      "default": "default"
+    }
+  },
+  "required": [
+    "companies"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "company-hiring-tracker",
+  "title": "Company Hiring Tracker: New, Closed & Changed Jobs",
+  "description": "Track hiring at any company on Greenhouse, Lever or Ashby. One report per company: new jobs, closed jobs, pay changes, department growth and tools named in job ads since your last run.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

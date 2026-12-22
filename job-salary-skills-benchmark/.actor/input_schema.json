@@ -1,0 +1,52 @@
+{
+  "title": "Job Salary & Skills Benchmark from Live Job Ads",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "roles": {
+      "title": "Job titles",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One benchmark row per title, up to 20. The title must contain these words as a phrase.",
+      "prefill": [
+        "data engineer"
+      ]
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. City, state or country as written in job ads, for example London. Use US for all of the United States."
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string",
+      "editor": "select",
+      "description": "Pay statistics use only ads in this currency. Nothing is converted.",
+      "enum": [
+        "USD",
+        "GBP",
+        "EUR",
+        "CAD",
+        "AUD",
+        "SGD"
+      ],
+      "default": "USD"
+    },
+    "companyBoards": {
+      "title": "Extra company job boards",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. Add Greenhouse, Lever or Ashby boards, for example greenhouse:gitlab."
+    },
+    "onlyMyBoards": {
+      "title": "Use only my boards",
+      "type": "boolean",
+      "description": "Benchmark only the boards you listed above.",
+      "default": false
+    }
+  },
+  "required": [
+    "roles"
+  ]
+}
