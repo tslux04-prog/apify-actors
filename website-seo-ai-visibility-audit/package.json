@@ -1,0 +1,15 @@
+{
+  "name": "website-seo-ai-visibility-audit",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Check whether Google and AI assistants can find, read and quote your pages. SEO checks, access for 15 search and AI crawlers, structured data, llms.txt and optional Google speed data in one row per page.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "cheerio": "^1.0.0"
+  }
+}

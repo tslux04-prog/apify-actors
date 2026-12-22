@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "job-salary-skills-benchmark",
+  "title": "Job Salary & Skills Benchmark from Live Job Ads",
+  "description": "What do employers pay for a role today, and which skills do they ask for? Salary percentiles, pay by level, top skills, remote share and top employers, computed from live job ads at tech companies.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

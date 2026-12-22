@@ -1,0 +1,15 @@
+{
+  "name": "company-profile-hiring-signals",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Turn a list of company websites into one row each: shared contact inboxes, phones, social profiles, tech stack, email provider, open jobs, hiring departments and the software named in job ads.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "cheerio": "^1.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "company-profile-hiring-signals",
+  "title": "Company Profile: Contacts, Tech Stack & Hiring Signals",
+  "description": "Turn a list of company websites into one row each: shared contact inboxes, phones, social profiles, tech stack, email provider, open jobs, hiring departments and the software named in job ads.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}
