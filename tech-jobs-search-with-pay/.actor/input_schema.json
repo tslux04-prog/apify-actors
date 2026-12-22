@@ -1,0 +1,121 @@
+{
+  "title": "Tech Jobs Search with Pay, Skills & Level",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "jobTitles": {
+      "title": "Job titles",
+      "type": "array",
+      "editor": "stringList",
+      "description": "The title must contain one of these phrases. Leave empty for all jobs.",
+      "prefill": [
+        "software engineer"
+      ]
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. City, state or country as written in job ads, for example London. Use US for all of the United States."
+    },
+    "remoteOnly": {
+      "title": "Remote only",
+      "type": "boolean",
+      "description": "Only jobs marked as remote.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted within days",
+      "type": "integer",
+      "description": "Optional. For example 7 for the last week.",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "levels": {
+      "title": "Levels",
+      "type": "array",
+      "editor": "select",
+      "description": "Optional. Read from the job title.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "intern",
+          "junior",
+          "not_stated",
+          "senior",
+          "staff_lead",
+          "manager",
+          "director_plus"
+        ],
+        "enumTitles": [
+          "Intern",
+          "Junior",
+          "No level in title",
+          "Senior",
+          "Staff or lead",
+          "Manager",
+          "Director and above"
+        ]
+      }
+    },
+    "skills": {
+      "title": "Skills",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. The job ad must name all of them, for example Python."
+    },
+    "onlyWithPay": {
+      "title": "Only jobs with pay",
+      "type": "boolean",
+      "description": "Leave out jobs without a pay range.",
+      "default": false
+    },
+    "minAnnualPay": {
+      "title": "Minimum yearly pay",
+      "type": "integer",
+      "description": "Optional. Keeps jobs whose range reaches this amount in the currency below.",
+      "minimum": 0
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string",
+      "editor": "select",
+      "description": "Used for the minimum pay. Nothing is converted.",
+      "enum": [
+        "USD",
+        "GBP",
+        "EUR",
+        "CAD",
+        "AUD",
+        "SGD"
+      ],
+      "default": "USD"
+    },
+    "includeDescription": {
+      "title": "Add the job text",
+      "type": "boolean",
+      "description": "Adds the full text of each ad.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max jobs",
+      "type": "integer",
+      "description": "Newest first. You pay per job.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50
+    },
+    "companyBoards": {
+      "title": "Extra company job boards",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. Add Greenhouse, Lever or Ashby boards, for example greenhouse:gitlab."
+    },
+    "onlyMyBoards": {
+      "title": "Use only my boards",
+      "type": "boolean",
+      "description": "Read only the boards you listed above.",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Website Screenshots: Desktop & Mobile, with Page Data",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Page addresses",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One per line.",
+      "prefill": [
+        "https://nodejs.org"
+      ],
+      "default": [
+        "https://nodejs.org"
+      ]
+    },
+    "devices": {
+      "title": "Devices",
+      "type": "array",
+      "editor": "select",
+      "description": "One screenshot per page and device.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "desktop",
+          "laptop",
+          "tablet",
+          "mobile"
+        ],
+        "enumTitles": [
+          "Desktop (1440 px)",
+          "Laptop (1280 px)",
+          "Tablet",
+          "Phone"
+        ]
+      },
+      "default": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    "fullPage": {
+      "title": "Full page",
+      "type": "boolean",
+      "description": "Turn off to capture only the first screen.",
+      "default": true
+    },
+    "format": {
+      "title": "Image format",
+      "type": "string",
+      "editor": "select",
+      "description": "JPEG files are smaller.",
+      "enum": [
+        "jpeg",
+        "png"
+      ],
+      "enumTitles": [
+        "JPEG",
+        "PNG"
+      ],
+      "default": "jpeg"
+    },
+    "delaySeconds": {
+      "title": "Extra wait in seconds",
+      "type": "integer",
+      "description": "For pages with slow animations.",
+      "minimum": 0,
+      "maximum": 20,
+      "default": 1
+    }
+  }
+}

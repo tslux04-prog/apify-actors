@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "news-feed-monitor-story-groups",
+  "title": "News & RSS Monitor: Keywords, Alerts & Story Groups",
+  "description": "Watch many news sites and blogs through their RSS feeds. Filters by keyword, returns only new items and groups articles about the same story, so you see who else reports it.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

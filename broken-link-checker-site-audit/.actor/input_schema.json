@@ -1,0 +1,39 @@
+{
+  "title": "Broken Link Checker with Redirect & Image Audit",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "websites": {
+      "title": "Websites",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Start pages, one per line. With a path such as /blog/ only pages below it are read.",
+      "prefill": [
+        "https://nodejs.org/en/about"
+      ],
+      "default": [
+        "https://nodejs.org/en/about"
+      ]
+    },
+    "maxPagesPerSite": {
+      "title": "Max pages per website",
+      "type": "integer",
+      "description": "How many pages are searched for links.",
+      "minimum": 1,
+      "maximum": 2000,
+      "default": 20
+    },
+    "checkExternal": {
+      "title": "Check links to other websites",
+      "type": "boolean",
+      "description": "Turn off to check only links inside the website.",
+      "default": true
+    },
+    "includeRedirects": {
+      "title": "Report redirects",
+      "type": "boolean",
+      "description": "Adds permanent redirects and redirect chains, not only broken links.",
+      "default": true
+    }
+  }
+}

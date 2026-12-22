@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "broken-link-checker-site-audit",
+  "title": "Broken Link Checker with Redirect & Image Audit",
+  "description": "Crawl a website and find broken links, images, scripts and styles, redirect chains and links that end on the start page. Each problem lists the pages and link texts where it appears.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

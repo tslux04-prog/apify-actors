@@ -95,7 +95,7 @@ const MAP = {
         return {
             id: String(j.id), title: j.title?.trim(), department: j.departments?.[0]?.name?.trim() || null, location,
             remote: /remote/i.test(location ?? ''), publishedAt: iso(j.first_published ?? j.updated_at), url: j.absolute_url,
-            company: j.company_name ?? slug, salary: centsRange(j.pay_input_ranges?.[0]) ?? salaryFromText(text, location), text,
+            company: j.company_name?.trim() || slug, salary: centsRange(j.pay_input_ranges?.[0]) ?? salaryFromText(text, location), text,
         };
     },
     lever: (j, slug) => {

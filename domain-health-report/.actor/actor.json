@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "domain-health-report",
+  "title": "Domain Health Report: Expiry, SSL, DNS & Email Security",
+  "description": "Check many domains at once: registration age and expiry, SSL certificate, DNS, SPF and DMARC, HTTPS and security headers. One row per domain with a grade and a fix list.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

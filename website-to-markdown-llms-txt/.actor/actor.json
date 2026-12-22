@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "website-to-markdown-llms-txt",
+  "title": "Website to Markdown for AI & RAG, with llms.txt",
+  "description": "Turn a website into clean Markdown for AI assistants and RAG. Removes menus and cookie banners, splits text into chunks with their heading path and writes a ready llms.txt file.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

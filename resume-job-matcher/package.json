@@ -1,0 +1,14 @@
+{
+  "name": "resume-job-matcher",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Paste a resume and job titles. Get live tech jobs ranked by how well the skills and level fit, with matched skills, missing skills, pay and the original link, plus the skills you should learn next.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

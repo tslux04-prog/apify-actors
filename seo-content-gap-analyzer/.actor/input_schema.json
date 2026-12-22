@@ -1,0 +1,37 @@
+{
+  "title": "SEO Content Gap Analyzer: You vs. Competitor Pages",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "yourUrl": {
+      "title": "Your page",
+      "type": "string",
+      "editor": "textfield",
+      "description": "The page you want to improve.",
+      "prefill": "https://nodejs.org/en/about",
+      "default": "https://nodejs.org/en/about"
+    },
+    "competitorUrls": {
+      "title": "Competitor pages",
+      "type": "array",
+      "editor": "stringList",
+      "description": "2 to 10 pages about the same topic, for example the top search results.",
+      "prefill": [
+        "https://www.python.org/about/",
+        "https://www.rust-lang.org/",
+        "https://go.dev/"
+      ],
+      "default": [
+        "https://www.python.org/about/",
+        "https://www.rust-lang.org/",
+        "https://go.dev/"
+      ]
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. Checks where you and your competitors use it."
+    }
+  }
+}

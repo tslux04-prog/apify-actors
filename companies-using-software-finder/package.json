@@ -1,0 +1,14 @@
+{
+  "name": "companies-using-software-finder",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Which companies use Snowflake, Salesforce or Kubernetes? Find them through their own job ads, with a quote as proof, the hiring departments, how often they name it and the other tools they use.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

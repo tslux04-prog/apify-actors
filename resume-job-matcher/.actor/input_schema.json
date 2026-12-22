@@ -1,0 +1,87 @@
+{
+  "title": "Resume to Job Matcher with Skill Gaps",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "resumeText": {
+      "title": "Resume text",
+      "type": "string",
+      "editor": "textarea",
+      "description": "Paste the text. Please leave out name, address and phone number. They are not needed.",
+      "prefill": "Data engineer with 6 years of experience. Python, SQL, Airflow, dbt, Snowflake, AWS, Terraform.",
+      "default": "Data engineer with 6 years of experience. Python, SQL, Airflow, dbt, Snowflake, AWS, Terraform."
+    },
+    "skills": {
+      "title": "Extra skills",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. Skills that are not in the resume text."
+    },
+    "jobTitles": {
+      "title": "Job titles to search",
+      "type": "array",
+      "editor": "stringList",
+      "description": "The job title must contain one of these phrases.",
+      "prefill": [
+        "data engineer"
+      ],
+      "default": [
+        "data engineer"
+      ]
+    },
+    "yearsOfExperience": {
+      "title": "Years of experience",
+      "type": "integer",
+      "description": "Optional. Read from the resume when empty.",
+      "minimum": 0,
+      "maximum": 50
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. City, state or country as written in job ads, for example London. Use US for all of the United States."
+    },
+    "remoteOnly": {
+      "title": "Remote only",
+      "type": "boolean",
+      "description": "Only jobs marked as remote.",
+      "default": false
+    },
+    "postedWithinDays": {
+      "title": "Posted within days",
+      "type": "integer",
+      "description": "Optional.",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "minScore": {
+      "title": "Minimum score",
+      "type": "integer",
+      "description": "0 to 100.",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 30
+    },
+    "maxItems": {
+      "title": "Max jobs",
+      "type": "integer",
+      "description": "Best match first. You pay per job.",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 25
+    },
+    "companyBoards": {
+      "title": "Extra company job boards",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. Add Greenhouse, Lever or Ashby boards, for example greenhouse:gitlab."
+    },
+    "onlyMyBoards": {
+      "title": "Use only my boards",
+      "type": "boolean",
+      "description": "Read only the boards you listed above.",
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Domain Health Report: Expiry, SSL, DNS & Email Security",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One per line. Addresses such as https://www.example.com work too.",
+      "prefill": [
+        "apify.com"
+      ],
+      "default": [
+        "apify.com"
+      ]
+    }
+  }
+}

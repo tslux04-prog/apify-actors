@@ -1,0 +1,23 @@
+{
+  "title": "Email List Checker: Typos, Disposable & Dead Domains",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "emails": {
+      "title": "Email addresses",
+      "type": "array",
+      "editor": "stringList",
+      "description": "One per line. Lines with several addresses and names such as Ann <ann@example.com> work too. Duplicates are checked once.",
+      "prefill": [
+        "info@apify.com",
+        "someone@gmial.com",
+        "test@mailinator.com"
+      ],
+      "default": [
+        "info@apify.com",
+        "someone@gmial.com",
+        "test@mailinator.com"
+      ]
+    }
+  }
+}
