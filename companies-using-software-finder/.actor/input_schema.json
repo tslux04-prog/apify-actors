@@ -1,0 +1,52 @@
+{
+  "title": "Find Companies Using a Software (from Job Ads)",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "software": {
+      "title": "Software or technology",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Up to 20 names, for example Snowflake, NetSuite, Terraform. Names that are not in the built-in list are matched exactly as you write them.",
+      "prefill": [
+        "Snowflake"
+      ],
+      "default": [
+        "Snowflake"
+      ]
+    },
+    "location": {
+      "title": "Location",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. City, state or country as written in job ads, for example London. Use US for all of the United States."
+    },
+    "minJobsNamingIt": {
+      "title": "Minimum number of job ads",
+      "type": "integer",
+      "description": "Only companies that name it in at least this many open ads.",
+      "minimum": 1,
+      "default": 1
+    },
+    "maxResults": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "Companies with the most ads first. You pay per company and software.",
+      "minimum": 1,
+      "maximum": 5000,
+      "default": 50
+    },
+    "companyBoards": {
+      "title": "Extra company job boards",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. Add Greenhouse, Lever or Ashby boards, for example greenhouse:gitlab."
+    },
+    "onlyMyBoards": {
+      "title": "Use only my boards",
+      "type": "boolean",
+      "description": "Read only the boards you listed above.",
+      "default": false
+    }
+  }
+}

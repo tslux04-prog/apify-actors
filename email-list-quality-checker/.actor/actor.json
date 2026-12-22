@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "email-list-quality-checker",
+  "title": "Email List Checker: Typos, Disposable & Dead Domains",
+  "description": "Clean an email list without sending anything. Finds typos like gmial.com, disposable addresses, domains that cannot receive mail, shared inboxes and duplicates, and names the mail provider.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

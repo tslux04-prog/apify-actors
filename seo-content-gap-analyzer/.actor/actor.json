@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "seo-content-gap-analyzer",
+  "title": "SEO Content Gap Analyzer: You vs. Competitor Pages",
+  "description": "Compare your page with up to 10 competitor pages. Get the phrases, questions, sections and structured data they cover and you do not, plus length and keyword use side by side.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

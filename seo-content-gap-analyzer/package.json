@@ -1,0 +1,15 @@
+{
+  "name": "seo-content-gap-analyzer",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Compare your page with up to 10 competitor pages. Get the phrases, questions, sections and structured data they cover and you do not, plus length and keyword use side by side.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "cheerio": "^1.0.0"
+  }
+}

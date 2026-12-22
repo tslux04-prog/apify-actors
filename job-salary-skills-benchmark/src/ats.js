@@ -85,6 +85,10 @@ export function seniority(title) {
     return 'not_stated';
 }
 
+// Lever and Ashby give no company name, only the address part. Names that plain capitals get wrong are listed.
+const NAMES = { openai: 'OpenAI', elevenlabs: 'ElevenLabs', langchain: 'LangChain', posthog: 'PostHog', deepl: 'DeepL', livekit: 'LiveKit', blablacar: 'BlaBlaCar', matchgroup: 'Match Group', theathletic: 'The Athletic', eightsleep: 'Eight Sleep', octoenergy: 'Octopus Energy', crypto: 'Crypto.com', 'trm-labs': 'TRM Labs' };
+export const companyName = (slug) => NAMES[slug.toLowerCase()] ?? (/[A-Z]/.test(slug) ? slug : slug.split(/[-_]+/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(' '));
+
 const iso = (d) => { const t = new Date(d); return d && !Number.isNaN(t.getTime()) ? t.toISOString() : null; };
 const centsRange = (r) => (r ? toSalary(r.min_cents / 100, r.max_cents / 100, r.currency_type, /hour/i.test(r.title ?? '') || r.max_cents < 100000 ? 'hour' : 'year') : null);
 
@@ -95,7 +99,7 @@ const MAP = {
         return {
             id: String(j.id), title: j.title?.trim(), department: j.departments?.[0]?.name?.trim() || null, location,
             remote: /remote/i.test(location ?? ''), publishedAt: iso(j.first_published ?? j.updated_at), url: j.absolute_url,
-            company: j.company_name ?? slug, salary: centsRange(j.pay_input_ranges?.[0]) ?? salaryFromText(text, location), text,
+            company: j.company_name?.replace(/ (job board|careers)$/i, '').trim() || companyName(slug), salary: centsRange(j.pay_input_ranges?.[0]) ?? salaryFromText(text, location), text,
         };
     },
     lever: (j, slug) => {
@@ -105,7 +109,7 @@ const MAP = {
         return {
             id: j.id, title: j.text?.trim(), department: (j.categories?.department ?? j.categories?.team)?.trim() || null, location,
             remote: j.workplaceType === 'remote' || /remote/i.test(location ?? ''), publishedAt: iso(j.createdAt), url: j.hostedUrl,
-            company: slug, salary: (r && toSalary(r.min, r.max, r.currency, r.interval)) || salaryFromText(text, j.country === 'US' ? 'US' : location), text,
+            company: companyName(slug), salary: (r && toSalary(r.min, r.max, r.currency, r.interval)) || salaryFromText(text, j.country === 'US' ? 'US' : location), text,
         };
     },
     ashby: (j, slug) => {
@@ -116,7 +120,7 @@ const MAP = {
         return {
             id: j.id, title: j.title?.trim(), department: (j.department ?? j.team)?.trim() || null, location,
             remote: j.isRemote === true || j.workplaceType === 'Remote', publishedAt: iso(j.publishedAt), url: j.jobUrl,
-            company: slug, salary: (s && toSalary(s.minValue, s.maxValue, s.currencyCode, s.interval)) || salaryFromText(text, `${location} ${country ?? ''}`), text,
+            company: companyName(slug), salary: (s && toSalary(s.minValue, s.maxValue, s.currencyCode, s.interval)) || salaryFromText(text, `${location} ${country ?? ''}`), text,
         };
     },
 };

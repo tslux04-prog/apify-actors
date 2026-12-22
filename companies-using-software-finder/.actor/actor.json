@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "companies-using-software-finder",
+  "title": "Find Companies Using a Software (from Job Ads)",
+  "description": "Which companies use Snowflake, Salesforce or Kubernetes? Find them through their own job ads, with a quote as proof, the hiring departments, how often they name it and the other tools they use.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

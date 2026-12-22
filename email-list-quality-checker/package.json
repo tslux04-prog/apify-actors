@@ -1,0 +1,14 @@
+{
+  "name": "email-list-quality-checker",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Clean an email list without sending anything. Finds typos like gmial.com, disposable addresses, domains that cannot receive mail, shared inboxes and duplicates, and names the mail provider.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
+}

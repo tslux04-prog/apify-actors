@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "tech-jobs-search-with-pay",
+  "title": "Tech Jobs Search with Pay, Skills & Level",
+  "description": "Search live jobs on the career pages of 185 tech companies. Every job comes with pay as a yearly range, skills, seniority, remote flag and the original link. No job board reposts, no login.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

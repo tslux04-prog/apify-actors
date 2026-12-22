@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "website-screenshots-page-data",
+  "title": "Website Screenshots: Desktop & Mobile, with Page Data",
+  "description": "Take full-page screenshots on desktop, laptop, tablet and phone in one run. Each image comes with title, description, load time, script errors, failed files and a mobile layout check.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "resume-job-matcher",
+  "title": "Resume to Job Matcher with Skill Gaps",
+  "description": "Paste a resume and job titles. Get live tech jobs ranked by how well the skills and level fit, with matched skills, missing skills, pay and the original link, plus the skills you should learn next.",
+  "version": "0.1",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

@@ -21,5 +21,20 @@ Each folder is one Apify actor. In Apify, link the actor to this repository with
 - `company-hiring-tracker` – New, closed and changed jobs per company between runs
 - `job-salary-skills-benchmark` – Pay percentiles and skills per job title from live job ads
 - `website-seo-ai-visibility-audit` – SEO checks and AI crawler access per page
+- `tech-jobs-search-with-pay` – Live job ads across 185 company boards, with pay and skills
+- `companies-using-software-finder` – Companies whose job ads name a given software product
+- `resume-job-matcher` – Live jobs ranked against a resume, with skill gaps
+- `email-list-quality-checker` – Email list checks from syntax and DNS, no mailbox probing
+- `domain-health-report` – Registration, TLS, DNS, email security and headers per domain
+- `website-to-markdown-llms-txt` – Website pages to Markdown, plus an llms.txt file
+- `seo-content-gap-analyzer` – Topics and questions competitor pages cover and yours does not
+- `website-screenshots-page-data` – Desktop and mobile screenshots with page data
+- `broken-link-checker-site-audit` – Broken links and redirects, with the pages they are on
+- `news-feed-monitor-story-groups` – RSS and Atom items grouped by story, new items only if wanted
 
-`src/ats.js`, `src/tools.js` and `src/web.js` are copied between the last four, because Apify builds each folder on its own. Change them in `company-profile-hiring-signals` first, then copy.
+Apify builds each folder on its own, so shared files are copied. Change the first copy, then copy it to the other folders that have the file:
+- `src/ats.js`, `src/tools.js`, `src/web.js` – `company-profile-hiring-signals`
+- `src/boards.json` – `job-salary-skills-benchmark`
+- `src/search.js` – `tech-jobs-search-with-pay`
+- `src/dns.js` – `email-list-quality-checker`
+- `src/crawl.js` – `website-to-markdown-llms-txt`

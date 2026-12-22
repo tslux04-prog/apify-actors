@@ -1,0 +1,69 @@
+{
+  "title": "News & RSS Monitor: Keywords, Alerts & Story Groups",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "feeds": {
+      "title": "Feeds or websites",
+      "type": "array",
+      "editor": "stringList",
+      "description": "RSS or Atom addresses. For a normal website address, the feed is looked up.",
+      "prefill": [
+        "https://nodejs.org/en/feed/blog.xml",
+        "https://blog.python.org/feeds/posts/default",
+        "https://github.blog/feed/"
+      ],
+      "default": [
+        "https://nodejs.org/en/feed/blog.xml",
+        "https://blog.python.org/feeds/posts/default",
+        "https://github.blog/feed/"
+      ]
+    },
+    "keywords": {
+      "title": "Keywords",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. Keeps items that name at least one in title or summary."
+    },
+    "maxAgeHours": {
+      "title": "Not older than hours",
+      "type": "integer",
+      "description": "Optional. For example 24.",
+      "minimum": 1
+    },
+    "onlyNew": {
+      "title": "Only new items",
+      "type": "boolean",
+      "description": "Remembers what earlier runs returned and leaves it out. Good for schedules.",
+      "default": false
+    },
+    "monitorName": {
+      "title": "Monitor name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Runs with the same name share the memory for new items.",
+      "default": "default"
+    },
+    "minSources": {
+      "title": "Reported by at least",
+      "type": "integer",
+      "description": "Only stories that this many feeds report.",
+      "minimum": 1,
+      "default": 1
+    },
+    "oneRowPerStory": {
+      "title": "One row per story",
+      "type": "boolean",
+      "description": "Keeps only the newest article of each story.",
+      "default": false
+    },
+    "maxItems": {
+      "title": "Max items",
+      "type": "integer",
+      "description": "Newest first. You pay per item.",
+      "minimum": 1,
+      "maximum": 10000,
+      "default": 100
+    }
+  }
+}

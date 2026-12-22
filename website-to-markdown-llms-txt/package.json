@@ -1,0 +1,17 @@
+{
+  "name": "website-to-markdown-llms-txt",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Turn a website into clean Markdown for AI assistants and RAG. Removes menus and cookie banners, splits text into chunks with their heading path and writes a ready llms.txt file.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "cheerio": "^1.0.0",
+    "turndown": "^7.2.0",
+    "turndown-plugin-gfm": "^1.0.2"
+  }
+}
