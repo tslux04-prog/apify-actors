@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of Korea Food Inspection Failures (MFDS / 식품안전나라)",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All results as JSON. Add ?format=csv or ?format=xlsx for other formats.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

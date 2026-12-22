@@ -5,5 +5,6 @@
   "description": "South Korean food products that failed official safety inspections: product, company, failed test item, standard vs result, via the official 식품안전나라 open API.",
   "version": "0.1",
   "input": "./input_schema.json",
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
 }

@@ -5,5 +5,6 @@
   "description": "Winning bids and results of South Korean public auctions for vehicles, equipment and real estate (KAMCO Onbid), via the official open API.",
   "version": "0.1",
   "input": "./input_schema.json",
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
 }

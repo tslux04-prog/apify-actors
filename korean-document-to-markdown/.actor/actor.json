@@ -5,5 +5,6 @@
   "description": "Convert Korean Hangul word processor documents (HWP 5.x, HWP 3.x, HWPX, HWPML) to clean Markdown, plain text or RAG chunks. Tables keep their rows and columns. Built for AI agents and RAG pipelines.",
   "version": "0.1",
   "input": "./input_schema.json",
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
 }

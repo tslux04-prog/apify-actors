@@ -1,0 +1,24 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of PPTX Translation Fitter – Put Translations Back into PowerPoint",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All results as JSON. Add ?format=csv or ?format=xlsx for other formats.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "translatedPptx": {
+      "type": "string",
+      "title": "Translated PowerPoint (PPTX)",
+      "description": "Created in translate mode.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/translated.pptx"
+    },
+    "previewPdf": {
+      "type": "string",
+      "title": "PDF preview",
+      "description": "Created in translate mode when preview is on.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/preview.pdf"
+    }
+  }
+}

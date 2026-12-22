@@ -5,5 +5,6 @@
   "description": "Biggest price drops, most-watched and most-viewed items at South Korean public auctions (KAMCO Onbid), via the official open API.",
   "version": "0.1",
   "input": "./input_schema.json",
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
 }

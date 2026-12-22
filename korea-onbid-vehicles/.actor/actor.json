@@ -5,5 +5,6 @@
   "description": "Cars, trucks, buses and other vehicles at South Korean government public auctions (KAMCO Onbid): maker, model, year, mileage, appraisal and minimum bid, via the official open API.",
   "version": "0.1",
   "input": "./input_schema.json",
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
 }

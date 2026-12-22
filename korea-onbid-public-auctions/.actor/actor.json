@@ -5,5 +5,6 @@
   "description": "Search official South Korean government public auction notices (real estate, vehicles, movable property) from KAMCO Onbid via the official open API.",
   "version": "0.1",
   "input": "./input_schema.json",
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
 }

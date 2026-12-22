@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of Seoul Public Facility & Program Reservations",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results",
+      "description": "All results as JSON. Add ?format=csv or ?format=xlsx for other formats.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
