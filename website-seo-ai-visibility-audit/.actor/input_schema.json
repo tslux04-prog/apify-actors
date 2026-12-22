@@ -10,6 +10,9 @@
       "description": "Domains or page addresses, one per line.",
       "prefill": [
         "nodejs.org"
+      ],
+      "default": [
+        "nodejs.org"
       ]
     },
     "maxPagesPerSite": {
@@ -27,8 +30,5 @@
       "description": "Optional and free from Google. Adds Lighthouse scores and the speed measured by real Chrome visitors.",
       "isSecret": true
     }
-  },
-  "required": [
-    "websites"
-  ]
+  }
 }

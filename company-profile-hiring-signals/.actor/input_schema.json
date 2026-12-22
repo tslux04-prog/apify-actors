@@ -10,6 +10,9 @@
       "description": "Domains or addresses, one per line. You pay per company saved. Websites that fail are free.",
       "prefill": [
         "gitlab.com"
+      ],
+      "default": [
+        "gitlab.com"
       ]
     },
     "includeHiring": {
@@ -24,8 +27,5 @@
       "editor": "json",
       "description": "Optional. Set the job board for a website when you know it, for example {\"gitlab.com\": \"greenhouse:gitlab\"}."
     }
-  },
-  "required": [
-    "websites"
-  ]
+  }
 }

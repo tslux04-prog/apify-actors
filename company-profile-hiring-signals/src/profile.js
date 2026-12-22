@@ -5,12 +5,11 @@ const ROLE_RE = new RegExp(`^(?:${ROLES})(?:[._-](?:${ROLES}|us|uk|eu|emea|apac|
 const TWO_LEVEL = /\.(co|com|org|net|ac|gov|or|ne|go)\.[a-z]{2}$/;
 export const baseDomain = (host) => String(host).toLowerCase().split('.').slice(TWO_LEVEL.test(host) ? -3 : -2).join('.');
 
-/** A page may also link to partners' profiles. Take the one named like the company, or the only one there is. */
+/** Pages also link to profiles of partners and founders, so only a profile named like the company counts. */
 export function pickSocial(urls, domain) {
     const flat = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
     const label = flat(domain.split('.')[0]);
-    const unique = [...new Map(urls.map((u) => [u.toLowerCase(), u])).values()];
-    return unique.find((u) => flat(u.split('/').pop()).includes(label)) ?? (unique.length === 1 ? unique[0] : null);
+    return urls.find((u) => flat(u.split('/').pop()).includes(label)) ?? null;
 }
 
 /** Shared company inboxes only. Addresses that look like a named person are counted, never returned. */
@@ -67,7 +66,7 @@ export function readDns({ mx = [], txt = [] }) {
     const spf = records.find((t) => /^v=spf1/i.test(t)) ?? '';
     const pick = (list, s) => list.filter(([re]) => re.test(s)).map(([, n]) => n);
     return {
-        canReceiveEmail: hosts.length > 0,
+        canReceiveEmail: hosts.length > 0, mailServers: hosts,
         emailProvider: MX.find(([re]) => hosts.some((h) => re.test(h)))?.[1] ?? null,
         services: [...new Set([...pick(SPF, spf.toLowerCase()), ...records.flatMap((r) => pick(VERIFY, r))])],
     };
@@ -76,8 +75,10 @@ export function readDns({ mx = [], txt = [] }) {
 export function parsePage(html, url, domain) {
     const $ = cheerio.load(html);
     const links = [];
+    let org = null;
     const found = {};
     const phones = new Set();
+    const addSocial = (u) => { for (const [k, re] of Object.entries(SOCIAL)) { const m = u.match(re); if (m) (found[k] ??= []).push(m[0]); } };
     $('a[href]').each((_, el) => {
         const href = $(el).attr('href').trim();
         if (/^tel:/i.test(href)) {
@@ -89,11 +90,13 @@ export function parsePage(html, url, domain) {
         }
         let abs;
         try { abs = new URL(href, url).href; } catch { return; }
-        for (const [k, re] of Object.entries(SOCIAL)) { const m = abs.match(re); if (m) (found[k] ??= []).push(m[0]); }
+        addSocial(abs);
         links.push({ href: abs.split('#')[0], text: $(el).text().trim().toLowerCase().slice(0, 80) });
     });
+    // Some sites keep their footer links only in page data.
+    const raw = html.replaceAll('\\/', '/').replaceAll('\\u002F', '/');
+    for (const m of raw.matchAll(/https?:\/\/[\w.-]+\/[^\s"'<>\\)]+/g)) addSocial(m[0]);
     const socials = Object.fromEntries(Object.entries(found).map(([k, v]) => [k, pickSocial(v, domain)]).filter(([, v]) => v));
-    let org = null;
     $('script[type="application/ld+json"]').each((_, el) => {
         try {
             const walk = (n) => {
@@ -113,7 +116,7 @@ export function parsePage(html, url, domain) {
     $('script,style,noscript').remove();
     const mailto = $('a[href^="mailto:"]').map((_, el) => { try { return decodeURIComponent($(el).attr('href').slice(7).split('?')[0]); } catch { return ''; } }).get().join(' ');
     return {
-        links, socials, phones: [...phones], address, ...findEmails(`${mailto} ${$('body').text()}`, domain),
+        links, socials, phones: [...phones], address, ...findEmails(`${mailto} ${$('body').text()} ${raw}`, domain),
         orgName: typeof org?.name === 'string' ? org.name : null, siteName: $('meta[property="og:site_name"]').attr('content')?.trim() || null,
         title: $('title').first().text().trim() || null, description: ($('meta[name="description"]').attr('content') ?? $('meta[property="og:description"]').attr('content'))?.trim() || null,
         language: $('html').attr('lang')?.trim() || null,

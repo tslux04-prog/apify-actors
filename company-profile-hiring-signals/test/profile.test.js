@@ -16,19 +16,19 @@ test('company domain', () => {
 });
 test('page data', () => {
     const html = `<html lang="en"><title>Acme</title><script type="application/ld+json">{"@graph":[{"@type":"Organization","name":"Acme Inc","telephone":"+1 (555) 010-2030","address":{"streetAddress":"1 Main St","addressCountry":"US"}}]}</script>
-      <a href="tel:+15550102030">call</a><a href="https://www.linkedin.com/company/partner">p</a><a href="https://www.linkedin.com/company/acme-inc/">l</a><a href="https://x.com/share?u=1">s</a>
+      <a href="tel:+15550102030">call</a><a href="https://www.linkedin.com/company/partner">p</a><a href="https://www.linkedin.com/company/acme-inc/">l</a><a href="https://x.com/share?u=1">s</a><a href="https://github.com/founder">f</a><script>{"yt":"https:\\/\\/www.youtube.com\\/@AcmeHQ"}</script>
       <a href="/about-us">About</a><a href="https://careers.acme.com/">Careers</a><a href="https://evil.com/contact">Contact</a><a href="/contact.pdf">Contact</a><a href="mailto:hello@acme.com?subject=x">m</a>`;
     const p = parsePage(html, 'https://acme.com/', 'acme.com');
     assert.equal(p.orgName, 'Acme Inc');
     assert.deepEqual(p.phones, ['+15550102030']);
     assert.equal(p.address, '1 Main St, US');
-    assert.deepEqual(p.socials, { linkedin: 'https://www.linkedin.com/company/acme-inc' });
+    assert.deepEqual(p.socials, { linkedin: 'https://www.linkedin.com/company/acme-inc', youtube: 'https://www.youtube.com/@AcmeHQ' });
     assert.deepEqual(p.emails, ['hello@acme.com']);
     assert.deepEqual(pickPages(p.links, 'acme.com'), ['https://careers.acme.com/', 'https://acme.com/about-us']);
 });
 test('technology and DNS', () => {
     assert.deepEqual(detectTech('<script src="https://cdn.shopify.com/x.js"></script><script>fbq("init")</script>', { 'cf-ray': '1' }).map((t) => t.name), ['Shopify', 'Meta Pixel', 'Cloudflare']);
-    assert.deepEqual(readDns({ mx: [{ exchange: 'aspmx.l.google.com' }], txt: [['v=spf1 include:_spf.google.com ', 'include:_spf.salesforce.com ~all'], ['atlassian-domain-verification=x']] }), { canReceiveEmail: true, emailProvider: 'Google Workspace', services: ['Salesforce', 'Atlassian'] });
+    assert.deepEqual(readDns({ mx: [{ exchange: 'aspmx.l.google.com' }], txt: [['v=spf1 include:_spf.google.com ', 'include:_spf.salesforce.com ~all'], ['atlassian-domain-verification=x']] }), { canReceiveEmail: true, mailServers: ['aspmx.l.google.com'], emailProvider: 'Google Workspace', services: ['Salesforce', 'Atlassian'] });
 });
 test('job board links', () => {
     assert.deepEqual(findBoards('<script src="https://boards.greenhouse.io/embed/job_board/js?for=acme"></script> "https:\\/\\/jobs.lever.co\\/acme-eu\\/123"'), [{ source: 'greenhouse', slug: 'acme' }, { source: 'lever', slug: 'acme-eu' }]);
@@ -47,7 +47,7 @@ test('salary in text', () => {
 test('titles, text and tools', () => {
     assert.equal(seniority('Sr. Data Engineer'), 'senior');
     assert.equal(seniority('Director, Sales'), 'director_plus');
-    assert.equal(seniority('Data Engineer II'), 'mid');
+    assert.equal(seniority('Data Engineer II'), 'not_stated');
     assert.equal(htmlToText('<p>A &amp; B</p><ul><li>C</li></ul>'), 'A & B\nC');
     const jobs = [{ company: 'Acme', text: 'You excel at SQL, Java and Go, and spark joy.' }, { company: 'Stripe', text: 'Stripe uses JavaScript, Excel, Apache Spark and C++.' }];
     assert.deepEqual(countTools(jobs).map((t) => t.name).sort(), ['Apache Spark', 'C++', 'Excel', 'Golang', 'Java', 'JavaScript', 'SQL']);

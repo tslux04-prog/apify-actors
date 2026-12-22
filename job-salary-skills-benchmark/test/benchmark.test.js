@@ -7,7 +7,7 @@ test('matching', () => {
     assert.ok(!titleMatches('Program Manager, Product', 'product manager'));
     assert.ok(!titleMatches('Data Engineering Manager', 'data engineer'));
     assert.equal(levelOf('Senior Product Manager', 'product manager'), 'senior');
-    assert.equal(levelOf('Product Manager', 'product manager'), 'mid');
+    assert.equal(levelOf('Product Manager', 'product manager'), 'not_stated');
     assert.ok(locationMatches('Austin, TX', 'US'));
     assert.ok(!locationMatches('London', 'US'));
 });

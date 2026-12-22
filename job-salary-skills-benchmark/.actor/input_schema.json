@@ -10,6 +10,9 @@
       "description": "One benchmark row per title, up to 20. The title must contain these words as a phrase.",
       "prefill": [
         "data engineer"
+      ],
+      "default": [
+        "data engineer"
       ]
     },
     "location": {
@@ -45,8 +48,5 @@
       "description": "Benchmark only the boards you listed above.",
       "default": false
     }
-  },
-  "required": [
-    "roles"
-  ]
+  }
 }

@@ -27,7 +27,7 @@ export function payStats(jobs) {
 export function benchmark(role, jobs, { currency, countTools }) {
     const paid = jobs.filter((j) => j.salary?.currency === currency);
     const companies = Object.entries(jobs.reduce((o, j) => { (o[j.company] ??= []).push(j); return o; }, {})).sort((a, b) => b[1].length - a[1].length);
-    const levels = ['intern', 'junior', 'mid', 'senior', 'staff_lead', 'manager', 'director_plus'];
+    const levels = ['intern', 'junior', 'not_stated', 'senior', 'staff_lead', 'manager', 'director_plus'];
     const share = (n) => Math.round((n / jobs.length) * 1000) / 10;
     // One employer with many ads must not decide the result, so the median of company medians is given too.
     const companyMedians = Object.values(paid.reduce((o, j) => { (o[j.company] ??= []).push(mid(j)); return o; }, {})).map((v) => quantile(v.sort((a, b) => a - b), 0.5)).sort((a, b) => a - b);
@@ -35,7 +35,7 @@ export function benchmark(role, jobs, { currency, countTools }) {
         role, jobsFound: jobs.length, companies: companies.length, currency,
         annualPay: paid.length ? { ...payStats(paid), lowestOffered: Math.min(...paid.map((j) => j.salary.annualMin)), highestOffered: Math.max(...paid.map((j) => j.salary.annualMax)), medianOfCompanies: quantile(companyMedians, 0.5), companiesWithPay: companyMedians.length } : null,
         reliability: companyMedians.length >= 15 && paid.length >= 30 ? 'good' : companyMedians.length >= 5 && paid.length >= 10 ? 'fair' : 'low',
-        payByLevel: Object.fromEntries(levels.map((l) => [l, payStats(paid.filter((j) => levelOf(j.title, role) === l))]).filter(([, s]) => s.jobs >= 3)),
+        payByLevel: Object.fromEntries(levels.map((l) => [l, payStats(paid.filter((j) => levelOf(j.title, role) === l))]).filter(([, s]) => s.jobs >= 5)),
         remoteSharePercent: share(jobs.filter((j) => j.remote).length),
         skills: countTools(jobs).slice(0, 30).map((t) => ({ ...t, sharePercent: share(t.jobCount) })),
         topCompanies: companies.slice(0, 15).map(([name, l]) => { const p = l.filter((j) => j.salary?.currency === currency); return { name, jobs: l.length, medianPay: p.length ? payStats(p).median : null }; }),

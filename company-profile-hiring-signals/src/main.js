@@ -60,7 +60,7 @@ async function profile(site, { includeHiring }) {
         input: site.url, domain, website: home.url, companyName: firstOf('orgName') ?? firstOf('siteName') ?? null, title: first.title, description: first.description, language: first.language,
         emails: merged('emails'), personalEmailsOmitted: pages.reduce((n, p) => Math.max(n, p.data.omitted), 0), phones: merged('phones').slice(0, 10), address: firstOf('address'),
         socialProfiles: Object.assign({}, ...pages.map((p) => p.data.socials).reverse()),
-        canReceiveEmail: mail.canReceiveEmail, emailProvider: mail.emailProvider, servicesInDns: mail.services,
+        canReceiveEmail: mail.canReceiveEmail, emailProvider: mail.emailProvider, mailServers: mail.mailServers, servicesInDns: mail.services,
         websiteTechnologies: [...tech.values()], runsAds: [...tech.values()].some((t) => t.category === 'advertising'),
         isHiring: hiring ? true : null, hiring, pagesRead: pages.map((p) => p.url), checkedAt: new Date().toISOString(),
     };

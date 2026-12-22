@@ -82,7 +82,7 @@ export function seniority(title) {
     if (/\b(manager|mgr)\b/.test(t)) return 'manager';
     if (/\b(senior|sr\.?|iii|iv)(?=\W|$)/.test(t)) return 'senior';
     if (/\b(junior|jr\.?|graduate|new grad|entry|associate)(?=\W|$)/.test(t)) return 'junior';
-    return 'mid';
+    return 'not_stated';
 }
 
 const iso = (d) => { const t = new Date(d); return d && !Number.isNaN(t.getTime()) ? t.toISOString() : null; };
