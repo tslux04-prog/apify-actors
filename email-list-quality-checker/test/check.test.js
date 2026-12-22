@@ -27,7 +27,7 @@ test('verdicts', () => {
 });
 test('mail records', () => {
     const m = parseMail({ mx: [{ priority: 5, exchange: 'alt.aspmx.l.google.com' }, { priority: 1, exchange: 'ASPMX.L.GOOGLE.COM.' }], txt: [['v=spf1 include:x ', '~all']], dmarc: [['v=DMARC1; p=Reject; sp=none']] });
-    assert.deepEqual([m.mailServers[0], m.provider, m.spfPolicy, m.dmarcPolicy], ['aspmx.l.google.com', 'Google', 'mark', 'reject']);
+    assert.deepEqual([m.mailServers[0], m.provider, m.spfPolicy, m.dmarcPolicy], ['aspmx.l.google.com', 'Google', 'soft_fail', 'reject']);
     assert.equal(parseMail({ mx: [], txt: [['v=spf1 +all']], dmarc: [] }).spfPolicy, 'allow_all');
     assert.equal(parseMail({ mx: [{ priority: 0, exchange: '' }], txt: [], dmarc: [] }).refusesEmail, true);
 });

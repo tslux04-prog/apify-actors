@@ -6,7 +6,10 @@ const page = (title, body, url = 'https://a.com/') => readPage(`<html><head><tit
 test('phrases', () => {
     const p = phrases('The best email marketing tools. Tools for you');
     assert.equal(p.get('email marketing tool'), 1);
-    assert.equal(p.get('tool'), 2);
+    assert.equal(p.get('tool'), undefined);
+    const q = phrases('privacy-focused web analytics');
+    assert.equal(q.get('focused web analytic'), undefined);
+    assert.equal(q.get('web analytic'), 1);
     assert.equal(p.get('the best'), undefined);
     assert.equal(phrases('open-source code').get('open source'), 1);
 });

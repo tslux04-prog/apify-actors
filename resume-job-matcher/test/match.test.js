@@ -18,3 +18,7 @@ test('score', () => {
     assert.ok(none.matchScore < 30);
     assert.equal(best.yearsAsked, 5);
 });
+test('implied skills', () => {
+    const r = score({ title: 'Engineer', text: 'JavaScript, SQL, Kafka' }, { skills: ['TypeScript', 'PostgreSQL'], years: null, level: null });
+    assert.deepEqual([r.matchedSkills.sort(), r.missingSkills], [['JavaScript', 'SQL'], ['Kafka']]);
+});

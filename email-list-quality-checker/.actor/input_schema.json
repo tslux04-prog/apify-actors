@@ -9,11 +9,13 @@
       "editor": "stringList",
       "description": "One per line. Lines with several addresses and names such as Ann <ann@example.com> work too. Duplicates are checked once.",
       "prefill": [
+        "someone@gmail.com",
         "info@apify.com",
         "someone@gmial.com",
         "test@mailinator.com"
       ],
       "default": [
+        "someone@gmail.com",
         "info@apify.com",
         "someone@gmial.com",
         "test@mailinator.com"

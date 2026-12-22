@@ -45,7 +45,8 @@ export function judge(p, mail) {
         else if (!mail.mailServers.length) set('risky', 'domain_has_no_mail_server');
         if (flags.isDisposable) set('bad', 'disposable_provider');
         if (typo) set('risky', 'domain_looks_mistyped');
-        if (/^(no-?reply|donotreply|mailer-daemon)$/i.test(p.local)) set('risky', 'nobody_reads_this_address');
+        // Who reads the inbox does not matter when nothing can arrive there.
+        if (verdict === 'bad') { /* keep the reasons above */ } else if (/^(no-?reply|donotreply|mailer-daemon)$/i.test(p.local)) set('risky', 'nobody_reads_this_address');
         else if (flags.isRoleAddress) set('risky', 'shared_inbox');
     }
     return { verdict, reasons, suggestion: typo ? `${p.local}@${typo}` : null, ...flags };

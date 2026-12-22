@@ -18,7 +18,7 @@ One row per domain with a grade from A to F and what to fix, worst first:
 
 - Only public records are read. Nothing is attacked or tested for weaknesses.
 - Names and contact data of domain owners are not collected.
-- Some country endings have no public registration lookup. `registrationNote` then says why the data is missing.
+- Some endings, for example .io, have no public registration lookup. `registrationNote` then says why the data is missing. Some registries, for example .kr, leave out the registrar.
 - The grade is a to-do aid, not a security audit.
 
 ## Pricing

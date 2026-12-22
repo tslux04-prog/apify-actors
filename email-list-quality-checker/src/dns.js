@@ -23,7 +23,7 @@ export function parseMail({ mx, txt, dmarc }) {
     const d = dmarc.map(join).find((t) => /^v=DMARC1/i.test(t)) ?? null;
     return {
         mailServers: hosts.filter(Boolean), refusesEmail: nullMx, provider: mailProvider(hosts),
-        spf: spf[0] ?? null, spfRecords: spf.length, spfPolicy: { '-': 'reject', '~': 'mark', '?': 'neutral', '+': 'allow_all' }[spf[0]?.match(/([-~?+]?)all\b/i)?.[1] || (/\ball\b/i.test(spf[0] ?? '') ? '+' : '')] ?? null,
+        spf: spf[0] ?? null, spfRecords: spf.length, spfPolicy: { '-': 'reject', '~': 'soft_fail', '?': 'neutral', '+': 'allow_all' }[spf[0]?.match(/([-~?+]?)all\b/i)?.[1] || (/\ball\b/i.test(spf[0] ?? '') ? '+' : '')] ?? null,
         dmarc: d, dmarcPolicy: d?.match(/;\s*p\s*=\s*(\w+)/i)?.[1]?.toLowerCase() ?? null,
     };
 }
