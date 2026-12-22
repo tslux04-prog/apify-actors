@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio';
 
-const STOP = new Set(`january february march april june july august september october november december retrieved a about above after again all also am an and any are as at be because been before being below between both but by can could did do does doing don down during each few for from further get got had has have having he her here hers him his how i if in into is it its itself just let like ll m many may me might more most much must my new no nor not now of off on once one only or other our ours out over own per re s same she should so some still such t than that the their theirs them then there these they this those through to too under until up us use used using ve very was way we well were what when where which while who whom why will with within without would you your yours
+const STOP = new Set(`already yourself yourselves ourselves themselves myself itself cannot join joins stay stays current currently require requires required alongside respecting affect affects clearer clear become whether within toward towards rather quite almost soon later early together apart else otherwise therefore thus hence january february march april june july august september october november december retrieved a about above after again all also am an and any are as at be because been before being below between both but by can could did do does doing don down during each few for from further get got had has have having he her here hers him his how i if in into is it its itself just let like ll m many may me might more most much must my new no nor not now of off on once one only or other our ours out over own per re s same she should so some still such t than that the their theirs them then there these they this those through to too under until up us use used using ve very was way we well were what when where which while who whom why will with within without would you your yours
 including include includes included looking look looks move moved every everyone everything additional provide provides provided become becomes last make makes made making take takes need needs want wants good great best better way ways many lot different help helps helping even still see find keep give gives given without around across always never often usually really actually simply easily start started work works working thing things however since though another first second two three one able per via etc based set sure know go going come comes back while yet instead
 read click learn share menu home search sign log login subscribe cookie cookies privacy policy terms copyright rights reserved skip content next previous page www com http https`.split(/\s+/));
 // Words that say something only next to a more specific word.
@@ -36,7 +36,7 @@ export function phrases(text, forms) {
             for (let n = 1; n <= 3 && i + n <= w.length; n++) {
                 const g = w.slice(i, i + n);
                 if (joined[i] || joined[i + n]) continue;
-                if (STOP.has(raw[i]) || STOP.has(raw[i + n - 1]) || STOP.has(g[0]) || STOP.has(g[n - 1]) || g.some((x) => /^\d+$/.test(x)) || (n === 1 && g[0].length < 3)) continue;
+                if (STOP.has(raw[i]) || STOP.has(raw[i + n - 1]) || STOP.has(g[0]) || STOP.has(g[n - 1]) || g.some((x) => /^\d+$|['’]/.test(x)) || (n === 1 && g[0].length < 3)) continue;
                 if (raw.slice(i, i + n).every((x) => STOP.has(x) || GENERIC.has(x))) continue;
                 const k = g.join(' ');
                 count.set(k, (count.get(k) ?? 0) + 1);
@@ -62,6 +62,8 @@ export function gaps(mine, others, { limit = 40 } = {}) {
         const me = own.get(p) ?? 0;
         if (me >= avg / 3) continue;
         const inHeadings = others.filter((o) => o.headings.some((h) => [...phrases(h.text).keys()].includes(p))).length;
+        // A single word is a topic only when a heading has it or the pages use it often.
+        if (!p.includes(' ') && !inHeadings && avg < 3) continue;
         rows.push({ phrase: p, usedByCompetitors: used.length, averageUses: Math.round(avg * 10) / 10, yourUses: me, inCompetitorHeadings: inHeadings, weight: used.length * Math.log2(1 + avg) * p.split(' ').length ** 1.2 * (1 + inHeadings / others.length) });
     }
     rows.sort((a, b) => b.weight - a.weight);

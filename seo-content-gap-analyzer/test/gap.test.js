@@ -10,6 +10,7 @@ test('phrases', () => {
     const q = phrases('privacy-focused web analytics');
     assert.equal(q.get('focused web analytic'), undefined);
     assert.equal(q.get('web analytic'), 1);
+    assert.deepEqual([...phrases("You don't, you’ll, cannot join").keys()], []);
     assert.equal(p.get('the best'), undefined);
     assert.equal(phrases('open-source code').get('open source'), 1);
 });
