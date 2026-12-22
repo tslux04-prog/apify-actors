@@ -55,7 +55,7 @@ export function detectTech(html, headers = {}) {
     return out;
 }
 
-const MX = [[/google(mail)?\.com$/, 'Google Workspace'], [/outlook\.com$/, 'Microsoft 365'], [/zoho/, 'Zoho Mail'], [/protonmail/, 'Proton Mail'], [/pphosted|ppe-hosted/, 'Proofpoint'], [/mimecast/, 'Mimecast'], [/messagingengine/, 'Fastmail'], [/yandex/, 'Yandex'], [/daum|hiworks|worksmobile/, 'Korean business mail']];
+const MX = [[/google(mail)?\.com$/, 'Google Workspace'], [/outlook\.com$/, 'Microsoft 365'], [/zoho/, 'Zoho Mail'], [/protonmail/, 'Proton Mail'], [/pphosted|ppe-hosted/, 'Proofpoint'], [/mimecast/, 'Mimecast'], [/messagingengine/, 'Fastmail'], [/yandex/, 'Yandex'], [/secureserver\.net$/, 'GoDaddy'], [/hey\.com$/, 'HEY'], [/daum|hiworks|worksmobile/, 'Korean business mail']];
 const SPF = [[/salesforce\.com/, 'Salesforce'], [/hubspotemail|hubspot/, 'HubSpot'], [/mktomail/, 'Marketo'], [/zendesk/, 'Zendesk'], [/sendgrid/, 'SendGrid'], [/mailgun/, 'Mailgun'], [/mcsv\.net/, 'Mailchimp'], [/amazonses/, 'Amazon SES'], [/freshemail|freshdesk/, 'Freshdesk'], [/intercom/, 'Intercom'], [/greenhouse/, 'Greenhouse'], [/postmarkapp|mtasv/, 'Postmark'], [/klaviyo/, 'Klaviyo'], [/netsuite/, 'NetSuite'], [/workday/, 'Workday']];
 const VERIFY = [[/^atlassian-domain-verification/, 'Atlassian'], [/^docusign/, 'DocuSign'], [/^stripe-verification/, 'Stripe'], [/^slack-domain/, 'Slack'], [/^zoom[-_]/i, 'Zoom'], [/^notion/, 'Notion'], [/^miro-/, 'Miro'], [/^onetrust-/, 'OneTrust'], [/^openai-domain/, 'OpenAI'], [/^anthropic-domain/, 'Anthropic'], [/^figma-/, 'Figma'], [/^dropbox-domain/, 'Dropbox'], [/^airtable-/, 'Airtable'], [/^1password-/, '1Password']];
 
