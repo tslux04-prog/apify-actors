@@ -7,7 +7,10 @@
       "title": "Document URLs",
       "type": "array",
       "editor": "stringList",
-      "description": "Direct download links to Korean documents: .hwp (HWP 5.x and 3.x), .hwpx or .hwpml. PDF, DOCX and XLSX links also work. One document per line."
+      "description": "Direct download links to Korean documents: .hwp (HWP 5.x and 3.x), .hwpx or .hwpml. PDF, DOCX and XLSX links also work. One document per line.",
+      "prefill": [
+        "https://raw.githubusercontent.com/tslux04-prog/apify-actors/main/korean-document-to-markdown/examples/sample-gian.hwpx"
+      ]
     },
     "outputFormat": {
       "title": "Output format",

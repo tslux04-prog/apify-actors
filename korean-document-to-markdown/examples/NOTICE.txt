@@ -1,0 +1,1 @@
+sample-gian.hwpx: 일반기안문 template from the kordoc package (MIT License, https://www.npmjs.com/package/kordoc). Used as the default test input.
