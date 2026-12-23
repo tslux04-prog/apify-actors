@@ -1,8 +1,29 @@
 {
-  "title": "Onbid auction results search",
+  "title": "Korea public auctions (Onbid)",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "dataType": {
+      "title": "What do you need?",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "auctionResults",
+        "listings",
+        "soldPrices",
+        "notices",
+        "rankings"
+      ],
+      "enumTitles": [
+        "Auction results by notice, sold and unsold",
+        "Items on offer now",
+        "Sold prices by item (fastest for price checks)",
+        "Upcoming auction notices",
+        "Rankings: price drops, most watched, most viewed"
+      ],
+      "default": "auctionResults",
+      "description": "Choose the data. The property type below applies to all of them."
+    },
     "propertyType": {
       "title": "Property type",
       "type": "string",
@@ -15,10 +36,75 @@
       ],
       "enumTitles": [
         "Real estate (부동산)",
-        "Vehicle (자동차)",
-        "Movable property (동산)"
+        "Vehicles (자동차)",
+        "Equipment and goods (동산)"
       ],
       "default": "realEstate"
+    },
+    "region": {
+      "title": "Region",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean: province, city or town, for example 서울, 강남구. Not used for results by notice and rankings."
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "description": "Optional, in Korean. Matches the notice name for results and notices, and the item name, maker or model for items and sold prices, for example 아파트, 현대, 포터.",
+      "editor": "textfield"
+    },
+    "addSimilarSales": {
+      "title": "Add what similar items sold for",
+      "type": "boolean",
+      "default": false,
+      "description": "For items on offer now. Adds similar sales of the last 90 days: how many, median price, median share of the appraisal, bidders and examples. Takes about a minute longer."
+    },
+    "privateSaleOnly": {
+      "title": "Private sale only",
+      "type": "boolean",
+      "default": false,
+      "description": "For items on offer now. Only items that found no buyer at auction and can be bought by private contract (수의계약)."
+    },
+    "includeUnscheduled": {
+      "title": "Include items without open bidding",
+      "type": "boolean",
+      "default": false,
+      "description": "For items on offer now. Adds items whose bidding has ended or has no date yet."
+    },
+    "soldOnly": {
+      "title": "Only sold items",
+      "type": "boolean",
+      "default": true,
+      "description": "For sold prices by item. Turn off to include items that found no buyer."
+    },
+    "ranking": {
+      "title": "Ranking",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "bargains",
+        "mostWatched",
+        "mostViewed"
+      ],
+      "enumTitles": [
+        "Biggest price drops",
+        "Most watched",
+        "Most viewed"
+      ],
+      "default": "bargains",
+      "description": "For rankings."
+    },
+    "bidOpenFrom": {
+      "title": "Bid opening date from (YYYY-MM-DD)",
+      "type": "string",
+      "description": "For results, sold prices and notices. Default: the last 30 days, or today for notices.",
+      "editor": "textfield"
+    },
+    "bidOpenTo": {
+      "title": "Bid opening date to (YYYY-MM-DD)",
+      "type": "string",
+      "description": "For results, sold prices and notices. Default: today, or 30 days ahead for notices. Korea time.",
+      "editor": "textfield"
     },
     "assetCategories": {
       "title": "Asset categories",
@@ -54,28 +140,10 @@
       },
       "default": []
     },
-    "bidOpenFrom": {
-      "title": "Bid opening date from (YYYY-MM-DD)",
-      "type": "string",
-      "description": "Default: 30 days before the end date.",
-      "editor": "textfield"
-    },
-    "bidOpenTo": {
-      "title": "Bid opening date to (YYYY-MM-DD)",
-      "type": "string",
-      "description": "Default: today (Korea time).",
-      "editor": "textfield"
-    },
-    "keyword": {
-      "title": "Notice name contains",
-      "type": "string",
-      "description": "Optional keyword in Korean, e.g. 아파트, 서울.",
-      "editor": "textfield"
-    },
     "agency": {
       "title": "Agency name",
       "type": "string",
-      "description": "Optional. Name of the agency that posted the notice.",
+      "description": "For results by notice and notices. Optional. Name of the agency that posted the notice.",
       "editor": "textfield"
     },
     "bidMethod": {
@@ -93,7 +161,7 @@
         "On-site bidding"
       ],
       "default": "any",
-      "description": "Filter by bid method. Leave empty for all."
+      "description": "For results by notice and notices."
     },
     "disposalMethod": {
       "title": "Sale or lease",
@@ -110,7 +178,13 @@
         "Lease (임대)"
       ],
       "default": "any",
-      "description": "Filter by sale or lease. Leave empty for all."
+      "description": "For results by notice and notices."
+    },
+    "includePrices": {
+      "title": "Include prices",
+      "type": "boolean",
+      "description": "For results by notice. One row per auctioned property with appraisal value, minimum bid, winning bid and bidder counts.",
+      "default": true
     },
     "maxItems": {
       "title": "Max results",
@@ -120,11 +194,13 @@
       "maximum": 5000,
       "default": 100
     },
-    "includePrices": {
-      "title": "Include prices",
-      "type": "boolean",
-      "description": "One row per auctioned property with appraisal value, minimum bid, winning bid and bidder count (one extra API call per notice). Off: one row per notice, no prices.",
-      "default": true
+    "maxPages": {
+      "title": "Max pages to read",
+      "type": "integer",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 300,
+      "description": "For items on offer now and sold prices. Each page holds 100 entries before filters. Raise it for narrow searches."
     }
   }
 }

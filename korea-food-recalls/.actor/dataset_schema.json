@@ -3,7 +3,7 @@
   "fields": {},
   "views": {
     "overview": {
-      "title": "Overview",
+      "title": "Recalls",
       "transformation": {
         "fields": [
           "productName",
@@ -41,6 +41,120 @@
           },
           "packageUnit": {
             "label": "Package unit",
+            "format": "text"
+          },
+          "expiryDate": {
+            "label": "Expiry date",
+            "format": "date"
+          },
+          "registeredAt": {
+            "label": "Registered at",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "inspectionFailures": {
+      "title": "Failed inspections",
+      "transformation": {
+        "fields": [
+          "productName",
+          "productTypeKo",
+          "failedTestItemKo",
+          "standardKo",
+          "resultKo",
+          "expiryDate",
+          "registeredAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "productName": {
+            "label": "Product name",
+            "format": "text"
+          },
+          "productTypeKo": {
+            "label": "Product type",
+            "format": "text"
+          },
+          "failedTestItemKo": {
+            "label": "Failed test item",
+            "format": "text"
+          },
+          "standardKo": {
+            "label": "Standard",
+            "format": "text"
+          },
+          "resultKo": {
+            "label": "Result",
+            "format": "text"
+          },
+          "expiryDate": {
+            "label": "Expiry date",
+            "format": "date"
+          },
+          "registeredAt": {
+            "label": "Registered at",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "all": {
+      "title": "Recalls and failed inspections",
+      "transformation": {
+        "fields": [
+          "recordType",
+          "productName",
+          "productTypeKo",
+          "recallReasonKo",
+          "failedTestItemKo",
+          "resultKo",
+          "recallGrade",
+          "manufacturer",
+          "barcode",
+          "expiryDate",
+          "registeredAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "recordType": {
+            "label": "Type",
+            "format": "text"
+          },
+          "productName": {
+            "label": "Product name",
+            "format": "text"
+          },
+          "productTypeKo": {
+            "label": "Product type",
+            "format": "text"
+          },
+          "recallReasonKo": {
+            "label": "Recall reason",
+            "format": "text"
+          },
+          "failedTestItemKo": {
+            "label": "Failed test item",
+            "format": "text"
+          },
+          "resultKo": {
+            "label": "Result",
+            "format": "text"
+          },
+          "recallGrade": {
+            "label": "Recall grade",
+            "format": "number"
+          },
+          "manufacturer": {
+            "label": "Manufacturer",
+            "format": "text"
+          },
+          "barcode": {
+            "label": "Barcode",
             "format": "text"
           },
           "expiryDate": {

@@ -1,10 +1,44 @@
 {
-  "title": "Korea food recalls",
+  "title": "Korea food safety",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "keyword": { "title": "Keyword", "type": "string", "editor": "textfield", "description": "Optional, in Korean: product, company or reason, e.g. 김치, 대장균, 농심." },
-    "registeredDate": { "title": "Registered on (YYYY-MM-DD)", "type": "string", "editor": "textfield", "description": "Optional. Only recalls registered on this date." },
-    "maxItems": { "title": "Max results", "type": "integer", "description": "Newest first. You are charged per result, so set a limit.", "minimum": 1, "maximum": 20000, "default": 100 }
+    "dataType": {
+      "title": "What do you need?",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "recalls",
+        "inspectionFailures",
+        "both"
+      ],
+      "enumTitles": [
+        "Recalls and sales stops",
+        "Failed inspections",
+        "Both, newest first"
+      ],
+      "default": "recalls",
+      "description": "Choose the data."
+    },
+    "keyword": {
+      "title": "Keyword",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional, in Korean: product, company, reason or failed test, e.g. 김치, 대장균, 농심."
+    },
+    "registeredDate": {
+      "title": "Registered on (YYYY-MM-DD)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional. Only records registered on this date."
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "Newest first. You are charged per result, so set a limit.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 100
+    }
   }
 }

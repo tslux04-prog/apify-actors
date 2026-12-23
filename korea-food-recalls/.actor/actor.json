@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "korea-food-recalls",
-  "title": "Korea Food Recalls (MFDS Food Safety Korea)",
-  "description": "South Korean food recalls and sales suspensions from the Ministry of Food and Drug Safety (식품안전나라), via the official open API.",
+  "title": "Korea Food Safety: Recalls & Failed Inspections (MFDS)",
+  "description": "South Korean food recalls, sales stops and products that failed safety tests in one search: product, reason, failed test and measured value, maker, barcode, expiry date. Official open data from the Ministry of Food and Drug Safety.",
   "version": "0.1",
   "input": "./input_schema.json",
   "dockerfile": "../Dockerfile",

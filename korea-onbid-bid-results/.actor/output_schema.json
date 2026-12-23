@@ -1,6 +1,6 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Output of Korea Public Auction Results (Onbid / KAMCO)",
+  "title": "Output of Korea Public Auctions: Listings, Results & Sold Prices (Onbid)",
   "properties": {
     "results": {
       "type": "string",

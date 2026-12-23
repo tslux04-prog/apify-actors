@@ -1,38 +1,43 @@
-# Korea Public Auction Results with Prices (Onbid / KAMCO)
+# Korea Public Auctions: Listings, Results & Sold Prices (Onbid / KAMCO)
 
-Results of official South Korean government and trust public auctions from **Onbid**, run by KAMCO (Korea Asset Management Corporation). One row per auctioned property, with appraisal value, minimum bid, winning bid and number of bidders. Data comes from the official open APIs on data.go.kr.
+All data of **Onbid**, the official public auction site of South Korea, in one place. Government agencies, tax offices, banks and trust companies sell real estate, vehicles and equipment there. The data comes from the official open APIs on data.go.kr.
 
-## What you get
+## Choose what you need
 
-| Field | Example |
-| --- | --- |
-| propertyName | 경기도 고양시 일산동구 중산동 ... 다세대주택 |
-| usageCategoryKo | 부동산 > 주거용건물 > 다세대주택 |
-| resultStatus | sold, no_sale, private_sale_available |
-| appraisalKrw | 443430000 |
-| minimumBidKrw | 104100000 |
-| winningBidKrw | 105389000 |
-| winningBidToAppraisalPct | 9.3 |
-| validBidders | 1 |
-| landAreaSqm, buildingAreaSqm | 151, 105.11 |
-| bidOpening | 2026-11-12T08:30:00+09:00 |
+| Setting | What you get | One row is |
+| --- | --- | --- |
+| Auction results by notice (default) | Appraisal value, minimum bid, winning bid, bidders, sold or not | One auctioned property |
+| Items on offer now | Address or item, appraisal, minimum bid, failed rounds, bid dates, photo | One item |
+| Sold prices by item | Winning bid, share of the appraisal, bidders. For vehicles also model year and mileage | One item |
+| Upcoming auction notices | Agency, sale or lease, bid period, opening date | One notice |
+| Rankings | Biggest price drops, most watched, most viewed | One item |
 
-Vehicles also get year, mileage, fuel and engine size. Notice details (agency, notice number, dates) are on every row.
+Each setting works for real estate, vehicles, and equipment and goods.
+
+## What did similar items sell for?
+
+Turn on **Add what similar items sold for** to add past sales to every item on offer: how many were sold in the last 90 days, the median price, the median share of the appraisal, the number of bidders and three examples. Vehicles are compared with the same model first. Everything else is compared with the same use, in the same province when there are enough sales.
+
+`roughPriceKrw` is the appraisal multiplied by that median share. It is a quick orientation, not a valuation.
 
 ## Use cases
 
-- Real estate investors checking what Korean public auction properties actually sold for
-- AI agents answering "what did seized apartments in Gyeonggi sell for last month, as a % of appraisal?"
-- Tracking unsold (no_sale) properties that return at a lower minimum bid
+- Investors: find properties whose minimum bid has dropped and see what similar ones went for
+- Car and equipment dealers: follow a model and its real auction prices
+- Market research and AI agents: "what did apartments in Gyeonggi sell for last month, as a share of the appraisal?"
 
-## Input
+## Good to know
 
-Property type, asset categories, bid opening date range (default: last 30 days), keyword, include prices (default on), max rows.
+- Prices are in Korean won (KRW), times are Korea time.
+- Field names are English. Korean text is kept in fields that end in `Ko`. Names, places and keywords are written in Korean, for example 서울 (Seoul) or 현대 (Hyundai).
+- Many vehicles and goods have no published appraisal or minimum bid.
+- Past sales are read up to 4,000 results back. In busy periods that can be less than 90 days.
+- Not affiliated with KAMCO.
 
 ## Pricing
 
-Pay per row (one row per property).
+Pay per row.
 
 ## Source
 
-한국자산관리공사_차세대 온비드 공고 입찰결과목록 / 입찰결과상세 조회서비스, data.go.kr (free public data, no usage restrictions).
+한국자산관리공사 온비드 open APIs, data.go.kr (free public data).

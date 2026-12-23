@@ -3,7 +3,7 @@
   "fields": {},
   "views": {
     "overview": {
-      "title": "Overview",
+      "title": "Bills",
       "transformation": {
         "fields": [
           "billNumber",
@@ -50,6 +50,252 @@
           "detailUrl": {
             "label": "Detail link",
             "format": "link"
+          }
+        }
+      }
+    },
+    "billsWithVotes": {
+      "title": "Bills with party and votes",
+      "transformation": {
+        "fields": [
+          "billNumber",
+          "billNameKo",
+          "leadProposerKo",
+          "leadProposerParty",
+          "coProposersByParty",
+          "proposedDate",
+          "committeeKo",
+          "status",
+          "result",
+          "plenaryVote.yes",
+          "plenaryVote.no",
+          "plenaryVote.byParty",
+          "detailUrl"
+        ],
+        "flatten": [
+          "plenaryVote"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "billNumber": {
+            "label": "Bill number",
+            "format": "text"
+          },
+          "billNameKo": {
+            "label": "Bill name",
+            "format": "text"
+          },
+          "leadProposerKo": {
+            "label": "Lead proposer",
+            "format": "text"
+          },
+          "leadProposerParty": {
+            "label": "Party of the lead proposer",
+            "format": "text"
+          },
+          "coProposersByParty": {
+            "label": "Co-proposers by party",
+            "format": "object"
+          },
+          "proposedDate": {
+            "label": "Proposed date",
+            "format": "date"
+          },
+          "committeeKo": {
+            "label": "Committee",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "result": {
+            "label": "Result",
+            "format": "text"
+          },
+          "plenaryVote.yes": {
+            "label": "Yes votes",
+            "format": "number"
+          },
+          "plenaryVote.no": {
+            "label": "No votes",
+            "format": "number"
+          },
+          "plenaryVote.byParty": {
+            "label": "Votes by party",
+            "format": "object"
+          },
+          "detailUrl": {
+            "label": "Detail link",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "voteResults": {
+      "title": "Vote results",
+      "transformation": {
+        "fields": [
+          "billNameKo",
+          "voteDate",
+          "result",
+          "votesCast",
+          "yes",
+          "no",
+          "abstain",
+          "absent",
+          "yesPct",
+          "byParty",
+          "committeeKo",
+          "detailUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "billNameKo": {
+            "label": "Bill name",
+            "format": "text"
+          },
+          "voteDate": {
+            "label": "Vote date",
+            "format": "date"
+          },
+          "result": {
+            "label": "Result",
+            "format": "text"
+          },
+          "votesCast": {
+            "label": "Votes cast",
+            "format": "number"
+          },
+          "yes": {
+            "label": "Yes",
+            "format": "number"
+          },
+          "no": {
+            "label": "No",
+            "format": "number"
+          },
+          "abstain": {
+            "label": "Abstain",
+            "format": "number"
+          },
+          "absent": {
+            "label": "Absent",
+            "format": "number"
+          },
+          "yesPct": {
+            "label": "Yes %",
+            "format": "number"
+          },
+          "byParty": {
+            "label": "Votes by party",
+            "format": "object"
+          },
+          "committeeKo": {
+            "label": "Committee",
+            "format": "text"
+          },
+          "detailUrl": {
+            "label": "Detail link",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "memberVotes": {
+      "title": "Votes by lawmaker",
+      "transformation": {
+        "fields": [
+          "nameKo",
+          "party",
+          "constituencyKo",
+          "vote",
+          "billNameKo",
+          "voteDate",
+          "billUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "nameKo": {
+            "label": "Name (Korean)",
+            "format": "text"
+          },
+          "party": {
+            "label": "Party",
+            "format": "text"
+          },
+          "constituencyKo": {
+            "label": "Constituency",
+            "format": "text"
+          },
+          "vote": {
+            "label": "Vote",
+            "format": "text"
+          },
+          "billNameKo": {
+            "label": "Bill name",
+            "format": "text"
+          },
+          "voteDate": {
+            "label": "Vote date",
+            "format": "date"
+          },
+          "billUrl": {
+            "label": "Bill link",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "members": {
+      "title": "Lawmakers",
+      "transformation": {
+        "fields": [
+          "nameEn",
+          "nameKo",
+          "party",
+          "constituencyKo",
+          "electionType",
+          "termCount",
+          "mainCommitteeKo"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "nameEn": {
+            "label": "Name",
+            "format": "text"
+          },
+          "nameKo": {
+            "label": "Name (Korean)",
+            "format": "text"
+          },
+          "party": {
+            "label": "Party",
+            "format": "text"
+          },
+          "constituencyKo": {
+            "label": "Constituency",
+            "format": "text"
+          },
+          "electionType": {
+            "label": "Election type",
+            "format": "text"
+          },
+          "termCount": {
+            "label": "Terms",
+            "format": "number"
+          },
+          "mainCommitteeKo": {
+            "label": "Main committee",
+            "format": "text"
           }
         }
       }
