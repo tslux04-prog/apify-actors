@@ -23,7 +23,8 @@ export function mapRow(item) {
     for (const [k, v] of Object.entries(item)) if (!(k in FIELDS)) out[k] = v;
     const split = (v) => (v ? String(v).split(',').map((x) => x.trim()).filter(Boolean) : []);
     out.coProposersKo = split(out.coProposersKo);
-    out.leadProposerMemberCodes = split(item.RST_MONA_CD);
+    // Two lead proposers are joined with a middle dot.
+    out.leadProposerMemberCodes = String(item.RST_MONA_CD ?? '').split(/[\s,ㆍ·‧・]+/).filter(Boolean);
     out.coProposerMemberCodes = split(item.PUBL_MONA_CD);
     out.committeeSubmittedDate = item.CMT_PRESENT_DT || null;
     out.legislationCommitteeReferralDate = item.LAW_SUBMIT_DT || null;

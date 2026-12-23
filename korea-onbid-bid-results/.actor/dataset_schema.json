@@ -82,6 +82,7 @@
           "buildingAreaSqm",
           "similarSales.count",
           "similarSales.medianWinningBidToAppraisalPct",
+          "similarSales.medianPricePerSqmKrw",
           "similarSales.roughPriceKrw",
           "thumbnailUrl"
         ],
@@ -146,6 +147,10 @@
           },
           "similarSales.medianWinningBidToAppraisalPct": {
             "label": "Similar items, median % of appraisal",
+            "format": "number"
+          },
+          "similarSales.medianPricePerSqmKrw": {
+            "label": "Similar items, median KRW per m²",
             "format": "number"
           },
           "similarSales.roughPriceKrw": {

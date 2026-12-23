@@ -26,8 +26,9 @@ export function toResult(item, propertyType) {
     return { ...row, resultStatus: STATUS_EN[row.resultStatusKo] ?? null, usageCategoryKo: usageCategory(item), propertyType, source: SOURCE };
 }
 
+const SOLD = '0010';
 async function query(input, serviceKey, propertyType, from, to) {
-    const params = { serviceKey, resultType: 'json', cltrTypeCd: PROPERTY_TYPE[propertyType], prptDivCd: categoryCodes(input.assetCategories), opbdDtStart: toYmd(from, 'bidOpenFrom'), opbdDtEnd: toYmd(to, 'bidOpenTo') };
+    const params = { serviceKey, resultType: 'json', cltrTypeCd: PROPERTY_TYPE[propertyType], prptDivCd: categoryCodes(input.assetCategories), opbdDtStart: toYmd(from, 'bidOpenFrom'), opbdDtEnd: toYmd(to, 'bidOpenTo'), ...(input.soldOnly === false ? {} : { pbctStatCd: SOLD }) };
     const endpoint = await resolveEndpoint(BASE, OPERATIONS, params);
     return (page) => fetchPage(endpoint, { ...params, pageNo: String(page), numOfRows: String(PAGE_SIZE) });
 }
@@ -54,7 +55,7 @@ export async function soldPrices(input, serviceKey) {
 }
 
 /** Sold items of the last `days` days. Reads the first page, then the rest up to maxPages, 4 at a time. */
-export async function soldHistory(serviceKey, propertyType, { days = 90, maxPages = 40 } = {}) {
+export async function soldHistory(serviceKey, propertyType, { days = 90, maxPages = 60 } = {}) {
     const to = todayKst();
     const read = await query({}, serviceKey, propertyType, addDays(to, -days), to);
     const first = await read(1);
@@ -63,32 +64,46 @@ export async function soldHistory(serviceKey, propertyType, { days = 90, maxPage
     const queue = Array.from({ length: Math.max(0, pages - 1) }, (_, i) => i + 2);
     await Promise.all(Array.from({ length: 4 }, async () => { for (let p = queue.shift(); p; p = queue.shift()) all.push(...(await read(p)).items); }));
     const sold = all.map((i) => toResult(i, propertyType)).filter((r) => r.resultStatus === 'sold' && r.winningBidKrw > 0);
-    log.info(`Past prices: ${sold.length} sold items among ${all.length} of ${first.totalCount} results in the last ${days} days`);
+    log.info(`Past prices: ${sold.length} sold items among ${all.length} of ${first.totalCount} sales in the last ${days} days`);
     return sold;
 }
 
 const median = (list) => { const s = list.filter((n) => typeof n === 'number').sort((a, b) => a - b); return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : null; };
 const plain = (s) => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
-/** Returns a function that adds `similarSales` to a listing: same model for vehicles, otherwise same use, in the same province when there are enough sales. */
+const firstYear = (v) => num(String(v ?? '').match(/\d{4}/)?.[0]);
+const close = (a, b, share) => !a || !b || Math.abs(a - b) <= share * a;
+const perSqm = (r) => { const area = r.buildingAreaSqm || r.landAreaSqm; return area ? Math.round(r.winningBidKrw / area) : null; };
+
+/** Groups of past sales from close to loose. There is no "same use anywhere" group: such prices say nothing about the item. */
+function groups(row, sold) {
+    if (row.propertyType === 'realEstate') {
+        const inPlace = (place) => sold.filter((r) => String(r.itemTitle ?? '').startsWith(place));
+        return row.province ? [...(row.city ? [['same_use_and_city', inPlace(`${row.province} ${row.city}`)]] : []), ['same_use_and_province', inPlace(row.province)]] : [];
+    }
+    const model = plain(row.model);
+    if (model.length < 2) return [];
+    const same = sold.filter((r) => { const m = plain(r.model); return m.length > 1 && (m.includes(model) || model.includes(m)); });
+    const year = firstYear(row.modelYear);
+    const alike = year ? same.filter((r) => Math.abs((firstYear(r.modelYear) ?? 0) - year) <= 3 && close(row.engineDisplacementCc, r.engineDisplacementCc, 0.2)) : [];
+    return [['same_model_and_age', alike], ['same_model', same]];
+}
+
+/** Returns a function that adds `similarSales` to a listing. Sales are compared with sales, leases with leases. */
 export function comparer(sold, { minimum = 3 } = {}) {
     const byUse = new Map();
-    for (const r of sold) byUse.set(r.usageCategoryKo, [...(byUse.get(r.usageCategoryKo) ?? []), r]);
+    const key = (r) => `${r.usageCategoryKo}|${r.disposalMethodKo}`;
+    for (const r of sold) { if (!byUse.has(key(r))) byUse.set(key(r), []); byUse.get(key(r)).push(r); }
     return (row) => {
-        const use = byUse.get(row.usageCategoryKo) ?? [];
-        const model = plain(row.model);
-        const tries = [
-            ['same_model', model.length > 1 ? use.filter((r) => plain(r.model).includes(model) || (plain(r.model).length > 1 && model.includes(plain(r.model)))) : []],
-            ['same_use_and_province', row.province ? use.filter((r) => String(r.itemTitle ?? '').startsWith(row.province)) : []],
-            ['same_use', use],
-        ];
-        const [basis, found] = tries.find(([, l]) => l.length >= minimum) ?? [];
+        const [basis, found] = groups(row, byUse.get(key(row)) ?? []).find(([, l]) => l.length >= minimum) ?? [];
         if (!basis) return { ...row, similarSales: null };
-        const pct = median(found.map((r) => r.winningBidToAppraisalPct).filter((n) => n > 0));
+        const shares = found.map((r) => r.winningBidToAppraisalPct).filter((n) => n > 0);
+        const pct = shares.length >= minimum ? median(shares) : null;
         return { ...row, similarSales: {
-            basis, count: found.length, medianWinningBidKrw: median(found.map((r) => r.winningBidKrw)), medianWinningBidToAppraisalPct: pct, medianBidders: median(found.map((r) => r.validBidders)),
+            basis, count: found.length, medianWinningBidKrw: median(found.map((r) => r.winningBidKrw)), medianWinningBidToAppraisalPct: pct,
+            medianPricePerSqmKrw: row.propertyType === 'realEstate' ? median(found.map(perSqm)) : null, medianBidders: median(found.map((r) => r.validBidders)),
             roughPriceKrw: pct && row.appraisalKrw ? Math.round((row.appraisalKrw * pct) / 100) : null,
-            examples: [...found].sort((a, b) => String(b.bidOpening).localeCompare(String(a.bidOpening))).slice(0, 3).map((r) => ({ itemTitle: r.itemTitle, appraisalKrw: r.appraisalKrw, winningBidKrw: r.winningBidKrw, bidOpening: r.bidOpening })),
+            examples: [...found].sort((a, b) => String(b.bidOpening).localeCompare(String(a.bidOpening))).slice(0, 3).map((r) => ({ itemTitle: r.itemTitle, modelYear: r.modelYear ?? null, appraisalKrw: r.appraisalKrw, winningBidKrw: r.winningBidKrw, bidOpening: r.bidOpening })),
         } };
     };
 }

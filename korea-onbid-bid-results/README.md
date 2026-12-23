@@ -16,9 +16,13 @@ Each setting works for real estate, vehicles, and equipment and goods.
 
 ## What did similar items sell for?
 
-Turn on **Add what similar items sold for** to add past sales to every item on offer: how many were sold in the last 90 days, the median price, the median share of the appraisal, the number of bidders and three examples. Vehicles are compared with the same model first. Everything else is compared with the same use, in the same province when there are enough sales.
+Turn on **Add what similar items sold for** to add past sales to every property or vehicle on offer: how many were sold in the last 90 days, the median price, the median share of the appraisal, the number of bidders and three examples.
 
-`roughPriceKrw` is the appraisal multiplied by that median share. It is a quick orientation, not a valuation.
+- Real estate is compared with the same use in the same city or district, or else in the same province. You also get the median price per square meter.
+- Vehicles are compared with the same model of a similar age, or else with the same model.
+- `basis` tells you which comparison was used. With fewer than three such sales `similarSales` stays empty.
+
+`roughPriceKrw` is the appraisal multiplied by that median share. It is a quick orientation, not a valuation. Condition, tenants and partial ownership are not considered.
 
 ## Use cases
 
@@ -31,7 +35,7 @@ Turn on **Add what similar items sold for** to add past sales to every item on o
 - Prices are in Korean won (KRW), times are Korea time.
 - Field names are English. Korean text is kept in fields that end in `Ko`. Names, places and keywords are written in Korean, for example 서울 (Seoul) or 현대 (Hyundai).
 - Many vehicles and goods have no published appraisal or minimum bid.
-- Past sales are read up to 4,000 results back. In busy periods that can be less than 90 days.
+- Up to 6,000 past sales are read. In busy periods they can cover less than 90 days.
 - Not affiliated with KAMCO.
 
 ## Pricing

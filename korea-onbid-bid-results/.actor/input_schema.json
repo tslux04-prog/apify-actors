@@ -57,7 +57,7 @@
       "title": "Add what similar items sold for",
       "type": "boolean",
       "default": false,
-      "description": "For items on offer now. Adds similar sales of the last 90 days: how many, median price, median share of the appraisal, bidders and examples. Takes about a minute longer."
+      "description": "For real estate and vehicles on offer now. Adds similar sales of the last 90 days: how many, median price, median share of the appraisal, bidders and examples. Takes about a minute longer."
     },
     "privateSaleOnly": {
       "title": "Private sale only",

@@ -6,10 +6,14 @@ import { auctionResults } from './results.js';
 import { comparer, soldHistory, soldPrices } from './sold.js';
 
 async function listingsWithPrices(input, serviceKey) {
-    if (!input.addSimilarSales) return listings(input, serviceKey);
+    const propertyType = input.propertyType ?? 'realEstate';
+    if (!input.addSimilarSales || propertyType === 'movable') {
+        if (input.addSimilarSales) log.info('Past prices are added to real estate and vehicles only.');
+        return listings(input, serviceKey);
+    }
     let add;
     try {
-        add = comparer(await soldHistory(serviceKey, ['vehicle', 'movable'].includes(input.propertyType) ? input.propertyType : 'realEstate'));
+        add = comparer(await soldHistory(serviceKey, propertyType));
     } catch (e) {
         log.warning(`Past prices are not available now: ${e.message}. Listings are saved without them.`);
         add = (r) => ({ ...r, similarSales: null });

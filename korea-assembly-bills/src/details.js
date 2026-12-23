@@ -23,9 +23,20 @@ export function byParty(voteRows) {
     return out;
 }
 
+/** Party of the lead proposers. Several parties are joined with a comma. Without member codes the names are looked up, unless two members share a name. */
+export function leadParty(bill, party, members) {
+    let found = bill.leadProposerMemberCodes.map((c) => party.get(c)).filter(Boolean);
+    if (!found.length) {
+        const names = String(bill.leadProposerKo ?? '').split(/[\s,ㆍ·‧・]+/).map((n) => n.replace(/(국회)?의원.*$/, '')).filter(Boolean);
+        found = names.flatMap((n) => { const m = members.filter((x) => x.nameKo === n); return m.length === 1 ? [party.get(m[0].memberCode)] : []; });
+    }
+    return [...new Set(found)].join(', ') || null;
+}
+
 export async function detailer(key, term) {
     // The member list holds current lawmakers only, so proposers who left office have no party here.
-    const party = new Map((await allMembers(key).catch((e) => { log.warning(`Lawmaker list: ${e.message}`); return []; })).map((m) => [m.memberCode, partyName(m.partyKo)]));
+    const members = await allMembers(key).catch((e) => { log.warning(`Lawmaker list: ${e.message}`); return []; });
+    const party = new Map(members.map((m) => [m.memberCode, partyName(m.partyKo)]));
     let tallies;
     const loadTallies = async () => {
         const first = await asmPage(key, TALLIES, { AGE: term }, 1, 100);
@@ -44,7 +55,7 @@ export async function detailer(key, term) {
             return inParallel(rows, 5, async (r) => {
                 const t = tallies.get(r.billId);
                 return {
-                    ...r, leadProposerParty: party.get(r.leadProposerMemberCodes[0]) ?? null,
+                    ...r, leadProposerParty: leadParty(r, party, members),
                     coProposersByParty: countBy(r.coProposerMemberCodes.map((c) => party.get(c)).filter(Boolean)),
                     plenaryVote: t ? { voteDate: t.voteDate, votesCast: t.votesCast, yes: t.yes, no: t.no, abstain: t.abstain, absent: t.absent, yesPct: t.yesPct, byParty: await partyVotes(r.billId) } : null,
                 };
