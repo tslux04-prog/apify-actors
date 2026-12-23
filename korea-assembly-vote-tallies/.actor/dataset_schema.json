@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "billNameKo",
+          "voteDate",
+          "result",
+          "votesCast",
+          "yes",
+          "no",
+          "abstain",
+          "absent",
+          "yesPct",
+          "committeeKo",
+          "detailUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "billNameKo": {
+            "label": "Bill name",
+            "format": "text"
+          },
+          "voteDate": {
+            "label": "Vote date",
+            "format": "date"
+          },
+          "result": {
+            "label": "Result",
+            "format": "text"
+          },
+          "votesCast": {
+            "label": "Votes cast",
+            "format": "number"
+          },
+          "yes": {
+            "label": "Yes",
+            "format": "number"
+          },
+          "no": {
+            "label": "No",
+            "format": "number"
+          },
+          "abstain": {
+            "label": "Abstain",
+            "format": "number"
+          },
+          "absent": {
+            "label": "Absent",
+            "format": "number"
+          },
+          "yesPct": {
+            "label": "Yes %",
+            "format": "number"
+          },
+          "committeeKo": {
+            "label": "Committee",
+            "format": "text"
+          },
+          "detailUrl": {
+            "label": "Detail link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

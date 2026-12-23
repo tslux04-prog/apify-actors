@@ -1,0 +1,43 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "status",
+          "mode",
+          "slideCount",
+          "segments",
+          "howToTranslate"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "mode": {
+            "label": "Mode",
+            "format": "text"
+          },
+          "slideCount": {
+            "label": "Slide count",
+            "format": "number"
+          },
+          "segments": {
+            "label": "Segments",
+            "format": "array"
+          },
+          "howToTranslate": {
+            "label": "How to translate",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

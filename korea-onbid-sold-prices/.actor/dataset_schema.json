@@ -1,0 +1,63 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "itemTitle",
+          "modelYear",
+          "mileageKm",
+          "appraisalKrw",
+          "minimumBidKrw",
+          "winningBidKrw",
+          "winningBidToAppraisalPct",
+          "validBidders",
+          "bidOpening"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "itemTitle": {
+            "label": "Item title",
+            "format": "text"
+          },
+          "modelYear": {
+            "label": "Model year",
+            "format": "text"
+          },
+          "mileageKm": {
+            "label": "Mileage (km)",
+            "format": "number"
+          },
+          "appraisalKrw": {
+            "label": "Appraisal (KRW)",
+            "format": "number"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "winningBidKrw": {
+            "label": "Winning bid (KRW)",
+            "format": "number"
+          },
+          "winningBidToAppraisalPct": {
+            "label": "Winning bid, % of appraisal",
+            "format": "number"
+          },
+          "validBidders": {
+            "label": "Valid bidders",
+            "format": "number"
+          },
+          "bidOpening": {
+            "label": "Bid opening",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

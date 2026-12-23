@@ -1,0 +1,48 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "title",
+          "description",
+          "tokens",
+          "markdown",
+          "publishedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "Link",
+            "format": "link"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "description": {
+            "label": "Description",
+            "format": "text"
+          },
+          "tokens": {
+            "label": "Tokens",
+            "format": "number"
+          },
+          "markdown": {
+            "label": "Markdown",
+            "format": "text"
+          },
+          "publishedAt": {
+            "label": "Published at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

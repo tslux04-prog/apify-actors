@@ -1,0 +1,58 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "productName",
+          "productTypeKo",
+          "recallReasonKo",
+          "recallGrade",
+          "manufacturer",
+          "packageUnit",
+          "expiryDate",
+          "registeredAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "productName": {
+            "label": "Product name",
+            "format": "text"
+          },
+          "productTypeKo": {
+            "label": "Product type",
+            "format": "text"
+          },
+          "recallReasonKo": {
+            "label": "Recall reason",
+            "format": "text"
+          },
+          "recallGrade": {
+            "label": "Recall grade",
+            "format": "number"
+          },
+          "manufacturer": {
+            "label": "Manufacturer",
+            "format": "text"
+          },
+          "packageUnit": {
+            "label": "Package unit",
+            "format": "text"
+          },
+          "expiryDate": {
+            "label": "Expiry date",
+            "format": "date"
+          },
+          "registeredAt": {
+            "label": "Registered at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

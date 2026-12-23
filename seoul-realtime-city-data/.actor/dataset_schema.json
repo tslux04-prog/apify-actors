@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "place",
+          "congestion",
+          "peopleMin",
+          "peopleMax",
+          "visitorPct",
+          "roadTraffic",
+          "roadSpeedKmh",
+          "temperatureC",
+          "airQualityKo",
+          "pm10",
+          "populationTime"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "place": {
+            "label": "Place",
+            "format": "text"
+          },
+          "congestion": {
+            "label": "Congestion",
+            "format": "text"
+          },
+          "peopleMin": {
+            "label": "People, from",
+            "format": "number"
+          },
+          "peopleMax": {
+            "label": "People, to",
+            "format": "number"
+          },
+          "visitorPct": {
+            "label": "Visitor %",
+            "format": "number"
+          },
+          "roadTraffic": {
+            "label": "Road traffic",
+            "format": "text"
+          },
+          "roadSpeedKmh": {
+            "label": "Road speed (km/h)",
+            "format": "number"
+          },
+          "temperatureC": {
+            "label": "Temperature (°C)",
+            "format": "number"
+          },
+          "airQualityKo": {
+            "label": "Air quality",
+            "format": "text"
+          },
+          "pm10": {
+            "label": "PM10",
+            "format": "number"
+          },
+          "populationTime": {
+            "label": "Measured at",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

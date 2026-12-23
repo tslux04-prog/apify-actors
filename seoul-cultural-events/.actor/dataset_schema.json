@@ -1,0 +1,68 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "titleKo",
+          "category",
+          "districtKo",
+          "venueKo",
+          "startDate",
+          "endDate",
+          "feeKo",
+          "isFree",
+          "detailUrl",
+          "imageUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "titleKo": {
+            "label": "Title",
+            "format": "text"
+          },
+          "category": {
+            "label": "Category",
+            "format": "text"
+          },
+          "districtKo": {
+            "label": "District",
+            "format": "text"
+          },
+          "venueKo": {
+            "label": "Venue",
+            "format": "text"
+          },
+          "startDate": {
+            "label": "Start date",
+            "format": "date"
+          },
+          "endDate": {
+            "label": "End date",
+            "format": "date"
+          },
+          "feeKo": {
+            "label": "Fee",
+            "format": "text"
+          },
+          "isFree": {
+            "label": "Is free",
+            "format": "boolean"
+          },
+          "detailUrl": {
+            "label": "Detail link",
+            "format": "link"
+          },
+          "imageUrl": {
+            "label": "Image link",
+            "format": "image"
+          }
+        }
+      }
+    }
+  }
+}

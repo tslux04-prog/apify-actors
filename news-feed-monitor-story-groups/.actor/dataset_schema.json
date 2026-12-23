@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "source",
+          "publishedAt",
+          "summary",
+          "matchedKeywords",
+          "storySources",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "publishedAt": {
+            "label": "Published at",
+            "format": "date"
+          },
+          "summary": {
+            "label": "Summary",
+            "format": "text"
+          },
+          "matchedKeywords": {
+            "label": "Matched keywords",
+            "format": "array"
+          },
+          "storySources": {
+            "label": "Sources with this story",
+            "format": "number"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

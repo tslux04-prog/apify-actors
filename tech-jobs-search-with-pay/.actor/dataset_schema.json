@@ -1,0 +1,76 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "title",
+          "company",
+          "location",
+          "remote",
+          "level",
+          "salary.annualMin",
+          "salary.annualMax",
+          "salary.currency",
+          "skills",
+          "publishedAt",
+          "url"
+        ],
+        "flatten": [
+          "salary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "remote": {
+            "label": "Remote",
+            "format": "boolean"
+          },
+          "level": {
+            "label": "Level",
+            "format": "text"
+          },
+          "salary.annualMin": {
+            "label": "Pay per year, from",
+            "format": "number"
+          },
+          "salary.annualMax": {
+            "label": "Pay per year, to",
+            "format": "number"
+          },
+          "salary.currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "skills": {
+            "label": "Skills",
+            "format": "array"
+          },
+          "publishedAt": {
+            "label": "Published at",
+            "format": "date"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

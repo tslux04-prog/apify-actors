@@ -1,0 +1,62 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "yourPage.url",
+          "yourPage.words",
+          "competitorAverage.words",
+          "missingPhrases",
+          "missingQuestions",
+          "missingSections",
+          "missingStructuredData",
+          "competitors"
+        ],
+        "flatten": [
+          "yourPage",
+          "competitorAverage"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "yourPage.url": {
+            "label": "Your page",
+            "format": "link"
+          },
+          "yourPage.words": {
+            "label": "Your words",
+            "format": "number"
+          },
+          "competitorAverage.words": {
+            "label": "Competitor words, average",
+            "format": "number"
+          },
+          "missingPhrases": {
+            "label": "Missing phrases",
+            "format": "array"
+          },
+          "missingQuestions": {
+            "label": "Missing questions",
+            "format": "array"
+          },
+          "missingSections": {
+            "label": "Missing sections",
+            "format": "array"
+          },
+          "missingStructuredData": {
+            "label": "Missing structured data",
+            "format": "array"
+          },
+          "competitors": {
+            "label": "Competitors",
+            "format": "array"
+          }
+        }
+      }
+    }
+  }
+}

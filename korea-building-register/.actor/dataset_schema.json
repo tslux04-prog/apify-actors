@@ -1,0 +1,68 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "lotAddressKo",
+          "buildingName",
+          "mainUseKo",
+          "structureKo",
+          "floorsAboveGround",
+          "floorsBelowGround",
+          "totalFloorAreaSqm",
+          "floorAreaRatioPct",
+          "heightM",
+          "useApprovalDate"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "lotAddressKo": {
+            "label": "Address",
+            "format": "text"
+          },
+          "buildingName": {
+            "label": "Building name",
+            "format": "text"
+          },
+          "mainUseKo": {
+            "label": "Main use",
+            "format": "text"
+          },
+          "structureKo": {
+            "label": "Structure",
+            "format": "text"
+          },
+          "floorsAboveGround": {
+            "label": "Floors above ground",
+            "format": "number"
+          },
+          "floorsBelowGround": {
+            "label": "Floors below ground",
+            "format": "number"
+          },
+          "totalFloorAreaSqm": {
+            "label": "Total floor area (m²)",
+            "format": "number"
+          },
+          "floorAreaRatioPct": {
+            "label": "Floor area ratio %",
+            "format": "number"
+          },
+          "heightM": {
+            "label": "Height m",
+            "format": "number"
+          },
+          "useApprovalDate": {
+            "label": "Approved for use",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

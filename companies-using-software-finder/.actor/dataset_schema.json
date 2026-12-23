@@ -1,0 +1,63 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "company",
+          "software",
+          "jobsNamingIt",
+          "sharePercent",
+          "newAdsLast30Days",
+          "departments",
+          "evidence",
+          "otherSoftware",
+          "latestAdAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "software": {
+            "label": "Software",
+            "format": "text"
+          },
+          "jobsNamingIt": {
+            "label": "Job ads naming it",
+            "format": "number"
+          },
+          "sharePercent": {
+            "label": "Share of job ads, %",
+            "format": "number"
+          },
+          "newAdsLast30Days": {
+            "label": "New ads in 30 days",
+            "format": "number"
+          },
+          "departments": {
+            "label": "Departments",
+            "format": "array"
+          },
+          "evidence": {
+            "label": "Evidence",
+            "format": "array"
+          },
+          "otherSoftware": {
+            "label": "Other software",
+            "format": "array"
+          },
+          "latestAdAt": {
+            "label": "Latest ad at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "billNumber",
+          "billNameKo",
+          "leadProposerKo",
+          "proposedDate",
+          "committeeKo",
+          "status",
+          "result",
+          "detailUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "billNumber": {
+            "label": "Bill number",
+            "format": "text"
+          },
+          "billNameKo": {
+            "label": "Bill name",
+            "format": "text"
+          },
+          "leadProposerKo": {
+            "label": "Lead proposer",
+            "format": "text"
+          },
+          "proposedDate": {
+            "label": "Proposed date",
+            "format": "date"
+          },
+          "committeeKo": {
+            "label": "Committee",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "result": {
+            "label": "Result",
+            "format": "text"
+          },
+          "detailUrl": {
+            "label": "Detail link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

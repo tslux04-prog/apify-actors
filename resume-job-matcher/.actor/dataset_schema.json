@@ -1,0 +1,81 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "matchScore",
+          "title",
+          "company",
+          "location",
+          "remote",
+          "matchedSkills",
+          "missingSkills",
+          "salary.annualMin",
+          "salary.annualMax",
+          "salary.currency",
+          "publishedAt",
+          "url"
+        ],
+        "flatten": [
+          "salary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "matchScore": {
+            "label": "Match score",
+            "format": "number"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "location": {
+            "label": "Location",
+            "format": "text"
+          },
+          "remote": {
+            "label": "Remote",
+            "format": "boolean"
+          },
+          "matchedSkills": {
+            "label": "Matched skills",
+            "format": "array"
+          },
+          "missingSkills": {
+            "label": "Missing skills",
+            "format": "array"
+          },
+          "salary.annualMin": {
+            "label": "Pay per year, from",
+            "format": "number"
+          },
+          "salary.annualMax": {
+            "label": "Pay per year, to",
+            "format": "number"
+          },
+          "salary.currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "publishedAt": {
+            "label": "Published at",
+            "format": "date"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

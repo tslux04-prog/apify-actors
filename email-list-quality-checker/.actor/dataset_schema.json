@@ -1,0 +1,63 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "email",
+          "verdict",
+          "reasons",
+          "suggestion",
+          "isDisposable",
+          "isRoleAddress",
+          "isFreeProvider",
+          "mailProvider",
+          "domain"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "email": {
+            "label": "Email",
+            "format": "text"
+          },
+          "verdict": {
+            "label": "Verdict",
+            "format": "text"
+          },
+          "reasons": {
+            "label": "Reasons",
+            "format": "array"
+          },
+          "suggestion": {
+            "label": "Suggestion",
+            "format": "text"
+          },
+          "isDisposable": {
+            "label": "Is disposable",
+            "format": "boolean"
+          },
+          "isRoleAddress": {
+            "label": "Is role address",
+            "format": "boolean"
+          },
+          "isFreeProvider": {
+            "label": "Is free provider",
+            "format": "boolean"
+          },
+          "mailProvider": {
+            "label": "Mail provider",
+            "format": "text"
+          },
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

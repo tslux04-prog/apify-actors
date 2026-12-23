@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "nameKo",
+          "party",
+          "constituencyKo",
+          "vote",
+          "billNameKo",
+          "voteDate",
+          "billUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "nameKo": {
+            "label": "Name",
+            "format": "text"
+          },
+          "party": {
+            "label": "Party",
+            "format": "text"
+          },
+          "constituencyKo": {
+            "label": "Constituency",
+            "format": "text"
+          },
+          "vote": {
+            "label": "Vote",
+            "format": "text"
+          },
+          "billNameKo": {
+            "label": "Bill name",
+            "format": "text"
+          },
+          "voteDate": {
+            "label": "Vote date",
+            "format": "date"
+          },
+          "billUrl": {
+            "label": "Bill link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
