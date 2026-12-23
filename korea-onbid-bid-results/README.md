@@ -19,10 +19,10 @@ Each setting works for real estate, vehicles, and equipment and goods.
 Turn on **Add what similar items sold for** to add past sales to every property or vehicle on offer: how many were sold in the last 90 days, the median price, the median share of the appraisal, the number of bidders and three examples.
 
 - Real estate is compared with the same use in the same city or district, or else in the same province. You also get the median price per square meter.
-- Vehicles are compared with the same model of a similar age, or else with the same model.
+- Vehicles are compared with the same model of a similar age. When the listing has no model year, all years are used.
 - `basis` tells you which comparison was used. With fewer than three such sales `similarSales` stays empty.
 
-`roughPriceKrw` is the appraisal multiplied by that median share. It is a quick orientation, not a valuation. Condition, tenants and partial ownership are not considered.
+`middleHalfOfAppraisalPct` shows how far the sales are apart. `roughPriceKrw` is the appraisal multiplied by the median share, and stays empty when the sales differ too much, as they often do for land. It is a quick orientation, not a valuation. Condition, tenants and partial ownership are not considered.
 
 ## Use cases
 

@@ -18,6 +18,8 @@ test('party of two lead proposers', () => {
     const members = [{ nameKo: '이해민', memberCode: 'A' }, { nameKo: '이주희', memberCode: 'B' }];
     const party = new Map([['A', 'Rebuilding Korea Party'], ['B', 'Democratic Party']]);
     assert.equal(leadParty({ leadProposerMemberCodes: [], leadProposerKo: '이해민의원ㆍ이주희의원' }, party, members), 'Rebuilding Korea Party, Democratic Party');
+    assert.equal(leadParty({ leadProposerMemberCodes: ['B'], leadProposerKo: '이해민의원ㆍ이주희의원' }, party, members), 'Rebuilding Korea Party, Democratic Party');
+    assert.equal(leadParty({ leadProposerMemberCodes: ['B'], leadProposerKo: '김없음ㆍ이주희' }, party, members), null);
     assert.equal(leadParty({ leadProposerMemberCodes: ['B'] }, party, members), 'Democratic Party');
     assert.equal(leadParty({ leadProposerMemberCodes: ['X'], leadProposerKo: null }, party, members), null);
 });

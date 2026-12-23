@@ -68,7 +68,10 @@ const KINDS = {
 
 export function toListing(item, propertyType) {
     const kind = KINDS[propertyType];
-    return { propertyType, usageCategoryKo: usageCategory(item), ...mapFields(item, kind.fields, kind.dropped, CONVERT), source: SOURCE, fetchedAt: new Date().toISOString() };
+    const row = { propertyType, usageCategoryKo: usageCategory(item), ...mapFields(item, kind.fields, kind.dropped, CONVERT), source: SOURCE, fetchedAt: new Date().toISOString() };
+    // Onbid sends 0 when the first price is not published.
+    row.firstRoundMinimumBidKrw ||= null;
+    return row;
 }
 
 /** False for listings without a real bid date (placeholder year 2999) and for ended bidding. */

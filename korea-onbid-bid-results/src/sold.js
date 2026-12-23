@@ -69,6 +69,7 @@ export async function soldHistory(serviceKey, propertyType, { days = 90, maxPage
 }
 
 const median = (list) => { const s = list.filter((n) => typeof n === 'number').sort((a, b) => a - b); return s.length ? (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2 : null; };
+const quantile = (list, q) => [...list].sort((a, b) => a - b)[Math.floor((list.length - 1) * q)] ?? null;
 const plain = (s) => String(s ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
 const firstYear = (v) => num(String(v ?? '').match(/\d{4}/)?.[0]);
@@ -86,7 +87,7 @@ function groups(row, sold) {
     const same = sold.filter((r) => { const m = plain(r.model); return m.length > 1 && (m.includes(model) || model.includes(m)); });
     const year = firstYear(row.modelYear);
     const alike = year ? same.filter((r) => Math.abs((firstYear(r.modelYear) ?? 0) - year) <= 3 && close(row.engineDisplacementCc, r.engineDisplacementCc, 0.2)) : [];
-    return [['same_model_and_age', alike], ['same_model', same]];
+    return year ? [['same_model_and_age', alike]] : [['same_model', same]];
 }
 
 /** Returns a function that adds `similarSales` to a listing. Sales are compared with sales, leases with leases. */
@@ -99,10 +100,13 @@ export function comparer(sold, { minimum = 3 } = {}) {
         if (!basis) return { ...row, similarSales: null };
         const shares = found.map((r) => r.winningBidToAppraisalPct).filter((n) => n > 0);
         const pct = shares.length >= minimum ? median(shares) : null;
+        const [low, high] = [quantile(shares, 0.25), quantile(shares, 0.75)];
+        // Forest land, for example, sells for anything from 5% to 150% of the appraisal. A price from such a median would mislead.
+        const steady = pct && high <= 2 * low;
         return { ...row, similarSales: {
-            basis, count: found.length, medianWinningBidKrw: median(found.map((r) => r.winningBidKrw)), medianWinningBidToAppraisalPct: pct,
+            basis, count: found.length, medianWinningBidKrw: median(found.map((r) => r.winningBidKrw)), medianWinningBidToAppraisalPct: pct, middleHalfOfAppraisalPct: pct ? [low, high] : null,
             medianPricePerSqmKrw: row.propertyType === 'realEstate' ? median(found.map(perSqm)) : null, medianBidders: median(found.map((r) => r.validBidders)),
-            roughPriceKrw: pct && row.appraisalKrw ? Math.round((row.appraisalKrw * pct) / 100) : null,
+            roughPriceKrw: steady && row.appraisalKrw ? Math.round((row.appraisalKrw * pct) / 100) : null,
             examples: [...found].sort((a, b) => String(b.bidOpening).localeCompare(String(a.bidOpening))).slice(0, 3).map((r) => ({ itemTitle: r.itemTitle, modelYear: r.modelYear ?? null, appraisalKrw: r.appraisalKrw, winningBidKrw: r.winningBidKrw, bidOpening: r.bidOpening })),
         } };
     };

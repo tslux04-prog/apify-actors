@@ -17,7 +17,10 @@ test('similar vehicles', () => {
     const car = { propertyType: 'vehicle', usageCategoryKo: '자동차 > 승용차', model: ' 쏘나타', appraisalKrw: 1000 };
     const same = add({ ...car, modelYear: '2016' }).similarSales;
     assert.deepEqual([same.basis, same.count, same.medianWinningBidKrw, same.roughPriceKrw], ['same_model_and_age', 3, 200, 800]);
-    assert.equal(add({ ...car, modelYear: '2004' }).similarSales.basis, 'same_model');
+    assert.equal(add({ ...car, modelYear: '2004' }).similarSales, null);
+    assert.equal(add(car).similarSales.basis, 'same_model');
+    const wide = comparer([5, 60, 150].map((winningBidToAppraisalPct) => sale({ winningBidToAppraisalPct })))(car).similarSales;
+    assert.deepEqual([wide.middleHalfOfAppraisalPct, wide.roughPriceKrw], [[5, 60], null]);
     assert.equal(add({ ...car, disposalMethodKo: '임대' }).similarSales, null);
     assert.equal(add({ ...car, model: null }).similarSales, null);
 });

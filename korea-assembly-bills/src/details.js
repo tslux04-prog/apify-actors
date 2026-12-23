@@ -23,14 +23,16 @@ export function byParty(voteRows) {
     return out;
 }
 
-/** Party of the lead proposers. Several parties are joined with a comma. Without member codes the names are looked up, unless two members share a name. */
+/** Party of the lead proposers. Several parties are joined with a comma. Empty when one of the proposers cannot be found, because half an answer would mislead. */
 export function leadParty(bill, party, members) {
-    let found = bill.leadProposerMemberCodes.map((c) => party.get(c)).filter(Boolean);
-    if (!found.length) {
-        const names = String(bill.leadProposerKo ?? '').split(/[\s,ㆍ·‧・]+/).map((n) => n.replace(/(국회)?의원.*$/, '')).filter(Boolean);
-        found = names.flatMap((n) => { const m = members.filter((x) => x.nameKo === n); return m.length === 1 ? [party.get(m[0].memberCode)] : []; });
-    }
-    return [...new Set(found)].join(', ') || null;
+    const codes = bill.leadProposerMemberCodes;
+    const names = String(bill.leadProposerKo ?? '').split(/[\s,ㆍ·‧・]+/).map((n) => n.replace(/(국회)?의원.*$/, '')).filter(Boolean);
+    if (names.length < 2 && codes.length) return [...new Set(codes.map((c) => party.get(c)).filter(Boolean))].join(', ') || null;
+    const found = names.map((n) => {
+        const same = members.filter((m) => m.nameKo === n);
+        return party.get((same.length > 1 ? same.find((m) => codes.includes(m.memberCode)) : same[0])?.memberCode);
+    });
+    return found.length && found.every(Boolean) ? [...new Set(found)].join(', ') : null;
 }
 
 export async function detailer(key, term) {
