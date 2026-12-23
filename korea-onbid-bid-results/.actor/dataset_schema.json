@@ -3,10 +3,11 @@
   "fields": {},
   "views": {
     "overview": {
-      "title": "Overview",
+      "title": "Auction results by notice",
       "transformation": {
         "fields": [
           "propertyName",
+          "usageCategoryKo",
           "resultStatus",
           "appraisalKrw",
           "minimumBidKrw",
@@ -22,6 +23,10 @@
         "properties": {
           "propertyName": {
             "label": "Property name",
+            "format": "text"
+          },
+          "usageCategoryKo": {
+            "label": "Usage category",
             "format": "text"
           },
           "resultStatus": {
@@ -41,7 +46,7 @@
             "format": "number"
           },
           "winningBidToAppraisalPct": {
-            "label": "Winning bid to appraisal %",
+            "label": "Winning bid, % of appraisal",
             "format": "number"
           },
           "validBidders": {
@@ -55,6 +60,434 @@
           "agency": {
             "label": "Agency",
             "format": "text"
+          }
+        }
+      }
+    },
+    "realEstate": {
+      "title": "Real estate on offer",
+      "transformation": {
+        "fields": [
+          "propertyName",
+          "usageCategoryKo",
+          "province",
+          "city",
+          "statusKo",
+          "appraisalKrw",
+          "minimumBidKrw",
+          "failedRounds",
+          "bidStart",
+          "bidEnd",
+          "landAreaSqm",
+          "buildingAreaSqm",
+          "similarSales.count",
+          "similarSales.medianWinningBidToAppraisalPct",
+          "similarSales.medianPricePerSqmKrw",
+          "similarSales.roughPriceKrw",
+          "thumbnailUrl"
+        ],
+        "flatten": [
+          "similarSales"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "propertyName": {
+            "label": "Property name",
+            "format": "text"
+          },
+          "usageCategoryKo": {
+            "label": "Usage category",
+            "format": "text"
+          },
+          "province": {
+            "label": "Province",
+            "format": "text"
+          },
+          "city": {
+            "label": "City",
+            "format": "text"
+          },
+          "statusKo": {
+            "label": "Status",
+            "format": "text"
+          },
+          "appraisalKrw": {
+            "label": "Appraisal (KRW)",
+            "format": "number"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "failedRounds": {
+            "label": "Failed rounds",
+            "format": "number"
+          },
+          "bidStart": {
+            "label": "Bid start",
+            "format": "date"
+          },
+          "bidEnd": {
+            "label": "Bid end",
+            "format": "date"
+          },
+          "landAreaSqm": {
+            "label": "Land area (m²)",
+            "format": "number"
+          },
+          "buildingAreaSqm": {
+            "label": "Building area (m²)",
+            "format": "number"
+          },
+          "similarSales.count": {
+            "label": "Similar sales",
+            "format": "number"
+          },
+          "similarSales.medianWinningBidToAppraisalPct": {
+            "label": "Similar items, median % of appraisal",
+            "format": "number"
+          },
+          "similarSales.medianPricePerSqmKrw": {
+            "label": "Similar items, median KRW per m²",
+            "format": "number"
+          },
+          "similarSales.roughPriceKrw": {
+            "label": "Rough price (KRW)",
+            "format": "number"
+          },
+          "thumbnailUrl": {
+            "label": "Thumbnail link",
+            "format": "image"
+          }
+        }
+      }
+    },
+    "vehicles": {
+      "title": "Vehicles on offer",
+      "transformation": {
+        "fields": [
+          "itemTitle",
+          "maker",
+          "model",
+          "modelYear",
+          "mileageKm",
+          "fuel",
+          "province",
+          "statusKo",
+          "minimumBidKrw",
+          "bidEnd",
+          "similarSales.count",
+          "similarSales.medianWinningBidKrw",
+          "thumbnailUrl"
+        ],
+        "flatten": [
+          "similarSales"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "itemTitle": {
+            "label": "Item title",
+            "format": "text"
+          },
+          "maker": {
+            "label": "Maker",
+            "format": "text"
+          },
+          "model": {
+            "label": "Model",
+            "format": "text"
+          },
+          "modelYear": {
+            "label": "Model year",
+            "format": "text"
+          },
+          "mileageKm": {
+            "label": "Mileage (km)",
+            "format": "number"
+          },
+          "fuel": {
+            "label": "Fuel",
+            "format": "text"
+          },
+          "province": {
+            "label": "Province",
+            "format": "text"
+          },
+          "statusKo": {
+            "label": "Status",
+            "format": "text"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "bidEnd": {
+            "label": "Bid end",
+            "format": "date"
+          },
+          "similarSales.count": {
+            "label": "Similar sales",
+            "format": "number"
+          },
+          "similarSales.medianWinningBidKrw": {
+            "label": "Similar items sold for, median (KRW)",
+            "format": "number"
+          },
+          "thumbnailUrl": {
+            "label": "Thumbnail link",
+            "format": "image"
+          }
+        }
+      }
+    },
+    "equipment": {
+      "title": "Equipment and goods on offer",
+      "transformation": {
+        "fields": [
+          "itemTitle",
+          "usageCategoryKo",
+          "itemDescriptionKo",
+          "maker",
+          "model",
+          "manufactureYear",
+          "province",
+          "statusKo",
+          "minimumBidKrw",
+          "bidStart",
+          "bidEnd",
+          "thumbnailUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "itemTitle": {
+            "label": "Item title",
+            "format": "text"
+          },
+          "usageCategoryKo": {
+            "label": "Usage category",
+            "format": "text"
+          },
+          "itemDescriptionKo": {
+            "label": "Item description",
+            "format": "text"
+          },
+          "maker": {
+            "label": "Maker",
+            "format": "text"
+          },
+          "model": {
+            "label": "Model",
+            "format": "text"
+          },
+          "manufactureYear": {
+            "label": "Manufacture year",
+            "format": "text"
+          },
+          "province": {
+            "label": "Province",
+            "format": "text"
+          },
+          "statusKo": {
+            "label": "Status",
+            "format": "text"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "bidStart": {
+            "label": "Bid start",
+            "format": "date"
+          },
+          "bidEnd": {
+            "label": "Bid end",
+            "format": "date"
+          },
+          "thumbnailUrl": {
+            "label": "Thumbnail link",
+            "format": "image"
+          }
+        }
+      }
+    },
+    "soldPrices": {
+      "title": "Sold prices by item",
+      "transformation": {
+        "fields": [
+          "itemTitle",
+          "usageCategoryKo",
+          "modelYear",
+          "mileageKm",
+          "appraisalKrw",
+          "minimumBidKrw",
+          "winningBidKrw",
+          "winningBidToAppraisalPct",
+          "validBidders",
+          "bidOpening"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "itemTitle": {
+            "label": "Item title",
+            "format": "text"
+          },
+          "usageCategoryKo": {
+            "label": "Usage category",
+            "format": "text"
+          },
+          "modelYear": {
+            "label": "Model year",
+            "format": "text"
+          },
+          "mileageKm": {
+            "label": "Mileage (km)",
+            "format": "number"
+          },
+          "appraisalKrw": {
+            "label": "Appraisal (KRW)",
+            "format": "number"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "winningBidKrw": {
+            "label": "Winning bid (KRW)",
+            "format": "number"
+          },
+          "winningBidToAppraisalPct": {
+            "label": "Winning bid, % of appraisal",
+            "format": "number"
+          },
+          "validBidders": {
+            "label": "Valid bidders",
+            "format": "number"
+          },
+          "bidOpening": {
+            "label": "Bid opening",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "notices": {
+      "title": "Upcoming notices",
+      "transformation": {
+        "fields": [
+          "noticeTitle",
+          "agency",
+          "assetCategory",
+          "disposalMethod",
+          "bidStart",
+          "bidEnd",
+          "bidOpening",
+          "noticeNumber"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "noticeTitle": {
+            "label": "Notice title",
+            "format": "text"
+          },
+          "agency": {
+            "label": "Agency",
+            "format": "text"
+          },
+          "assetCategory": {
+            "label": "Asset category",
+            "format": "text"
+          },
+          "disposalMethod": {
+            "label": "Disposal method",
+            "format": "text"
+          },
+          "bidStart": {
+            "label": "Bid start",
+            "format": "date"
+          },
+          "bidEnd": {
+            "label": "Bid end",
+            "format": "date"
+          },
+          "bidOpening": {
+            "label": "Bid opening",
+            "format": "date"
+          },
+          "noticeNumber": {
+            "label": "Notice number",
+            "format": "text"
+          }
+        }
+      }
+    },
+    "rankings": {
+      "title": "Rankings",
+      "transformation": {
+        "fields": [
+          "rank",
+          "itemTitle",
+          "usageCategoryKo",
+          "statusKo",
+          "appraisalKrw",
+          "minimumBidKrw",
+          "minimumBidToAppraisalPct",
+          "bidStart",
+          "bidEnd",
+          "thumbnailUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "rank": {
+            "label": "Rank",
+            "format": "number"
+          },
+          "itemTitle": {
+            "label": "Item title",
+            "format": "text"
+          },
+          "usageCategoryKo": {
+            "label": "Usage category",
+            "format": "text"
+          },
+          "statusKo": {
+            "label": "Status",
+            "format": "text"
+          },
+          "appraisalKrw": {
+            "label": "Appraisal (KRW)",
+            "format": "number"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "minimumBidToAppraisalPct": {
+            "label": "Minimum bid, % of appraisal",
+            "format": "number"
+          },
+          "bidStart": {
+            "label": "Bid start",
+            "format": "date"
+          },
+          "bidEnd": {
+            "label": "Bid end",
+            "format": "date"
+          },
+          "thumbnailUrl": {
+            "label": "Thumbnail link",
+            "format": "image"
           }
         }
       }

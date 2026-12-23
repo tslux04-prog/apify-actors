@@ -12,6 +12,26 @@ export const botAccess = (robots, path) => BOTS.map(([bot, purpose]) => ({ bot, 
 const WEIGHT = { high: 15, medium: 6, low: 2 };
 const words = (s) => (s.match(/[\p{L}\p{N}]+/gu) ?? []).length;
 
+const ORDER = ['high', 'medium', 'low'];
+
+/** Scores and the issue list, worst first. */
+export function scored(issues) {
+    const score = (areas) => Math.max(0, 100 - issues.filter((i) => areas.includes(i.area)).reduce((n, i) => n + WEIGHT[i.severity] * (i.severity === 'high' ? 2 : 1), 0));
+    return { seoScore: score(['seo', 'speed', 'links']), aiVisibilityScore: score(['ai']), issues: [...issues].sort((a, b) => ORDER.indexOf(a.severity) - ORDER.indexOf(b.severity)) };
+}
+
+/** Adds what only a look at the whole website shows: links that do not work and titles used twice. */
+export function addSiteFindings(row, linkProblems, pagesWithSameTitle) {
+    const issues = [...row.issues];
+    const count = (list) => linkProblems.filter((p) => list.includes(p.problem)).length;
+    const [broken, home, redirects] = [count(['broken', 'invalid']), count(['redirects_to_home']), count(['redirect_chain', 'moved_permanently'])];
+    if (broken) issues.push({ area: 'links', severity: 'high', code: 'broken_links', message: `${broken} link(s), image(s) or file(s) on this page do not work.` });
+    if (home) issues.push({ area: 'links', severity: 'medium', code: 'links_lost_target', message: `${home} link(s) end on a start page because their target is gone.` });
+    if (redirects) issues.push({ area: 'links', severity: 'low', code: 'links_redirected', message: `${redirects} link(s) point to an old address and are redirected.` });
+    if (pagesWithSameTitle > 1) issues.push({ area: 'seo', severity: 'low', code: 'title_duplicate', message: `${pagesWithSameTitle} of the pages read have this title.` });
+    return { ...row, ...scored(issues), brokenLinks: broken, linkProblems: linkProblems.slice(0, 50) };
+}
+
 export function auditPage(page, { robots, sitemapFound, llmsTxtFound }) {
     const $ = cheerio.load(page.body);
     const u = new URL(page.url);
@@ -83,31 +103,13 @@ export function auditPage(page, { robots, sitemapFound, llmsTxtFound }) {
     if (!schemaTypes.size) add('ai', 'medium', 'structured_data_missing', 'The page has no JSON-LD structured data that says who or what it is about.');
     if (wordCount > 300 && !headings) add('ai', 'low', 'no_subheadings', 'Long text without H2 or H3 headings is harder to quote.');
 
-    const score = (areas) => Math.max(0, 100 - issues.filter((i) => areas.includes(i.area)).reduce((n, i) => n + WEIGHT[i.severity] * (i.severity === 'high' ? 2 : 1), 0));
-    const order = ['high', 'medium', 'low'];
     return {
-        url: page.url, status: page.status, seoScore: score(['seo', 'speed']), aiVisibilityScore: score(['ai']),
-        issues: issues.sort((a, b) => order.indexOf(a.severity) - order.indexOf(b.severity)),
+        url: page.url, status: page.status, ...scored(issues),
         title, titleLength: title?.length ?? 0, description, descriptionLength: description?.length ?? 0, h1, canonical, language: lang, indexable: !noindex && !blocked('search').includes('Googlebot'),
         wordCount, contentNeedsJavaScript: needsJs, subheadings: headings, internalLinks, images, imagesWithoutAlt, hreflangLinks: hreflang, openGraph: og, structuredDataTypes: [...schemaTypes].slice(0, 40),
         crawlerAccess: Object.fromEntries(access.map((b) => [b.bot, b.allowed])), aiTrainingBotsBlocked: blocked('ai_training'),
         sitemapFound, llmsTxtFound, responseMs: page.responseMs, htmlBytes: page.bytes, compressed: Boolean(page.headers['content-encoding']),
     };
-}
-
-export function pageLinks(html, base) {
-    const $ = cheerio.load(html);
-    const { origin } = new URL(base);
-    const out = new Set();
-    $('a[href]').each((_, a) => {
-        try {
-            const x = new URL($(a).attr('href'), base);
-            x.hash = '';
-            if (x.origin === origin && !x.search && !/\.(pdf|zip|png|jpe?g|gif|svg|webp|mp4|xml|dmg|exe|gz|txt|json|css|js)$/i.test(x.pathname)) out.add(x.href);
-        } catch { /* not a link */ }
-    });
-    // Short paths first: they are usually the main sections.
-    return [...out].sort((a, b) => a.split('/').length - b.split('/').length);
 }
 
 /** Google Lighthouse scores and real-visitor speed from a PageSpeed Insights answer. */

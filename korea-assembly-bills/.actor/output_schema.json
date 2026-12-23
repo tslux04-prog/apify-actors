@@ -1,6 +1,6 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Output of Korea National Assembly Bills (열린국회정보)",
+  "title": "Output of Korea National Assembly: Bills, Votes & Lawmakers (열린국회정보)",
   "properties": {
     "results": {
       "type": "string",

@@ -2,7 +2,7 @@
   "name": "korea-onbid-bid-results",
   "version": "0.1.0",
   "type": "module",
-  "description": "Korea Onbid (KAMCO) public auction bid results via the official data.go.kr API",
+  "description": "Real estate, vehicles and equipment in South Korean public auctions (Onbid / KAMCO): what is on offer now, what similar items sold for, auction results with winning bids, upcoming notices and price-drop rankings. Official open data.",
   "main": "src/main.js",
   "scripts": {
     "start": "node src/main.js"

@@ -1,9 +1,103 @@
 {
-  "title": "Seoul real-time city data",
+  "title": "Seoul city data",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "places": { "title": "Places", "type": "array", "editor": "stringList", "description": "Place names in Korean as Seoul publishes them, e.g. 명동 관광특구, 강남역, 경복궁. Leave empty for 10 popular places.", "default": [] },
-    "includeRaw": { "title": "Include full raw data", "type": "boolean", "description": "Adds every field Seoul publishes (parking lots, transit, bike stations) under raw.", "default": false }
+    "dataType": {
+      "title": "What do you need?",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "places",
+        "bikes",
+        "events",
+        "bookings"
+      ],
+      "enumTitles": [
+        "Live crowds, weather and traffic by place",
+        "Public bike stations now",
+        "Cultural events",
+        "Facilities and classes to book"
+      ],
+      "default": "places",
+      "description": "Choose the data."
+    },
+    "places": {
+      "title": "Places",
+      "type": "array",
+      "editor": "stringList",
+      "description": "For live places. Names in Korean as Seoul publishes them, e.g. 명동 관광특구, 강남역, 경복궁. Leave empty for 10 popular places.",
+      "default": []
+    },
+    "addNearby": {
+      "title": "Add bikes, events and bookings nearby",
+      "type": "boolean",
+      "default": false,
+      "description": "For live places. Adds free public bikes, events running today and bookable city services around each place. Takes a little longer."
+    },
+    "near": {
+      "title": "Near (lat,lon)",
+      "type": "string",
+      "editor": "textfield",
+      "description": "For bikes, events and bookings. Optional, e.g. 37.5665,126.9780. Nearest first, with the distance."
+    },
+    "radiusM": {
+      "title": "Radius (meters)",
+      "type": "integer",
+      "description": "Used with Near and with the nearby data of places.",
+      "minimum": 50,
+      "maximum": 50000,
+      "default": 1000
+    },
+    "keyword": {
+      "title": "Name contains",
+      "type": "string",
+      "editor": "textfield",
+      "description": "For bikes, events and bookings. Optional, in Korean, e.g. 여의도, 테니스."
+    },
+    "district": {
+      "title": "District",
+      "type": "string",
+      "editor": "textfield",
+      "description": "For events and bookings. Optional, in Korean, e.g. 종로구, 강남구."
+    },
+    "category": {
+      "title": "Category contains",
+      "type": "string",
+      "editor": "textfield",
+      "description": "For events and bookings. Optional, in Korean, e.g. 콘서트, 전시, 축제 for events or 체육시설, 교육 for bookings."
+    },
+    "freeOnly": {
+      "title": "Free only",
+      "type": "boolean",
+      "default": false,
+      "description": "For events and bookings."
+    },
+    "upcomingOnly": {
+      "title": "Only current and upcoming events",
+      "type": "boolean",
+      "default": true,
+      "description": "For events. Skips events that already ended."
+    },
+    "openOnly": {
+      "title": "Only open for booking",
+      "type": "boolean",
+      "default": false,
+      "description": "For bookings. Only services that accept bookings now."
+    },
+    "includeRaw": {
+      "title": "Include full raw data",
+      "type": "boolean",
+      "default": false,
+      "description": "For live places. Adds every field Seoul publishes (parking lots, transit, bike stations) under raw."
+    },
+    "maxItems": {
+      "title": "Max results",
+      "type": "integer",
+      "description": "You are charged per result, so set a limit.",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 200
+    }
   }
 }

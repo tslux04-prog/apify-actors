@@ -2,8 +2,12 @@
   "name": "seoul-realtime-city-data",
   "version": "0.1.0",
   "type": "module",
-  "description": "Real-time crowd level, weather, traffic and parking at Seoul's major places from the Seoul Metropolitan Government open API.",
+  "description": "What is going on in Seoul right now: crowd levels with forecast, weather and traffic at popular places, free public bikes, cultural events, and sports facilities and classes to book. Official open data of the city, no key needed.",
   "main": "src/main.js",
-  "scripts": { "start": "node src/main.js" },
-  "dependencies": { "apify": "^3.2.0" }
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
 }

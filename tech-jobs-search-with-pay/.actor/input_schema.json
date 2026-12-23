@@ -1,5 +1,5 @@
 {
-  "title": "Tech Jobs Search with Pay, Skills & Level",
+  "title": "Tech job search with resume match",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -11,6 +11,27 @@
       "prefill": [
         "software engineer"
       ]
+    },
+    "resumeText": {
+      "title": "Resume text (optional)",
+      "type": "string",
+      "editor": "textarea",
+      "description": "Paste your resume or a list of skills to rank the jobs by fit. Leave out name, address and phone number. They are not needed."
+    },
+    "yearsOfExperience": {
+      "title": "Years of experience",
+      "type": "integer",
+      "description": "Optional, used with the resume. Read from the resume text when empty.",
+      "minimum": 0,
+      "maximum": 50
+    },
+    "minScore": {
+      "title": "Minimum match score",
+      "type": "integer",
+      "description": "Used with the resume. 0 to 100.",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 30
     },
     "location": {
       "title": "Location",
@@ -59,7 +80,7 @@
       }
     },
     "skills": {
-      "title": "Skills",
+      "title": "Required skills",
       "type": "array",
       "editor": "stringList",
       "description": "Optional. The job ad must name all of them, for example Python."
@@ -100,7 +121,7 @@
     "maxItems": {
       "title": "Max jobs",
       "type": "integer",
-      "description": "Newest first. You pay per job.",
+      "description": "Newest first, or best match first with a resume. You pay per job.",
       "minimum": 1,
       "maximum": 5000,
       "default": 50

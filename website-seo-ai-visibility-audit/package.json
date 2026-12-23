@@ -2,7 +2,7 @@
   "name": "website-seo-ai-visibility-audit",
   "version": "0.1.0",
   "type": "module",
-  "description": "Check whether Google and AI assistants can find, read and quote your pages. SEO checks, access for 15 search and AI crawlers, structured data, llms.txt and optional Google speed data in one row per page.",
+  "description": "Check a whole website in one run: SEO problems, broken links and images, redirect chains, and whether ChatGPT, Claude, Perplexity and Google can read and quote each page. Two scores and a fix list per page.",
   "main": "src/main.js",
   "scripts": {
     "start": "node src/main.js",

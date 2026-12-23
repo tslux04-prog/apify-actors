@@ -1,6 +1,6 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Output of Seoul Real-time City Data - Crowds, Weather, Traffic",
+  "title": "Output of Seoul City Data: Live Crowds, Bikes, Events & Bookings",
   "properties": {
     "results": {
       "type": "string",

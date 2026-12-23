@@ -1,8 +1,8 @@
 import { Actor, log } from 'apify';
-import { auditPage, pageLinks, readPageSpeed } from './audit.js';
-import { BOT, getPage, isAllowed, loadRobots, normalizeUrl } from './web.js';
-
-const sleep = (ms) => new Promise((r) => { setTimeout(r, ms); });
+import { addSiteFindings, auditPage, readPageSpeed } from './audit.js';
+import { crawl } from './crawl.js';
+import { linkCollector, problemRow, problemsOn } from './problems.js';
+import { getPage, loadRobots } from './web.js';
 
 async function pageSpeed(url, key) {
     const q = new URLSearchParams({ url, strategy: 'mobile', key });
@@ -18,64 +18,66 @@ async function pageSpeed(url, key) {
     }
 }
 
-async function auditSite(input, { maxPages, key }) {
-    const start = normalizeUrl(input);
-    if (!start) throw new Error('not a valid website address');
-    const { origin: firstOrigin } = new URL(start);
-    let robots = await loadRobots(firstOrigin);
-    if (robots.unreachable) throw new Error('website could not be reached');
-    const allowed = (u) => { const x = new URL(u); return isAllowed(robots, BOT, x.pathname + x.search); };
-    if (!allowed(start)) throw new Error('robots.txt of the site does not allow this page');
-    const first = await getPage(start);
-    if (!first.ok) throw new Error(first.error ?? `HTTP ${first.status}`);
-    const { origin } = new URL(first.url);
-    if (origin !== firstOrigin) robots = await loadRobots(origin);
-
+async function siteFacts(origin) {
+    const robots = await loadRobots(origin);
     const [llms, sitemap] = await Promise.all([
         getPage(`${origin}/llms.txt`, { accept: 'text/plain', timeout: 10000 }),
         robots.sitemaps.length ? null : getPage(`${origin}/sitemap.xml`, { accept: 'application/xml', timeout: 10000 }),
     ]);
-    const site = { robots, llmsTxtFound: llms.ok && !/^\s*</.test(llms.body) && llms.body.trim().length > 0, sitemapFound: robots.sitemaps.length > 0 || Boolean(sitemap?.ok && /<(urlset|sitemapindex)/.test(sitemap.body)) };
+    return { robots, llmsTxtFound: llms.ok && !/^\s*</.test(llms.body) && llms.body.trim().length > 0, sitemapFound: robots.sitemaps.length > 0 || Boolean(sitemap?.ok && /<(urlset|sitemapindex)/.test(sitemap.body)) };
+}
 
-    const done = new Set([start, first.url]);
-    const queue = pageLinks(first.body, first.url);
-    let page = first;
-    let saved = 0;
-    while (page) {
-        if (page.ok && /html/.test(page.headers['content-type'] ?? 'text/html')) {
-            const row = { site: input, ...auditPage(page, site) };
-            if (key) row.pageSpeed = await pageSpeed(page.url, key);
-            await Actor.pushData({ ...row, checkedAt: new Date().toISOString() });
-            saved++;
-        }
-        page = null;
-        while (saved < maxPages && queue.length && !page) {
-            const next = queue.shift();
-            if (done.has(next) || !allowed(next)) continue;
-            done.add(next);
-            await sleep(300);
-            const p = await getPage(next);
-            if (p.ok && new URL(p.url).origin === origin && (p.url === next || !done.has(p.url))) { done.add(p.url); page = p; }
-        }
+async function checkSite(site, { report, maxPages, checkLinks, key, ...linkOptions }) {
+    const links = linkCollector(linkOptions);
+    const rows = [];
+    const titles = new Map();
+    let facts;
+    let pages = 0;
+    for await (const p of crawl(site, { maxPages })) {
+        pages++;
+        facts ??= await siteFacts(new URL(p.url).origin);
+        const row = { site, ...auditPage(p, facts) };
+        if (row.title) titles.set(row.title, [...(titles.get(row.title) ?? []), p.url]);
+        if (report === 'pages') rows.push(row);
+        if (checkLinks) links.add(p.body, p.url);
     }
-    if (!saved) throw new Error('the address does not return an HTML page');
-    return saved;
+    log.info(`${site}: ${pages} pages read${checkLinks ? ', checking their links' : ''}`);
+    const found = await links.test();
+    const checkedAt = new Date().toISOString();
+    if (report === 'links') {
+        const sameTitle = [...titles].filter(([, l]) => l.length > 1).slice(0, 20).map(([title, l]) => ({ title, pages: l.slice(0, 10) }));
+        await Actor.pushData([{ type: 'summary', site, pagesRead: pages, addressesChecked: found.checked, results: found.count, couldNotVerify: found.unverified.slice(0, 100), pagesWithSameTitle: sameTitle, checkedAt }, ...found.problems.map((p) => problemRow(site, p))]);
+        return { pages, problems: found.problems.length };
+    }
+    for (const row of rows) {
+        const full = addSiteFindings(row, problemsOn(found.problems, row.url), titles.get(row.title)?.length ?? 0);
+        if (!checkLinks) { full.brokenLinks = null; full.linkProblems = null; }
+        if (key) full.pageSpeed = await pageSpeed(row.url, key);
+        await Actor.pushData({ ...full, checkedAt });
+    }
+    return { pages, problems: found.problems.length };
 }
 
 await Actor.init();
 const input = (await Actor.getInput()) ?? {};
 const sites = [...new Set((input.websites ?? []).map((s) => String(typeof s === 'string' ? s : s?.url ?? '').trim()).filter(Boolean))];
 if (!sites.length) throw new Error('Add at least one website, for example "nodejs.org".');
-const maxPages = Math.min(Math.max(Number(input.maxPagesPerSite ?? 5), 1), 100);
+const report = input.report ?? 'pages';
+if (!['pages', 'links'].includes(report)) throw new Error(`Unknown report "${report}".`);
+const options = {
+    report, maxPages: Math.min(Math.max(Number(input.maxPagesPerSite ?? 5), 1), 2000), checkLinks: report === 'links' || input.checkLinks !== false,
+    checkExternal: input.checkExternal !== false, includeRedirects: input.includeRedirects !== false, key: input.pageSpeedApiKey,
+};
 const failed = [];
-let saved = 0;
+const total = { pages: 0, problems: 0 };
 const queue = [...sites];
-await Promise.all(Array.from({ length: Math.min(4, sites.length) }, async () => {
+await Promise.all(Array.from({ length: Math.min(3, sites.length) }, async () => {
     for (let s = queue.shift(); s; s = queue.shift()) {
         try {
-            const n = await auditSite(s, { maxPages, key: input.pageSpeedApiKey });
-            saved += n;
-            log.info(`${s}: ${n} page(s) audited`);
+            const r = await checkSite(s, options);
+            total.pages += r.pages;
+            total.problems += r.problems;
+            log.info(`${s}: ${r.pages} pages, ${r.problems} link problems`);
         } catch (e) {
             failed.push({ website: s, reason: e.message });
             log.warning(`${s}: ${e.message} (not charged)`);
@@ -83,6 +85,6 @@ await Promise.all(Array.from({ length: Math.min(4, sites.length) }, async () => 
     }
 }));
 await Actor.setValue('FAILED', failed);
-const summary = `${saved} pages audited, ${failed.length} websites failed (listed in the FAILED record, not charged).`;
+const summary = `${total.pages} pages checked, ${total.problems} link problems found. ${failed.length} websites failed (listed in the FAILED record, not charged).`;
 log.info(summary);
 await Actor.exit({ statusMessage: summary });

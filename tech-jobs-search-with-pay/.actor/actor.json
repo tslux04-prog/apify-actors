@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "tech-jobs-search-with-pay",
-  "title": "Tech Jobs Search with Pay, Skills & Level",
-  "description": "Search live jobs on the career pages of 185 tech companies. Every job comes with pay as a yearly range, skills, seniority, remote flag and the original link. No job board reposts, no login.",
+  "title": "Tech Job Search with Resume Match, Pay & Skill Gaps",
+  "description": "Search open tech jobs straight from company career pages, not from a job portal. Pay is converted to yearly ranges and skills are read from every ad. Add a resume to rank jobs by fit and see which skills you are missing.",
   "version": "0.1",
   "input": "./input_schema.json",
   "dockerfile": "../Dockerfile",

@@ -1,16 +1,28 @@
-# Korea Food Recalls (MFDS Food Safety Korea)
+# Korea Food Safety: Recalls & Failed Inspections (MFDS / 식품안전나라)
 
-Official South Korean food recalls and sales suspensions from the Ministry of Food and Drug Safety (식품안전나라 / Food Safety Korea). Data comes from the official open API, not scraping.
+Unsafe food products in South Korea in one search: official recalls, sales stops and products that failed a safety test. The data comes from the open API of the Ministry of Food and Drug Safety (Food Safety Korea), not scraping.
 
-## What you get
+## Choose what you need
 
-One row per recall: product name, food type, recall reason, recall grade, recall method, manufacturer and address, barcode, package unit, manufacture and expiry dates, product photo URL and registration date.
+| Setting | What you get |
+| --- | --- |
+| Recalls and sales stops (default) | Product, reason, recall grade (1 is the most serious), manufacturer and address, barcode, pack size, dates, product photos |
+| Failed inspections | Product, failed test, legal limit, measured result, barcode, expiry date |
+| Both, newest first | One list. `recordType` says `recall` or `inspection_failure` |
+
+One row per record. Add a Korean keyword to follow a product, company, ingredient or problem, for example 김치 (kimchi) or 대장균 (E. coli).
 
 ## Use cases
 
-- Food exporters and importers monitoring Korean recalls of their own or competing products
-- Retailers and marketplaces checking barcodes against Korean recalls
-- AI agents answering "has any Korean instant noodle been recalled this month, and why?"
+- Food exporters and importers: watch your own products and those of your suppliers
+- Retailers and marketplaces: check barcodes against recalls and failed tests
+- AI agents: "has any Korean instant noodle been recalled this month, and why?"
+
+## Good to know
+
+- A product can be in both lists.
+- Failed inspections cover products made in South Korea, not imports.
+- Field names are English. Korean text is kept in fields that end in `Ko`.
 
 ## Pricing
 
@@ -18,4 +30,4 @@ Pay per result.
 
 ## Source
 
-식품의약품안전처 식품안전나라 OpenAPI, 회수·판매중지 정보 (I0490).
+식품의약품안전처 식품안전나라 OpenAPI: 회수·판매중지 정보 (I0490), 검사부적합 국내 (I2620). Not affiliated with the ministry.

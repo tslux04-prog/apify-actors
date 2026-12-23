@@ -1,6 +1,6 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Output of Korea Food Recalls (MFDS Food Safety Korea)",
+  "title": "Output of Korea Food Safety: Recalls & Failed Inspections (MFDS)",
   "properties": {
     "results": {
       "type": "string",
