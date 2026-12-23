@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "fileName",
+          "fileType",
+          "pageCount",
+          "tableCount",
+          "charCount",
+          "markdown",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "fileName": {
+            "label": "File name",
+            "format": "text"
+          },
+          "fileType": {
+            "label": "File type",
+            "format": "text"
+          },
+          "pageCount": {
+            "label": "Page count",
+            "format": "number"
+          },
+          "tableCount": {
+            "label": "Table count",
+            "format": "number"
+          },
+          "charCount": {
+            "label": "Char count",
+            "format": "number"
+          },
+          "markdown": {
+            "label": "Markdown",
+            "format": "text"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

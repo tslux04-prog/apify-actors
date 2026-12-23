@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "productName",
+          "productTypeKo",
+          "failedTestItemKo",
+          "standardKo",
+          "resultKo",
+          "expiryDate",
+          "registeredAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "productName": {
+            "label": "Product name",
+            "format": "text"
+          },
+          "productTypeKo": {
+            "label": "Product type",
+            "format": "text"
+          },
+          "failedTestItemKo": {
+            "label": "Failed test item",
+            "format": "text"
+          },
+          "standardKo": {
+            "label": "Legal limit",
+            "format": "text"
+          },
+          "resultKo": {
+            "label": "Measured",
+            "format": "text"
+          },
+          "expiryDate": {
+            "label": "Expiry date",
+            "format": "date"
+          },
+          "registeredAt": {
+            "label": "Registered at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

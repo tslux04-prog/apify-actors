@@ -1,0 +1,53 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "nameEn",
+          "nameKo",
+          "party",
+          "constituencyKo",
+          "electionType",
+          "termCount",
+          "mainCommitteeKo"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "nameEn": {
+            "label": "Name",
+            "format": "text"
+          },
+          "nameKo": {
+            "label": "Name (Korean)",
+            "format": "text"
+          },
+          "party": {
+            "label": "Party",
+            "format": "text"
+          },
+          "constituencyKo": {
+            "label": "Constituency",
+            "format": "text"
+          },
+          "electionType": {
+            "label": "Election type",
+            "format": "text"
+          },
+          "termCount": {
+            "label": "Terms",
+            "format": "number"
+          },
+          "mainCommitteeKo": {
+            "label": "Main committee",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

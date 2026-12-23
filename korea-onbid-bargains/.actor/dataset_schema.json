@@ -1,0 +1,68 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "rank",
+          "itemTitle",
+          "usageCategoryKo",
+          "statusKo",
+          "appraisalKrw",
+          "minimumBidKrw",
+          "minimumBidToAppraisalPct",
+          "bidStart",
+          "bidEnd",
+          "thumbnailUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "rank": {
+            "label": "Rank",
+            "format": "number"
+          },
+          "itemTitle": {
+            "label": "Item title",
+            "format": "text"
+          },
+          "usageCategoryKo": {
+            "label": "Usage category",
+            "format": "text"
+          },
+          "statusKo": {
+            "label": "Status",
+            "format": "text"
+          },
+          "appraisalKrw": {
+            "label": "Appraisal (KRW)",
+            "format": "number"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "minimumBidToAppraisalPct": {
+            "label": "Minimum bid, % of appraisal",
+            "format": "number"
+          },
+          "bidStart": {
+            "label": "Bid start",
+            "format": "date"
+          },
+          "bidEnd": {
+            "label": "Bid end",
+            "format": "date"
+          },
+          "thumbnailUrl": {
+            "label": "Thumbnail link",
+            "format": "image"
+          }
+        }
+      }
+    }
+  }
+}

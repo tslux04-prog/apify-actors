@@ -1,0 +1,78 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "itemTitle",
+          "maker",
+          "model",
+          "modelYear",
+          "mileageKm",
+          "fuel",
+          "transmission",
+          "province",
+          "statusKo",
+          "minimumBidKrw",
+          "bidEnd",
+          "thumbnailUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "itemTitle": {
+            "label": "Item title",
+            "format": "text"
+          },
+          "maker": {
+            "label": "Maker",
+            "format": "text"
+          },
+          "model": {
+            "label": "Model",
+            "format": "text"
+          },
+          "modelYear": {
+            "label": "Model year",
+            "format": "text"
+          },
+          "mileageKm": {
+            "label": "Mileage (km)",
+            "format": "number"
+          },
+          "fuel": {
+            "label": "Fuel",
+            "format": "text"
+          },
+          "transmission": {
+            "label": "Transmission",
+            "format": "text"
+          },
+          "province": {
+            "label": "Province",
+            "format": "text"
+          },
+          "statusKo": {
+            "label": "Status",
+            "format": "text"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "bidEnd": {
+            "label": "Bid end",
+            "format": "date"
+          },
+          "thumbnailUrl": {
+            "label": "Thumbnail link",
+            "format": "image"
+          }
+        }
+      }
+    }
+  }
+}

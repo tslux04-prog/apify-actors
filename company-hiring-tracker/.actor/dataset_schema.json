@@ -1,0 +1,68 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "company",
+          "openJobs",
+          "openJobsChange",
+          "trend",
+          "postedLast30Days",
+          "newJobsCount",
+          "closedJobsCount",
+          "remoteJobs",
+          "departments",
+          "checkedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "openJobs": {
+            "label": "Open jobs",
+            "format": "number"
+          },
+          "openJobsChange": {
+            "label": "Open jobs change",
+            "format": "number"
+          },
+          "trend": {
+            "label": "Trend",
+            "format": "text"
+          },
+          "postedLast30Days": {
+            "label": "Posted last30 days",
+            "format": "number"
+          },
+          "newJobsCount": {
+            "label": "New jobs count",
+            "format": "number"
+          },
+          "closedJobsCount": {
+            "label": "Closed jobs count",
+            "format": "number"
+          },
+          "remoteJobs": {
+            "label": "Remote jobs",
+            "format": "number"
+          },
+          "departments": {
+            "label": "Departments",
+            "format": "array"
+          },
+          "checkedAt": {
+            "label": "Checked at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

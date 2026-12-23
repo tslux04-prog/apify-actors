@@ -1,0 +1,72 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "companyName",
+          "website",
+          "emailProvider",
+          "isHiring",
+          "hiring.openJobs",
+          "hiring.jobsPostedLast30Days",
+          "hiring.remoteJobs",
+          "websiteTechnologies",
+          "socialProfiles.linkedin",
+          "description"
+        ],
+        "flatten": [
+          "hiring",
+          "socialProfiles"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "companyName": {
+            "label": "Company name",
+            "format": "text"
+          },
+          "website": {
+            "label": "Website",
+            "format": "link"
+          },
+          "emailProvider": {
+            "label": "Email provider",
+            "format": "text"
+          },
+          "isHiring": {
+            "label": "Is hiring",
+            "format": "boolean"
+          },
+          "hiring.openJobs": {
+            "label": "Open jobs",
+            "format": "number"
+          },
+          "hiring.jobsPostedLast30Days": {
+            "label": "Jobs posted last30 days",
+            "format": "number"
+          },
+          "hiring.remoteJobs": {
+            "label": "Remote jobs",
+            "format": "number"
+          },
+          "websiteTechnologies": {
+            "label": "Website technologies",
+            "format": "array"
+          },
+          "socialProfiles.linkedin": {
+            "label": "LinkedIn",
+            "format": "link"
+          },
+          "description": {
+            "label": "Description",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

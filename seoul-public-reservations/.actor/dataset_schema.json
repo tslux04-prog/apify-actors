@@ -1,0 +1,63 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "nameKo",
+          "categoryKo",
+          "districtKo",
+          "placeKo",
+          "status",
+          "isFree",
+          "bookingStart",
+          "bookingEnd",
+          "bookingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "nameKo": {
+            "label": "Name",
+            "format": "text"
+          },
+          "categoryKo": {
+            "label": "Category",
+            "format": "text"
+          },
+          "districtKo": {
+            "label": "District",
+            "format": "text"
+          },
+          "placeKo": {
+            "label": "Place",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "isFree": {
+            "label": "Is free",
+            "format": "boolean"
+          },
+          "bookingStart": {
+            "label": "Booking start",
+            "format": "text"
+          },
+          "bookingEnd": {
+            "label": "Booking end",
+            "format": "text"
+          },
+          "bookingUrl": {
+            "label": "Booking link",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

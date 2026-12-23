@@ -1,0 +1,58 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "stationNameKo",
+          "bikesAvailable",
+          "racks",
+          "occupancyPct",
+          "distanceM",
+          "latitude",
+          "longitude",
+          "fetchedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "stationNameKo": {
+            "label": "Station name",
+            "format": "text"
+          },
+          "bikesAvailable": {
+            "label": "Bikes available",
+            "format": "number"
+          },
+          "racks": {
+            "label": "Racks",
+            "format": "number"
+          },
+          "occupancyPct": {
+            "label": "Occupancy %",
+            "format": "number"
+          },
+          "distanceM": {
+            "label": "Distance (m)",
+            "format": "number"
+          },
+          "latitude": {
+            "label": "Latitude",
+            "format": "number"
+          },
+          "longitude": {
+            "label": "Longitude",
+            "format": "number"
+          },
+          "fetchedAt": {
+            "label": "Fetched at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

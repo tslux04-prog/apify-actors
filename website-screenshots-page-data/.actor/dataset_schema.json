@@ -1,0 +1,63 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "screenshotUrl",
+          "url",
+          "device",
+          "title",
+          "status",
+          "loadMs",
+          "widerThanScreen",
+          "scriptErrors",
+          "takenAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "screenshotUrl": {
+            "label": "Screenshot link",
+            "format": "image"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          },
+          "device": {
+            "label": "Device",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "number"
+          },
+          "loadMs": {
+            "label": "Load time (ms)",
+            "format": "number"
+          },
+          "widerThanScreen": {
+            "label": "Wider than screen",
+            "format": "boolean"
+          },
+          "scriptErrors": {
+            "label": "Script errors",
+            "format": "array"
+          },
+          "takenAt": {
+            "label": "Taken at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

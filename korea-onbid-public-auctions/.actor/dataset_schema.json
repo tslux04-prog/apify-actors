@@ -1,0 +1,58 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "noticeTitle",
+          "agency",
+          "assetCategory",
+          "disposalMethod",
+          "bidStart",
+          "bidEnd",
+          "bidOpening",
+          "noticeNumber"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "noticeTitle": {
+            "label": "Notice title",
+            "format": "text"
+          },
+          "agency": {
+            "label": "Agency",
+            "format": "text"
+          },
+          "assetCategory": {
+            "label": "Asset category",
+            "format": "text"
+          },
+          "disposalMethod": {
+            "label": "Disposal method",
+            "format": "text"
+          },
+          "bidStart": {
+            "label": "Bid start",
+            "format": "date"
+          },
+          "bidEnd": {
+            "label": "Bid end",
+            "format": "date"
+          },
+          "bidOpening": {
+            "label": "Bid opening",
+            "format": "date"
+          },
+          "noticeNumber": {
+            "label": "Notice number",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

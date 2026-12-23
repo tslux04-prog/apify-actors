@@ -1,0 +1,78 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "itemTitle",
+          "usageCategoryKo",
+          "itemDescriptionKo",
+          "maker",
+          "model",
+          "manufactureYear",
+          "province",
+          "statusKo",
+          "minimumBidKrw",
+          "bidStart",
+          "bidEnd",
+          "thumbnailUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "itemTitle": {
+            "label": "Item title",
+            "format": "text"
+          },
+          "usageCategoryKo": {
+            "label": "Usage category",
+            "format": "text"
+          },
+          "itemDescriptionKo": {
+            "label": "Item description",
+            "format": "text"
+          },
+          "maker": {
+            "label": "Maker",
+            "format": "text"
+          },
+          "model": {
+            "label": "Model",
+            "format": "text"
+          },
+          "manufactureYear": {
+            "label": "Year",
+            "format": "text"
+          },
+          "province": {
+            "label": "Province",
+            "format": "text"
+          },
+          "statusKo": {
+            "label": "Status",
+            "format": "text"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "bidStart": {
+            "label": "Bid start",
+            "format": "date"
+          },
+          "bidEnd": {
+            "label": "Bid end",
+            "format": "date"
+          },
+          "thumbnailUrl": {
+            "label": "Thumbnail link",
+            "format": "image"
+          }
+        }
+      }
+    }
+  }
+}

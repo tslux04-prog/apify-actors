@@ -1,0 +1,79 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "grade",
+          "score",
+          "issues",
+          "registration.expiresAt",
+          "registration.registrar",
+          "certificate.daysLeft",
+          "email.provider",
+          "email.spfPolicy",
+          "email.dmarcPolicy",
+          "website.https"
+        ],
+        "flatten": [
+          "registration",
+          "certificate",
+          "email",
+          "website"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {
+            "label": "Domain",
+            "format": "text"
+          },
+          "grade": {
+            "label": "Grade",
+            "format": "text"
+          },
+          "score": {
+            "label": "Score",
+            "format": "number"
+          },
+          "issues": {
+            "label": "Issues",
+            "format": "array"
+          },
+          "registration.expiresAt": {
+            "label": "Domain expires",
+            "format": "date"
+          },
+          "registration.registrar": {
+            "label": "Registrar",
+            "format": "text"
+          },
+          "certificate.daysLeft": {
+            "label": "Certificate days left",
+            "format": "number"
+          },
+          "email.provider": {
+            "label": "Email provider",
+            "format": "text"
+          },
+          "email.spfPolicy": {
+            "label": "SPF policy",
+            "format": "text"
+          },
+          "email.dmarcPolicy": {
+            "label": "DMARC policy",
+            "format": "text"
+          },
+          "website.https": {
+            "label": "HTTPS works",
+            "format": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "propertyName",
+          "resultStatus",
+          "appraisalKrw",
+          "minimumBidKrw",
+          "winningBidKrw",
+          "winningBidToAppraisalPct",
+          "validBidders",
+          "bidOpening",
+          "agency"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "propertyName": {
+            "label": "Property name",
+            "format": "text"
+          },
+          "resultStatus": {
+            "label": "Result status",
+            "format": "text"
+          },
+          "appraisalKrw": {
+            "label": "Appraisal (KRW)",
+            "format": "number"
+          },
+          "minimumBidKrw": {
+            "label": "Minimum bid (KRW)",
+            "format": "number"
+          },
+          "winningBidKrw": {
+            "label": "Winning bid (KRW)",
+            "format": "number"
+          },
+          "winningBidToAppraisalPct": {
+            "label": "Winning bid to appraisal %",
+            "format": "number"
+          },
+          "validBidders": {
+            "label": "Valid bidders",
+            "format": "number"
+          },
+          "bidOpening": {
+            "label": "Bid opening",
+            "format": "date"
+          },
+          "agency": {
+            "label": "Agency",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

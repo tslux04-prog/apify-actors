@@ -1,0 +1,71 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "role",
+          "jobsFound",
+          "companies",
+          "currency",
+          "annualPay.p25",
+          "annualPay.median",
+          "annualPay.p75",
+          "remoteSharePercent",
+          "skills",
+          "topCompanies"
+        ],
+        "flatten": [
+          "annualPay"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "role": {
+            "label": "Role",
+            "format": "text"
+          },
+          "jobsFound": {
+            "label": "Jobs found",
+            "format": "number"
+          },
+          "companies": {
+            "label": "Companies",
+            "format": "number"
+          },
+          "currency": {
+            "label": "Currency",
+            "format": "text"
+          },
+          "annualPay.p25": {
+            "label": "Pay, 25th percentile",
+            "format": "number"
+          },
+          "annualPay.median": {
+            "label": "Median pay",
+            "format": "number"
+          },
+          "annualPay.p75": {
+            "label": "Pay, 75th percentile",
+            "format": "number"
+          },
+          "remoteSharePercent": {
+            "label": "Remote jobs, %",
+            "format": "number"
+          },
+          "skills": {
+            "label": "Skills",
+            "format": "array"
+          },
+          "topCompanies": {
+            "label": "Top companies",
+            "format": "array"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "company",
+          "model",
+          "productTypeKo",
+          "efficiencyGrade",
+          "measuredPowerConsumption",
+          "maxCapacity",
+          "domesticOrImportKo",
+          "registeredAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "company": {
+            "label": "Company",
+            "format": "text"
+          },
+          "model": {
+            "label": "Model",
+            "format": "text"
+          },
+          "productTypeKo": {
+            "label": "Product type",
+            "format": "text"
+          },
+          "efficiencyGrade": {
+            "label": "Efficiency grade",
+            "format": "text"
+          },
+          "measuredPowerConsumption": {
+            "label": "Measured power consumption",
+            "format": "text"
+          },
+          "maxCapacity": {
+            "label": "Max capacity",
+            "format": "text"
+          },
+          "domesticOrImportKo": {
+            "label": "Domestic or import",
+            "format": "text"
+          },
+          "registeredAt": {
+            "label": "Registered at",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

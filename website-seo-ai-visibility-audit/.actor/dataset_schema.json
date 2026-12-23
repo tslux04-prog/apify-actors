@@ -1,0 +1,68 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "seoScore",
+          "aiVisibilityScore",
+          "title",
+          "issues",
+          "wordCount",
+          "indexable",
+          "contentNeedsJavaScript",
+          "llmsTxtFound",
+          "responseMs"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "Link",
+            "format": "link"
+          },
+          "seoScore": {
+            "label": "SEO score",
+            "format": "number"
+          },
+          "aiVisibilityScore": {
+            "label": "AI visibility score",
+            "format": "number"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "issues": {
+            "label": "Issues",
+            "format": "array"
+          },
+          "wordCount": {
+            "label": "Word count",
+            "format": "number"
+          },
+          "indexable": {
+            "label": "Indexable",
+            "format": "boolean"
+          },
+          "contentNeedsJavaScript": {
+            "label": "Content needs java script",
+            "format": "boolean"
+          },
+          "llmsTxtFound": {
+            "label": "llms.txt found",
+            "format": "boolean"
+          },
+          "responseMs": {
+            "label": "Response ms",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}

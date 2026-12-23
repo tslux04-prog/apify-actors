@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "type",
+          "severity",
+          "problem",
+          "url",
+          "httpStatus",
+          "finalUrl",
+          "foundOnPages",
+          "examples",
+          "advice",
+          "pagesRead",
+          "addressesChecked"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "type": {
+            "label": "Type",
+            "format": "text"
+          },
+          "severity": {
+            "label": "Severity",
+            "format": "text"
+          },
+          "problem": {
+            "label": "Problem",
+            "format": "text"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          },
+          "httpStatus": {
+            "label": "Http status",
+            "format": "number"
+          },
+          "finalUrl": {
+            "label": "Final link",
+            "format": "link"
+          },
+          "foundOnPages": {
+            "label": "Found on pages",
+            "format": "number"
+          },
+          "examples": {
+            "label": "Examples",
+            "format": "array"
+          },
+          "advice": {
+            "label": "Advice",
+            "format": "text"
+          },
+          "pagesRead": {
+            "label": "Pages read",
+            "format": "number"
+          },
+          "addressesChecked": {
+            "label": "Addresses checked",
+            "format": "number"
+          }
+        }
+      }
+    }
+  }
+}
