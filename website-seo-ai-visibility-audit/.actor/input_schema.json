@@ -1,5 +1,5 @@
 {
-  "title": "Website SEO & AI Search Visibility Audit",
+  "title": "Website audit",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
@@ -7,7 +7,7 @@
       "title": "Websites",
       "type": "array",
       "editor": "stringList",
-      "description": "Domains or page addresses, one per line.",
+      "description": "Domains or page addresses, one per line. With a path such as /blog/ only pages below it are read.",
       "prefill": [
         "nodejs.org"
       ],
@@ -15,13 +15,46 @@
         "nodejs.org"
       ]
     },
+    "report": {
+      "title": "Report",
+      "type": "string",
+      "editor": "select",
+      "enum": [
+        "pages",
+        "links"
+      ],
+      "enumTitles": [
+        "Full check, one row per page",
+        "Only link problems, one row per problem"
+      ],
+      "default": "pages",
+      "description": "The full check covers SEO, AI search, speed and links. The link report lists every link problem of the website once, with all pages it is on."
+    },
     "maxPagesPerSite": {
       "title": "Pages per website",
       "type": "integer",
-      "description": "The start page and the main linked pages. You pay per page audited.",
+      "description": "Start page first, then the pages it links to. In the full check you pay per page, in the link report per problem plus one summary row.",
       "minimum": 1,
-      "maximum": 100,
+      "maximum": 2000,
       "default": 5
+    },
+    "checkLinks": {
+      "title": "Test links",
+      "type": "boolean",
+      "default": true,
+      "description": "For the full check. Tests every link, image, script and style on the pages. Turn off for a faster run."
+    },
+    "checkExternal": {
+      "title": "Check links to other websites",
+      "type": "boolean",
+      "description": "Turn off to check only links inside the website.",
+      "default": true
+    },
+    "includeRedirects": {
+      "title": "Report redirects",
+      "type": "boolean",
+      "description": "Adds permanent redirects and redirect chains, not only broken links.",
+      "default": true
     },
     "pageSpeedApiKey": {
       "title": "Google PageSpeed API key",

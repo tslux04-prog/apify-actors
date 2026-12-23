@@ -2,7 +2,7 @@
   "name": "tech-jobs-search-with-pay",
   "version": "0.1.0",
   "type": "module",
-  "description": "Search live jobs on the career pages of 185 tech companies. Every job comes with pay as a yearly range, skills, seniority, remote flag and the original link. No job board reposts, no login.",
+  "description": "Search open tech jobs straight from company career pages, not from a job portal. Pay is converted to yearly ranges and skills are read from every ad. Add a resume to rank jobs by fit and see which skills you are missing.",
   "main": "src/main.js",
   "scripts": {
     "start": "node src/main.js",

@@ -3,14 +3,16 @@
   "fields": {},
   "views": {
     "overview": {
-      "title": "Overview",
+      "title": "Full check by page",
       "transformation": {
         "fields": [
           "url",
           "seoScore",
           "aiVisibilityScore",
-          "title",
+          "brokenLinks",
           "issues",
+          "linkProblems",
+          "title",
           "wordCount",
           "indexable",
           "contentNeedsJavaScript",
@@ -33,13 +35,21 @@
             "label": "AI visibility score",
             "format": "number"
           },
-          "title": {
-            "label": "Title",
-            "format": "text"
+          "brokenLinks": {
+            "label": "Broken links",
+            "format": "number"
           },
           "issues": {
             "label": "Issues",
             "format": "array"
+          },
+          "linkProblems": {
+            "label": "Link problems",
+            "format": "array"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
           },
           "wordCount": {
             "label": "Word count",
@@ -50,7 +60,7 @@
             "format": "boolean"
           },
           "contentNeedsJavaScript": {
-            "label": "Content needs java script",
+            "label": "Content needs JavaScript",
             "format": "boolean"
           },
           "llmsTxtFound": {
@@ -58,7 +68,74 @@
             "format": "boolean"
           },
           "responseMs": {
-            "label": "Response ms",
+            "label": "Server response (ms)",
+            "format": "number"
+          }
+        }
+      }
+    },
+    "links": {
+      "title": "Link problems",
+      "transformation": {
+        "fields": [
+          "type",
+          "severity",
+          "problem",
+          "url",
+          "httpStatus",
+          "finalUrl",
+          "foundOnPages",
+          "examples",
+          "advice",
+          "pagesRead",
+          "addressesChecked"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "type": {
+            "label": "Type",
+            "format": "text"
+          },
+          "severity": {
+            "label": "Severity",
+            "format": "text"
+          },
+          "problem": {
+            "label": "Problem",
+            "format": "text"
+          },
+          "url": {
+            "label": "Link",
+            "format": "link"
+          },
+          "httpStatus": {
+            "label": "HTTP status",
+            "format": "number"
+          },
+          "finalUrl": {
+            "label": "Final link",
+            "format": "link"
+          },
+          "foundOnPages": {
+            "label": "Found on pages",
+            "format": "number"
+          },
+          "examples": {
+            "label": "Examples",
+            "format": "array"
+          },
+          "advice": {
+            "label": "Advice",
+            "format": "text"
+          },
+          "pagesRead": {
+            "label": "Pages read",
+            "format": "number"
+          },
+          "addressesChecked": {
+            "label": "Addresses checked",
             "format": "number"
           }
         }

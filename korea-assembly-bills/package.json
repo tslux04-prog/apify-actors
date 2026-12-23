@@ -2,8 +2,12 @@
   "name": "korea-assembly-bills",
   "version": "0.1.0",
   "type": "module",
-  "description": "Bills in the South Korean National Assembly: proposer, committee, status and result, via the official 열린국회정보 open API.",
+  "description": "Follow the South Korean parliament: bills with proposer, committee and status, plenary vote results, how every lawmaker and party voted, and the list of current members. Official open data, English field names.",
   "main": "src/main.js",
-  "scripts": { "start": "node src/main.js" },
-  "dependencies": { "apify": "^3.2.0" }
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
 }

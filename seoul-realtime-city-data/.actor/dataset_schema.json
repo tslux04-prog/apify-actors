@@ -3,7 +3,7 @@
   "fields": {},
   "views": {
     "overview": {
-      "title": "Overview",
+      "title": "Live places",
       "transformation": {
         "fields": [
           "place",
@@ -65,6 +65,252 @@
           "populationTime": {
             "label": "Measured at",
             "format": "text"
+          }
+        }
+      }
+    },
+    "placesNearby": {
+      "title": "Live places with what is nearby",
+      "transformation": {
+        "fields": [
+          "place",
+          "congestion",
+          "peopleMin",
+          "peopleMax",
+          "temperatureC",
+          "nearby.bikesAvailable",
+          "nearby.eventsNow",
+          "nearby.openBookings",
+          "nearby.eventExamples",
+          "nearby.bookingExamples"
+        ],
+        "flatten": [
+          "nearby"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "place": {
+            "label": "Place",
+            "format": "text"
+          },
+          "congestion": {
+            "label": "Congestion",
+            "format": "text"
+          },
+          "peopleMin": {
+            "label": "People, from",
+            "format": "number"
+          },
+          "peopleMax": {
+            "label": "People, to",
+            "format": "number"
+          },
+          "temperatureC": {
+            "label": "Temperature (°C)",
+            "format": "number"
+          },
+          "nearby.bikesAvailable": {
+            "label": "Public bikes available",
+            "format": "number"
+          },
+          "nearby.eventsNow": {
+            "label": "Events nearby now",
+            "format": "number"
+          },
+          "nearby.openBookings": {
+            "label": "Bookable services nearby",
+            "format": "number"
+          },
+          "nearby.eventExamples": {
+            "label": "Events",
+            "format": "array"
+          },
+          "nearby.bookingExamples": {
+            "label": "Bookable services",
+            "format": "array"
+          }
+        }
+      }
+    },
+    "bikes": {
+      "title": "Bike stations",
+      "transformation": {
+        "fields": [
+          "stationNameKo",
+          "bikesAvailable",
+          "racks",
+          "occupancyPct",
+          "distanceM",
+          "latitude",
+          "longitude",
+          "fetchedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "stationNameKo": {
+            "label": "Station name",
+            "format": "text"
+          },
+          "bikesAvailable": {
+            "label": "Bikes available",
+            "format": "number"
+          },
+          "racks": {
+            "label": "Racks",
+            "format": "number"
+          },
+          "occupancyPct": {
+            "label": "Occupancy %",
+            "format": "number"
+          },
+          "distanceM": {
+            "label": "Distance (m)",
+            "format": "number"
+          },
+          "latitude": {
+            "label": "Latitude",
+            "format": "number"
+          },
+          "longitude": {
+            "label": "Longitude",
+            "format": "number"
+          },
+          "fetchedAt": {
+            "label": "Fetched at",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "events": {
+      "title": "Cultural events",
+      "transformation": {
+        "fields": [
+          "titleKo",
+          "category",
+          "districtKo",
+          "venueKo",
+          "startDate",
+          "endDate",
+          "feeKo",
+          "isFree",
+          "distanceM",
+          "detailUrl",
+          "imageUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "titleKo": {
+            "label": "Title",
+            "format": "text"
+          },
+          "category": {
+            "label": "Category",
+            "format": "text"
+          },
+          "districtKo": {
+            "label": "District",
+            "format": "text"
+          },
+          "venueKo": {
+            "label": "Venue",
+            "format": "text"
+          },
+          "startDate": {
+            "label": "Start date",
+            "format": "date"
+          },
+          "endDate": {
+            "label": "End date",
+            "format": "date"
+          },
+          "feeKo": {
+            "label": "Fee",
+            "format": "text"
+          },
+          "isFree": {
+            "label": "Free",
+            "format": "boolean"
+          },
+          "distanceM": {
+            "label": "Distance (m)",
+            "format": "number"
+          },
+          "detailUrl": {
+            "label": "Detail link",
+            "format": "link"
+          },
+          "imageUrl": {
+            "label": "Image",
+            "format": "image"
+          }
+        }
+      }
+    },
+    "bookings": {
+      "title": "Facilities and classes to book",
+      "transformation": {
+        "fields": [
+          "nameKo",
+          "categoryKo",
+          "districtKo",
+          "placeKo",
+          "status",
+          "isFree",
+          "distanceM",
+          "bookingStart",
+          "bookingEnd",
+          "bookingUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "nameKo": {
+            "label": "Name (Korean)",
+            "format": "text"
+          },
+          "categoryKo": {
+            "label": "Category",
+            "format": "text"
+          },
+          "districtKo": {
+            "label": "District",
+            "format": "text"
+          },
+          "placeKo": {
+            "label": "Place",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "isFree": {
+            "label": "Free",
+            "format": "boolean"
+          },
+          "distanceM": {
+            "label": "Distance (m)",
+            "format": "number"
+          },
+          "bookingStart": {
+            "label": "Booking start",
+            "format": "text"
+          },
+          "bookingEnd": {
+            "label": "Booking end",
+            "format": "text"
+          },
+          "bookingUrl": {
+            "label": "Booking link",
+            "format": "link"
           }
         }
       }

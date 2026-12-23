@@ -1,6 +1,6 @@
 {
   "actorOutputSchemaVersion": 1,
-  "title": "Output of Tech Jobs Search with Pay, Skills & Level",
+  "title": "Output of Tech Job Search with Resume Match, Pay & Skill Gaps",
   "properties": {
     "results": {
       "type": "string",

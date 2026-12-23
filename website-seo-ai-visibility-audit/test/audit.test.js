@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { auditPage, pageLinks, readPageSpeed } from '../src/audit.js';
+import { addSiteFindings, auditPage, readPageSpeed } from '../src/audit.js';
 import { parseRobots } from '../src/web.js';
 
 const page = (body, extra = {}) => ({ url: 'https://acme.com/', status: 200, headers: {}, responseMs: 100, bytes: body.length, body, ...extra });
@@ -21,7 +21,13 @@ test('blocked AI bots, noindex and script-only pages are found', () => {
     assert.deepEqual(r.aiTrainingBotsBlocked, ['GPTBot']);
     assert.equal(r.indexable, false);
 });
-test('links and PageSpeed answer', () => {
-    assert.deepEqual(pageLinks('<a href="/a/b">x</a><a href="/a#z">y</a><a href="https://other.com/">o</a><a href="/f.pdf">p</a><a href="/s?q=1">q</a>', 'https://acme.com/'), ['https://acme.com/a', 'https://acme.com/a/b']);
+test('PageSpeed answer', () => {
     assert.deepEqual(readPageSpeed({ lighthouseResult: { categories: { performance: { score: 0.87 } } }, loadingExperience: { overall_category: 'FAST', metrics: { CUMULATIVE_LAYOUT_SHIFT_SCORE: { percentile: 5 } } } }), { lighthouse: { performance: 87, accessibility: null, bestPractices: null, seo: null }, realVisitors: { overall: 'FAST', scope: 'this_page', lcpMs: null, inpMs: null, cls: 0.05 } });
+});
+test('broken links and shared titles change the SEO score', () => {
+    const row = { url: 'https://acme.com/', seoScore: 100, aiVisibilityScore: 100, issues: [{ area: 'seo', severity: 'low', code: 'canonical_missing', message: '' }] };
+    const r = addSiteFindings(row, [{ problem: 'broken' }, { problem: 'moved_permanently' }], 3);
+    assert.deepEqual(codes(r), ['broken_links', 'canonical_missing', 'links_redirected', 'title_duplicate']);
+    assert.deepEqual([r.seoScore, r.aiVisibilityScore, r.brokenLinks], [64, 100, 1]);
+    assert.equal(addSiteFindings(row, [], 1).seoScore, 98);
 });

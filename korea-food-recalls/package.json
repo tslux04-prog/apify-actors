@@ -2,8 +2,12 @@
   "name": "korea-food-recalls",
   "version": "0.1.0",
   "type": "module",
-  "description": "South Korean food recalls and sales suspensions from the Ministry of Food and Drug Safety (식품안전나라), via the official open API.",
+  "description": "South Korean food recalls, sales stops and products that failed safety tests in one search: product, reason, failed test and measured value, maker, barcode, expiry date. Official open data from the Ministry of Food and Drug Safety.",
   "main": "src/main.js",
-  "scripts": { "start": "node src/main.js" },
-  "dependencies": { "apify": "^3.2.0" }
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0"
+  }
 }
