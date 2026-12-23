@@ -1,6 +1,9 @@
 // How each lawmaker voted (국회의원 본회의 표결정보). One row per lawmaker and bill.
 import { Actor, log } from 'apify';
-import { asmPage, mapFields, PARTY_EN, SOURCE } from './lib.js';
+import { committeeEn, constituencyEn } from './english.js';
+import { describeBill } from './laws.js';
+import { asmAll, asmPage, mapFields, PARTY_EN, SOURCE } from './lib.js';
+import { allMembers } from './members.js';
 
 export const VOTES = 'nojepdqqaweusdfbi'; // 국회의원 본회의 표결정보 (per lawmaker)
 const BILL_TALLY_CANDIDATES = ['ncocpgfiaoituanbr', 'nwbpacrgavhjryiph']; // 의안별 표결현황 / 본회의 처리안건
@@ -13,6 +16,9 @@ export function toVote(r) {
     const o = mapFields(r, FIELDS);
     o.vote = VOTE_EN[o.voteKo] ?? null;
     o.party = PARTY_EN[o.partyKo] ?? null;
+    o.constituency = constituencyEn(o.constituencyKo);
+    o.committee = committeeEn(o.committeeKo);
+    Object.assign(o, describeBill(o.billNameKo));
     o.assemblyTerm = o.assemblyTerm ? Number(o.assemblyTerm) : null;
     const m = String(o.voteDate ?? '').match(/^(\d{4})(\d{2})(\d{2})\s*(\d{2})?(\d{2})?(\d{2})?/);
     if (m) o.voteDate = m[4] ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}+09:00` : `${m[1]}-${m[2]}-${m[3]}`;
@@ -20,9 +26,39 @@ export function toVote(r) {
     return o;
 }
 
-export async function votes(input, key) {
+/** Bills voted on since the last run. Votes do not change, so a bill that was read completely is not read again. */
+async function newVotes(tracker, input, key, age, english) {
+    let ids = (input.billIds ?? []).map((s) => s.trim()).filter(Boolean);
+    if (!ids.length) ids = (await asmAll(key, BILL_TALLY_CANDIDATES[0], { AGE: age, ...(input.billName ? { BILL_NAME: input.billName } : {}) })).map((r) => r.BILL_ID).filter(Boolean);
+    const maxBills = Number(input.maxBills ?? 3);
+    let read = 0;
+    let asked = 0;
+    for (const id of ids) {
+        if (!tracker.isNewGroup(id)) continue;
+        if (tracker.room > 0 && read < maxBills && asked < maxBills + 20) {
+            asked++;
+            const { rows } = await asmPage(key, VOTES, { AGE: age, BILL_ID: id }, 1, 1000);
+            if (!rows.length) continue; // the votes per lawmaker are published later than the result
+            read++;
+            const waiting = tracker.waiting;
+            tracker.save(tracker.take(rows.map(toVote).map(english)));
+            if (tracker.waiting > waiting && !tracker.firstRun) continue;
+            tracker.forget(rows.map((r) => `${id}|${r.MONA_CD}`));
+        } else if (!tracker.firstRun) { tracker.waiting++; continue; }
+        tracker.markGroup(id);
+    }
+}
+
+export async function votes(input, key, track = null) {
     const age = String(input.assemblyTerm ?? 22);
     const maxItems = Math.min(Number(input.maxItems ?? 1000), 200000);
+    const names = new Map((await allMembers(key).catch((e) => { log.warning(`Lawmaker list: ${e.message}`); return []; })).map((m) => [m.memberCode, m.nameEn]));
+    const english = (v) => ({ ...v, nameEn: names.get(v.memberCode) ?? null });
+    if (track) {
+        const tracker = await track({ maxItems, id: (r) => `${r.billId}|${r.memberCode}` });
+        await newVotes(tracker, input, key, age, english);
+        return tracker.finish();
+    }
     let billIds = (input.billIds ?? []).map((s) => s.trim()).filter(Boolean);
     if (!billIds.length) {
         const want = Math.min(Number(input.maxBills ?? 3), 500);
@@ -55,7 +91,7 @@ export async function votes(input, key) {
         for (let page = 1; pushed < maxItems; page++) {
             const { rows, total } = await asmPage(key, VOTES, { AGE: age, BILL_ID: billId }, page, 300);
             if (!rows.length) break;
-            const out = rows.map(toVote).slice(0, maxItems - pushed);
+            const out = rows.map(toVote).map(english).slice(0, maxItems - pushed);
             await Actor.pushData(out);
             pushed += out.length; n += out.length;
             if (page * 300 >= total) break;

@@ -1,14 +1,389 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Record type",
+        "description": "recall or inspection_failure.",
+        "example": "recall"
+      },
+      "productName": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Product name",
+        "description": "Name of the product in Korean.",
+        "example": "녹차모찌 붕어빵"
+      },
+      "productType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Product type",
+        "description": "Kind of product in English. null when it is not in the list.",
+        "example": "Bread"
+      },
+      "productTypeKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Product type (Korean)",
+        "description": "Kind of product in Korean.",
+        "example": "빵류"
+      },
+      "problemType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Problem type",
+        "description": "Kind of problem, good for filtering: microbial, pesticide_residue, veterinary_drug, heavy_metal, foreign_matter, undeclared_allergen, contaminant, additive, packaging_migration, content_or_quality, unregistered_business_or_import, unapproved_ingredient, labeling_or_date or drug_substance.",
+        "example": "microbial"
+      },
+      "recallReason": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Recall reason",
+        "description": "Only for recalls: reason in English. null when the Korean text could not be translated safely; then read recallReasonKo.",
+        "example": "Undeclared allergen: milk, soybean"
+      },
+      "recallReasonKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Recall reason (Korean)",
+        "description": "Only for recalls: reason in Korean.",
+        "example": "대장균 기준 규격 부적합"
+      },
+      "recallGrade": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Recall grade",
+        "description": "Only for recalls: 1 is the most serious (health hazard), 3 the least. null for voluntary recalls.",
+        "example": 1
+      },
+      "recallGradeKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Recall grade (Korean)",
+        "description": "Grade in Korean.",
+        "example": "1등급"
+      },
+      "recallMethodKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Recall method (Korean)",
+        "description": "How the product is taken back, in Korean."
+      },
+      "failedTest": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Failed test",
+        "description": "Only for inspection failures: failed test or substance in English.",
+        "example": "Chlorpyrifos"
+      },
+      "failedTestItemKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Failed test item (Korean)",
+        "description": "The same in Korean.",
+        "example": "클로르피리포스"
+      },
+      "limit": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Limit",
+        "description": "Only for inspection failures: legal limit in English. \"n=5, c=1, m=0, M=10\" is a sampling plan for microbes. null when it could not be translated.",
+        "example": "≤ 0.01 mg/kg"
+      },
+      "standardKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Standard (Korean)",
+        "description": "Legal limit as published.",
+        "example": "0.01 mg/kg 이하"
+      },
+      "result": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Result",
+        "description": "Only for inspection failures: measured result in English.",
+        "example": "0.04 mg/kg"
+      },
+      "resultKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Result (Korean)",
+        "description": "Measured result as published. Several numbers are the counts of several samples.",
+        "example": "0.04 mg/kg"
+      },
+      "resultValue": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Result value",
+        "description": "First number of the result.",
+        "example": 0.04
+      },
+      "resultUnit": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Result unit",
+        "description": "Unit of the result. null when it was not published; it is then usually the unit of the limit.",
+        "example": "mg/kg"
+      },
+      "manufacturer": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Manufacturer",
+        "description": "Only for recalls: company in Korean.",
+        "example": "(주)디앤푸드 여주공장"
+      },
+      "manufacturerAddressKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Manufacturer address (Korean)",
+        "description": "Address of the company in Korean."
+      },
+      "manufacturerPhone": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Manufacturer phone",
+        "description": "Phone number of the company."
+      },
+      "companyName": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Company name",
+        "description": "Only for inspection failures: company in Korean, when published."
+      },
+      "barcode": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Barcode",
+        "description": "Barcode of the product. null when it was not published.",
+        "example": "8801066650206"
+      },
+      "packageUnit": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Package unit",
+        "description": "Pack size.",
+        "example": "500g"
+      },
+      "expiryDate": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Expiry date",
+        "description": "Expiry date of the affected batch.",
+        "example": "2027-10-29"
+      },
+      "expiryType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Expiry type",
+        "description": "use_by or sell_by.",
+        "example": "use_by"
+      },
+      "expiryKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Expiry (Korean)",
+        "description": "Expiry date as published."
+      },
+      "manufactureDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Manufacture date",
+        "description": "Date of manufacture, only for inspection failures."
+      },
+      "manufactureDateKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Manufacture date (Korean)",
+        "description": "Date of manufacture as published."
+      },
+      "foodCategory": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Food category",
+        "description": "Only for recalls: processed_food, livestock_product, agricultural_product, fishery_product, health_functional_food, food_additive, utensil_container_packaging, alcoholic_beverage, made_to_order_food or other.",
+        "example": "processed_food"
+      },
+      "foodCategoryKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Food category (Korean)",
+        "description": "The same in Korean."
+      },
+      "registeredAt": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Registered at",
+        "description": "When the record was published, Korea time.",
+        "example": "2026-12-22T17:47:43+09:00"
+      },
+      "imageUrls": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Image urls",
+        "description": "Links to photos of the product."
+      },
+      "recallId": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Recall ID",
+        "description": "Official number of the recall.",
+        "example": "3000238991"
+      },
+      "businessLicenseNumber": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Business license number",
+        "description": "License number of the company."
+      },
+      "productReportNumber": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Product report number",
+        "description": "Official report number of the product."
+      },
+      "productTypeCode": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Product type code",
+        "description": "Official code of the product type."
+      },
+      "source": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Source",
+        "description": "Where the data comes from."
+      },
+      "changeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Change type",
+        "description": "Only with onlyNew: first_run (saved on the first run), new, or updated (a watched value changed since the last run).",
+        "example": "new"
+      },
+      "changes": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Changes",
+        "description": "Only with onlyNew: for updated records, a list of {field, before, after}. Empty for new records."
+      }
+    },
+    "additionalProperties": true
+  },
   "views": {
     "overview": {
       "title": "Recalls",
       "transformation": {
         "fields": [
           "productName",
-          "productTypeKo",
-          "recallReasonKo",
+          "productType",
+          "recallReason",
+          "problemType",
           "recallGrade",
           "manufacturer",
           "packageUnit",
@@ -23,12 +398,16 @@
             "label": "Product name",
             "format": "text"
           },
-          "productTypeKo": {
+          "productType": {
             "label": "Product type",
             "format": "text"
           },
-          "recallReasonKo": {
+          "recallReason": {
             "label": "Recall reason",
+            "format": "text"
+          },
+          "problemType": {
+            "label": "Problem type",
             "format": "text"
           },
           "recallGrade": {
@@ -59,10 +438,11 @@
       "transformation": {
         "fields": [
           "productName",
-          "productTypeKo",
-          "failedTestItemKo",
-          "standardKo",
-          "resultKo",
+          "productType",
+          "failedTest",
+          "problemType",
+          "limit",
+          "result",
           "expiryDate",
           "registeredAt"
         ]
@@ -74,19 +454,23 @@
             "label": "Product name",
             "format": "text"
           },
-          "productTypeKo": {
+          "productType": {
             "label": "Product type",
             "format": "text"
           },
-          "failedTestItemKo": {
-            "label": "Failed test item",
+          "failedTest": {
+            "label": "Failed test",
             "format": "text"
           },
-          "standardKo": {
-            "label": "Standard",
+          "problemType": {
+            "label": "Problem type",
             "format": "text"
           },
-          "resultKo": {
+          "limit": {
+            "label": "Limit",
+            "format": "text"
+          },
+          "result": {
             "label": "Result",
             "format": "text"
           },
@@ -107,10 +491,11 @@
         "fields": [
           "recordType",
           "productName",
-          "productTypeKo",
-          "recallReasonKo",
-          "failedTestItemKo",
-          "resultKo",
+          "productType",
+          "problemType",
+          "recallReason",
+          "failedTest",
+          "result",
           "recallGrade",
           "manufacturer",
           "barcode",
@@ -129,19 +514,23 @@
             "label": "Product name",
             "format": "text"
           },
-          "productTypeKo": {
+          "productType": {
             "label": "Product type",
             "format": "text"
           },
-          "recallReasonKo": {
+          "problemType": {
+            "label": "Problem type",
+            "format": "text"
+          },
+          "recallReason": {
             "label": "Recall reason",
             "format": "text"
           },
-          "failedTestItemKo": {
-            "label": "Failed test item",
+          "failedTest": {
+            "label": "Failed test",
             "format": "text"
           },
-          "resultKo": {
+          "result": {
             "label": "Result",
             "format": "text"
           },

@@ -7,10 +7,22 @@
       "title": "Document URLs",
       "type": "array",
       "editor": "stringList",
-      "description": "Direct download links to Korean documents: .hwp (HWP 5.x and 3.x), .hwpx or .hwpml. PDF, DOCX and XLSX links also work. One document per line.",
+      "description": "Direct download links to the documents, not to a web page that shows them. Reads .hwp (5.x and 3.x), .hwpx and .hwpml; PDF, DOCX and XLSX work too. Each link gives one row.",
       "prefill": [
         "https://raw.githubusercontent.com/tslux04-prog/apify-actors/main/korean-document-to-markdown/examples/sample-gian.hwpx"
       ]
+    },
+    "onlyNew": {
+      "title": "Only new and changed",
+      "type": "boolean",
+      "default": false,
+      "description": "For scheduled runs. Files that did not change since the last run with the same output settings are skipped and not charged; they give no row. The file content is compared, not the date, so a new version behind the same link is found."
+    },
+    "trackerName": {
+      "title": "Memory name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Only with onlyNew, optional. Each name has its own memory. Set a different name when two schedules use the same filters, or a new name to start again with a full first run."
     },
     "outputFormat": {
       "title": "Output format",
@@ -27,7 +39,7 @@
         "Plain Markdown (no bold, links or image placeholders)"
       ],
       "default": "markdown",
-      "description": "Markdown keeps headings, lists and tables. RAG chunks split the document along its heading and numbering structure (□ ○ - 1. 가.) and give each chunk its heading path. Plain Markdown keeps the structure but drops bold, links and image placeholders."
+      "description": "markdown: headings, lists and tables, best for reading and for LLM prompts. chunks: the text split along its headings and numbering (□ ○ - 1. 가.), each with its heading path, best for a vector database. plain: Markdown without bold, links and image placeholders."
     },
     "tableFormat": {
       "title": "Table format",
@@ -42,20 +54,20 @@
         "HTML for merged tables (keeps rowspan / colspan)"
       ],
       "default": "gfm",
-      "description": "Korean official documents often merge cells. Markdown tables repeat merged values so every row stands alone; the HTML option keeps merged and nested tables exactly as HTML and the rest as Markdown."
+      "description": "gfm: Markdown tables; merged cells are repeated so that every row can be read alone. html: tables with merged or nested cells stay HTML with rowspan and colspan, the rest is Markdown."
     },
     "pages": {
       "title": "Sections to read",
       "type": "string",
       "editor": "textfield",
-      "description": "Optional, e.g. 1-3 or 1,4. For HWP files this counts sections, which roughly match pages."
+      "description": "Optional part of the document, for example 1-3 or 1,4. For HWP files this counts sections, which roughly match pages. Empty means all."
     },
     "password": {
       "title": "Document password",
       "type": "string",
       "editor": "textfield",
       "isSecret": true,
-      "description": "Optional, for password-protected documents."
+      "description": "Optional. Used for all documents of the run."
     },
     "maxFileSizeMb": {
       "title": "Max file size (MB)",
@@ -63,10 +75,11 @@
       "minimum": 1,
       "maximum": 100,
       "default": 30,
-      "description": "Larger files are skipped and not charged."
+      "description": "Larger files are listed with an error and not charged. 1 to 100."
     }
   },
   "required": [
     "fileUrls"
-  ]
+  ],
+  "description": "Convert Korean HWP and HWPX documents to Markdown, plain text or RAG chunks. Only fileUrls is required."
 }

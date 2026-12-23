@@ -1,7 +1,8 @@
 // Results per item (한국자산관리공사_온비드 물건 입찰결과목록 조회서비스, data.go.kr 15157252), and what similar items sold for.
 import { Actor, log } from 'apify';
 import { ASSET_CATEGORY_EN, categoryCodes, CATEGORY_FIELDS, PROPERTY_TYPE, SOURCE, toYmd, usageCategory } from './codes.js';
-import { addDays, fetchPage, kstDateTime, mapFields, num, PAGE_SIZE, resolveEndpoint, todayKst } from './lib.js';
+import { fuelEn, makerEn, placeFromAddress, useEn } from './english.js';
+import { addDays, fetchPage, kstDateTime, mapFields, num, PAGE_SIZE, readAll, resolveEndpoint, todayKst } from './lib.js';
 
 const BASE = 'https://apis.data.go.kr/B010003/OnbidCltrBidRsltListSrvc2';
 const OPERATIONS = ['getCltrBidRsltList2', 'getCltrBidRsltList'];
@@ -23,29 +24,35 @@ const CONVERT = { num, date: kstDateTime, asset: (v) => ASSET_CATEGORY_EN[v] ?? 
 
 export function toResult(item, propertyType) {
     const row = mapFields(item, FIELDS, DROPPED, CONVERT);
-    return { ...row, resultStatus: STATUS_EN[row.resultStatusKo] ?? null, usageCategoryKo: usageCategory(item), propertyType, source: SOURCE };
+    return { ...row, resultStatus: STATUS_EN[row.resultStatusKo] ?? null, usageCategoryKo: usageCategory(item), usageCategory: useEn(usageCategory(item)), ...placeFromAddress(propertyType === 'realEstate' ? row.itemTitle : ''), makerEn: makerEn(row.maker), fuel: fuelEn(row.fuelKo), propertyType, source: SOURCE };
 }
 
 const SOLD = '0010';
 async function query(input, serviceKey, propertyType, from, to) {
     const params = { serviceKey, resultType: 'json', cltrTypeCd: PROPERTY_TYPE[propertyType], prptDivCd: categoryCodes(input.assetCategories), opbdDtStart: toYmd(from, 'bidOpenFrom'), opbdDtEnd: toYmd(to, 'bidOpenTo'), ...(input.soldOnly === false ? {} : { pbctStatCd: SOLD }) };
     const endpoint = await resolveEndpoint(BASE, OPERATIONS, params);
-    return (page) => fetchPage(endpoint, { ...params, pageNo: String(page), numOfRows: String(PAGE_SIZE) });
+    return (page, size = PAGE_SIZE) => fetchPage(endpoint, { ...params, pageNo: String(page), numOfRows: String(size) });
 }
 
-export async function soldPrices(input, serviceKey) {
+export async function soldPrices(input, serviceKey, track = null) {
     const propertyType = PROPERTY_TYPE[input.propertyType] ? input.propertyType : 'realEstate';
     const to = input.bidOpenTo || todayKst();
     const from = input.bidOpenFrom || addDays(to, -30);
     const maxItems = Math.min(Number(input.maxItems ?? 100), 5000);
-    const words = [input.keyword, input.region].map((w) => String(w ?? '').trim()).filter(Boolean);
+    const words = [input.keyword, ...[input.region].flat()].map((w) => String(w ?? '').trim().toLowerCase()).filter(Boolean);
     log.info(`Searching Onbid sold prices: ${propertyType}, bid opening ${from} to ${to}`);
     const read = await query(input, serviceKey, propertyType, from, to);
+    const wanted = (items) => items.map((i) => toResult(i, propertyType)).filter((r) => (input.soldOnly === false || r.resultStatus === 'sold') && words.every((w) => JSON.stringify(r).toLowerCase().includes(w)));
+    if (track) {
+        const tracker = await track({ maxItems, id: (r) => `${r.propertyId}|${r.auctionConditionId}|${r.auctionRound}|${r.bidOpening}`, watch: ['resultStatus', 'winningBidKrw'] });
+        await readAll(read, (items) => tracker.save(tracker.take(wanted(items))));
+        return tracker.finish();
+    }
     let pushed = 0;
     for (let page = 1; pushed < maxItems && page <= Number(input.maxPages ?? 50); page++) {
         const { items, totalCount } = await read(page);
         if (!items.length) break;
-        const rows = items.map((i) => toResult(i, propertyType)).filter((r) => (input.soldOnly === false || r.resultStatus === 'sold') && words.every((w) => JSON.stringify(r).includes(w))).slice(0, maxItems - pushed);
+        const rows = wanted(items).slice(0, maxItems - pushed);
         if (rows.length) await Actor.pushData(rows);
         pushed += rows.length;
         log.info(`Page ${page}: saved ${rows.length} (total ${pushed}, ${totalCount} results in this period)`);

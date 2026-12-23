@@ -39,6 +39,7 @@ export async function detailer(key, term) {
     // The member list holds current lawmakers only, so proposers who left office have no party here.
     const members = await allMembers(key).catch((e) => { log.warning(`Lawmaker list: ${e.message}`); return []; });
     const party = new Map(members.map((m) => [m.memberCode, partyName(m.partyKo)]));
+    const english = new Map(members.map((m) => [m.memberCode, m.nameEn]));
     let tallies;
     const loadTallies = async () => {
         const first = await asmPage(key, TALLIES, { AGE: term }, 1, 100);
@@ -57,7 +58,7 @@ export async function detailer(key, term) {
             return inParallel(rows, 5, async (r) => {
                 const t = tallies.get(r.billId);
                 return {
-                    ...r, leadProposerParty: leadParty(r, party, members),
+                    ...r, leadProposerEn: r.leadProposerMemberCodes.map((c) => english.get(c)).filter(Boolean).join(', ') || null, leadProposerParty: leadParty(r, party, members),
                     coProposersByParty: countBy(r.coProposerMemberCodes.map((c) => party.get(c)).filter(Boolean)),
                     plenaryVote: t ? { voteDate: t.voteDate, votesCast: t.votesCast, yes: t.yes, no: t.no, abstain: t.abstain, absent: t.absent, yesPct: t.yesPct, byParty: await partyVotes(r.billId) } : null,
                 };

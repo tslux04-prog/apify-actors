@@ -1,6 +1,7 @@
 // Auction results per notice, with prices from the detail API. One row per auctioned property.
 import { Actor, log } from 'apify';
 import { ASSET_CATEGORY_EN, BID_METHOD, categoryCodes, DISPOSAL_METHOD, PROPERTY_TYPE, toYmd } from './codes.js';
+import { competitionEn, fuelEn, noticeTypeEn, placeFromAddress, priceBasisEn, pricingEn, useEn } from './english.js';
 import { addDays, kstDateTime, num, todayKst } from './lib.js';
 
 // Request URL of 한국자산관리공사_차세대 온비드 공고 입찰결과목록 조회서비스 (data.go.kr 15157222),
@@ -107,6 +108,7 @@ function normalize(raw, propertyType) {
         out[name] = v === undefined || v === null || v === '' ? null : conv ? CONVERT[conv](v) : v;
     }
     for (const [k, v] of Object.entries(raw)) if (!KNOWN.has(looseKey(k))) out[k] = v;
+    out.noticeTypeEn = noticeTypeEn(out.noticeType);
     out.source = 'onbid.co.kr (KAMCO) via data.go.kr';
     out.fetchedAt = new Date().toISOString();
     return out;
@@ -122,6 +124,9 @@ function propertyRows(noticeRow, detail) {
             pricingMethodKo: d.bidMthodNm ?? null,
             competitionTypeKo: d.cptnMthodNm ?? null,
             priceBasisKo: d.totalamtUnpcDivNm ?? null,
+            pricingMethod: pricingEn(d.bidMthodNm),
+            competitionType: competitionEn(d.cptnMthodNm),
+            priceBasis: priceBasisEn(d.totalamtUnpcDivNm),
             bidAmountsPublic: d.bidAmtRlsYn === 'Y' ? true : d.bidAmtRlsYn === 'N' ? false : null,
         };
         for (const c of d.cltrBidRsltClgList ?? []) {
@@ -133,6 +138,8 @@ function propertyRows(noticeRow, detail) {
                 propertyId: c.cltrMngNo ?? null,
                 propertyName: c.onbidCltrNm ?? null,
                 usageCategoryKo: category || null,
+                usageCategory: useEn(category),
+                ...placeFromAddress(noticeRow.propertyType === 'realEstate' ? c.onbidCltrNm : ''),
                 resultStatus: RESULT_STATUS_EN[c.pbctStatNm] ?? null,
                 resultStatusKo: c.pbctStatNm ?? null,
                 appraisalKrw: appraisal,
@@ -147,6 +154,7 @@ function propertyRows(noticeRow, detail) {
                 vehicleYear: c.yrmdl ?? null,
                 vehicleMileageKm: num(c.drvDstc),
                 vehicleFuel: c.fuelCont ?? null,
+                fuel: fuelEn(c.fuelCont),
                 engineDisplacementCc: num(c.dsvlm),
                 bidOpening: kstDateTime(c.cltrOpbdDt) ?? noticeRow.bidOpening,
                 auctionRound: c.pbctNsq ?? noticeRow.auctionRound,
@@ -159,8 +167,27 @@ function propertyRows(noticeRow, detail) {
     return rows;
 }
 
+/** Reads the prices of new and changed notices only. A notice keeps its number through several rounds. */
+export async function trackNotices(tracker, notices, withPrices) {
+    for (const notice of notices) {
+        const key = String(notice.noticeId);
+        const values = [notice.auctionRound, notice.bidOpening, notice.resultStatusCode];
+        if (!tracker.isNewGroup(key, values)) continue;
+        if (tracker.room > 0) {
+            const known = tracker.hasGroup(key);
+            // Older rounds of a known notice were there in earlier runs, also when they did not fit under maxItems then.
+            const priced = await withPrices(notice);
+            if (!priced) { tracker.waiting++; continue; }
+            const rows = priced.filter((r) => !known || !tracker.lastDay || String(r.bidOpening).slice(0, 10) >= tracker.lastDay);
+            const waiting = tracker.waiting;
+            tracker.save(tracker.take(rows));
+            if (tracker.waiting > waiting && !tracker.firstRun) continue;
+        } else if (!tracker.firstRun) { tracker.waiting++; continue; }
+        tracker.markGroup(key, values);
+    }
+}
 
-export async function auctionResults(input, serviceKey) {
+export async function auctionResults(input, serviceKey, track = null) {
     const propertyType = input.propertyType ?? 'realEstate';
     const to = input.bidOpenTo || todayKst();
     const from = input.bidOpenFrom || addDays(to, -30);
@@ -182,8 +209,17 @@ export async function auctionResults(input, serviceKey) {
 
     log.info(`Searching Onbid bid results: ${propertyType}, bid opening ${from} to ${to}, up to ${maxItems} results`);
 
+    const tracker = await track?.({ maxItems, id: (r) => (r.propertyId ? `${r.propertyId}|${r.auctionId}|${r.auctionRound}|${r.bidOpening}` : `notice|${r.noticeId}|${r.auctionRound}`), watch: ['resultStatus', 'resultStatusKo', 'winningBidKrw'] });
+    const withPrices = async (notice) => {
+        const details = input.includePrices === false ? [] : await fetchDetails(serviceKey, notice.noticeNumber);
+        // Without prices a tracked notice waits for the next run, because it would not be read again.
+        if (tracker && !details) return null;
+        const props = propertyRows(notice, details);
+        return props.length ? props : [notice];
+    };
+
     let pushed = 0;
-    for (let page = 1; pushed < maxItems; page++) {
+    for (let page = 1; tracker || pushed < maxItems; page++) {
         const params = new URLSearchParams({ ...baseParams, pageNo: String(page) });
         const url = `${ENDPOINT}?${params}`;
 
@@ -210,16 +246,15 @@ export async function auctionResults(input, serviceKey) {
         if (page === 1) log.info(`API field names: ${Object.keys(items[0]).map((k) => JSON.stringify(k)).join(', ')}`);
 
         const notices = items.map((item) => normalize(item, propertyType));
+        if (tracker) {
+            await trackNotices(tracker, notices, withPrices);
+            if (page * PAGE_SIZE >= totalCount) break;
+            continue;
+        }
         let saved = 0;
         for (const notice of notices) {
             if (pushed >= maxItems) break;
-            let rows = [notice];
-            if (input.includePrices !== false) {
-                const detail = await fetchDetails(serviceKey, notice.noticeNumber);
-                const props = propertyRows(notice, detail);
-                if (props.length) rows = props;
-            }
-            rows = rows.slice(0, maxItems - pushed);
+            const rows = (await withPrices(notice)).slice(0, maxItems - pushed);
             await Actor.pushData(rows);
             pushed += rows.length;
             saved += rows.length;
@@ -229,5 +264,5 @@ export async function auctionResults(input, serviceKey) {
         if (page * PAGE_SIZE >= totalCount) break;
     }
 
-    return pushed;
+    return tracker ? tracker.finish() : pushed;
 }

@@ -1,13 +1,932 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "type": "object",
+    "properties": {
+      "propertyName": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Property name",
+        "description": "Address or name of the property as published, in Korean. For auctionResults and real estate listings.",
+        "example": "경기도 가평군 가평읍 경반리 9-12 301호 다세대주택"
+      },
+      "itemTitle": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Item title",
+        "description": "Name of the item as published, in Korean. For vehicles, goods, soldPrices and rankings.",
+        "example": "현대 중형차 신광소방구조차 3933cc"
+      },
+      "propertyType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Property type",
+        "description": "realEstate, vehicle or movable.",
+        "example": "realEstate"
+      },
+      "usageCategory": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Usage category",
+        "description": "Type of asset in English, from broad to narrow. A part without a translation stays Korean.",
+        "example": "Real estate > Residential building > Apartment"
+      },
+      "usageCategoryKo": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Usage category (Korean)",
+        "description": "Type of asset in Korean, from broad to narrow.",
+        "example": "부동산 > 주거용건물 > 아파트"
+      },
+      "provinceEn": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Province (English)",
+        "description": "Province or metropolitan city in English.",
+        "example": "Gyeonggi-do"
+      },
+      "cityEn": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "City (English)",
+        "description": "City, county or district in the official romanization.",
+        "example": "Gapyeong-gun"
+      },
+      "townEn": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Town (English)",
+        "description": "Town or neighborhood in the official romanization. Only for listings.",
+        "example": "Yeoksam-dong"
+      },
+      "province": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Province",
+        "description": "Province or metropolitan city in Korean. Only for listings.",
+        "example": "경기도"
+      },
+      "city": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "City",
+        "description": "City, county or district in Korean. Only for listings.",
+        "example": "가평군"
+      },
+      "town": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Town",
+        "description": "Town or neighborhood in Korean. Only for listings.",
+        "example": "역삼동"
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Status",
+        "description": "For listings and rankings: upcoming (bidding not open yet), open, closed, private_sale_available, sold, no_sale or cancelled. null if the Korean status is unknown.",
+        "example": "open"
+      },
+      "statusKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Status (Korean)",
+        "description": "Status of the listing in Korean.",
+        "example": "입찰진행중"
+      },
+      "resultStatus": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Result status",
+        "description": "For results: sold, no_sale (no valid bid), private_sale_available (no buyer, can be bought directly), cancelled or opened.",
+        "example": "sold"
+      },
+      "resultStatusKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Result status (Korean)",
+        "description": "Result in Korean.",
+        "example": "낙찰"
+      },
+      "appraisalKrw": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Appraisal (KRW)",
+        "description": "Appraised value in Korean won. null when it is not published, which is common for vehicles and goods.",
+        "example": 351000000
+      },
+      "minimumBidKrw": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Minimum bid (KRW)",
+        "description": "Lowest accepted bid of this round in Korean won. For leases this is the rent, not a price.",
+        "example": 284310000
+      },
+      "winningBidKrw": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Winning bid (KRW)",
+        "description": "Winning bid in Korean won. null when the item was not sold.",
+        "example": 301000000
+      },
+      "winningBidToAppraisalPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Winning bid to appraisal (%)",
+        "description": "Winning bid as a percentage of the appraisal. Below 100 means it sold under the appraised value.",
+        "example": 85.8
+      },
+      "winningBidToMinimumBidPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Winning bid to minimum bid (%)",
+        "description": "Winning bid as a percentage of the minimum bid.",
+        "example": 105.9
+      },
+      "minimumBidToAppraisalPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Minimum bid to appraisal (%)",
+        "description": "Minimum bid as a percentage of the appraisal.",
+        "example": 70
+      },
+      "firstRoundMinimumBidKrw": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "First round minimum bid (KRW)",
+        "description": "Minimum bid of the first round. Compare with minimumBidKrw to see the price drop. Often null.",
+        "example": 351000000
+      },
+      "minimumBidToFirstRoundPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Minimum bid to first round (%)",
+        "description": "Minimum bid now as a percentage of the first round.",
+        "example": 60
+      },
+      "failedRounds": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Failed rounds",
+        "description": "Number of earlier rounds without a buyer. A high number usually means a lower price now.",
+        "example": 3
+      },
+      "validBidders": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Valid bidders",
+        "description": "Number of valid bids.",
+        "example": 4
+      },
+      "invalidBidders": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Invalid bidders",
+        "description": "Number of invalid bids.",
+        "example": 0
+      },
+      "bidStart": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bid start",
+        "description": "Start of bidding, ISO 8601 with Korea time. The year 2999 means that no date is set.",
+        "example": "2026-12-10T10:40:00+09:00"
+      },
+      "bidEnd": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bid end",
+        "description": "End of bidding, ISO 8601 with Korea time.",
+        "example": "2026-12-17T16:00:00+09:00"
+      },
+      "bidOpening": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bid opening",
+        "description": "When the bids are opened and the result is known, ISO 8601 with Korea time.",
+        "example": "2026-12-18T08:00:00+09:00"
+      },
+      "similarSales": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Similar sales",
+        "description": "Only with addSimilarSales: past sales of similar items in the last 90 days. basis (how they were chosen), count, medianWinningBidKrw, medianWinningBidToAppraisalPct, middleHalfOfAppraisalPct, medianPricePerSqmKrw, medianBidders, roughPriceKrw (an orientation, not a valuation) and examples. null when fewer than three sales were found."
+      },
+      "landAreaSqm": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Land area (m²)",
+        "description": "Land area in square meters.",
+        "example": 151
+      },
+      "buildingAreaSqm": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Building area (m²)",
+        "description": "Floor area in square meters.",
+        "example": 105.11
+      },
+      "maker": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Maker",
+        "description": "Maker as published, usually in Korean.",
+        "example": "현대"
+      },
+      "makerEn": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Maker (English)",
+        "description": "Maker in English when it is a single well-known brand, otherwise null.",
+        "example": "Hyundai"
+      },
+      "model": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Model",
+        "description": "Model as published, usually in Korean.",
+        "example": "포터2"
+      },
+      "modelYear": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Model year",
+        "description": "Model year of the vehicle.",
+        "example": "2017"
+      },
+      "manufactureYear": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Manufacture year",
+        "description": "Year of manufacture of the goods.",
+        "example": "2015"
+      },
+      "mileageKm": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Mileage km",
+        "description": "Mileage of the vehicle in kilometers.",
+        "example": 86975
+      },
+      "vehicleYear": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Vehicle year",
+        "description": "Model year of the vehicle. Only for auctionResults.",
+        "example": "2017"
+      },
+      "vehicleMileageKm": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Vehicle mileage km",
+        "description": "Mileage in kilometers. Only for auctionResults.",
+        "example": 86975
+      },
+      "vehicleFuel": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Vehicle fuel",
+        "description": "Fuel in Korean. Only for auctionResults.",
+        "example": "경유"
+      },
+      "fuel": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Fuel",
+        "description": "gasoline, diesel, lpg, electric, hybrid, hydrogen or cng.",
+        "example": "diesel"
+      },
+      "fuelKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Fuel (Korean)",
+        "description": "Fuel in Korean.",
+        "example": "디젤"
+      },
+      "transmission": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Transmission",
+        "description": "automatic or manual.",
+        "example": "automatic"
+      },
+      "engineDisplacementCc": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Engine displacement cc",
+        "description": "Engine size in cc.",
+        "example": 2497
+      },
+      "vehicleClassKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Vehicle class (Korean)",
+        "description": "Vehicle class or model as published, in Korean.",
+        "example": "중형 승합"
+      },
+      "colorKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Color (Korean)",
+        "description": "Color in Korean.",
+        "example": "화이트"
+      },
+      "plateNumber": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Plate number",
+        "description": "Registration number of the vehicle."
+      },
+      "itemName": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Item name",
+        "description": "Short item name in Korean. Only for goods."
+      },
+      "itemDescriptionKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Item description (Korean)",
+        "description": "Item description in Korean. Only for goods."
+      },
+      "quantity": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Quantity",
+        "description": "Quantity as published. Only for goods.",
+        "example": "6"
+      },
+      "quantityKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Quantity (Korean)",
+        "description": "Quantity with its Korean unit. Only for vehicles.",
+        "example": "1대"
+      },
+      "storageLocationKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Storage location (Korean)",
+        "description": "Where the goods can be seen, in Korean."
+      },
+      "ranking": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Ranking",
+        "description": "bargains, mostWatched or mostViewed. Only for rankings.",
+        "example": "bargains"
+      },
+      "rank": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Rank",
+        "description": "Position in the ranking, 1 is the top.",
+        "example": 1
+      },
+      "noticeTitle": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Notice title",
+        "description": "Title of the auction notice in Korean."
+      },
+      "noticeNumber": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Notice number",
+        "description": "Public number of the notice.",
+        "example": "202612-44996-00"
+      },
+      "noticeDate": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Notice date",
+        "description": "Date on which the notice was published.",
+        "example": "2026-12-10"
+      },
+      "noticeTypeEn": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Notice type (English)",
+        "description": "regular, repeated (after a failed auction), corrected, cancelled, postponed or urgent.",
+        "example": "regular"
+      },
+      "noticeType": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Notice type",
+        "description": "Type of notice in Korean.",
+        "example": "일반공고"
+      },
+      "agency": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Agency",
+        "description": "Agency or trust company that sells the item, in Korean.",
+        "example": "신영부동산신탁(주)"
+      },
+      "requestingAgency": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Requesting agency",
+        "description": "Office that asked for the sale, for example a tax office, in Korean."
+      },
+      "department": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Department",
+        "description": "Department in charge, in Korean."
+      },
+      "assetCategory": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Asset category",
+        "description": "Why the asset is sold: seized, national, public, financialCollateral, surplus, otherGeneral, foreclosed, trust, publicDevelopment or bankruptcy.",
+        "example": "seized"
+      },
+      "assetCategoryKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Asset category (Korean)",
+        "description": "The same in Korean.",
+        "example": "압류재산"
+      },
+      "disposalMethod": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Disposal method",
+        "description": "sale or lease.",
+        "example": "sale"
+      },
+      "disposalMethodKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Disposal method (Korean)",
+        "description": "The same in Korean.",
+        "example": "매각"
+      },
+      "bidMethod": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bid method",
+        "description": "internet or onsite.",
+        "example": "internet"
+      },
+      "bidMethodKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bid method (Korean)",
+        "description": "The same in Korean.",
+        "example": "전자입찰"
+      },
+      "pricingMethod": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Pricing method",
+        "description": "How the winner is chosen: highest_bid, highest_reasonable_bid or lowest_bid.",
+        "example": "highest_bid"
+      },
+      "pricingMethodKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Pricing method (Korean)",
+        "description": "The same in Korean.",
+        "example": "최고가방식"
+      },
+      "competitionType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Competition type",
+        "description": "open (anyone can bid), restricted (conditions apply, read the notice), invited or private_contract.",
+        "example": "open"
+      },
+      "competitionTypeKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Competition type (Korean)",
+        "description": "The same in Korean.",
+        "example": "일반경쟁"
+      },
+      "priceBasis": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Price basis",
+        "description": "total_price, or unit_price when the bid is per unit, for example per kilogram.",
+        "example": "total_price"
+      },
+      "priceBasisKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Price basis (Korean)",
+        "description": "The same in Korean.",
+        "example": "총액"
+      },
+      "evictionResponsibility": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Eviction responsibility",
+        "description": "Who has to deal with occupants: buyer or seller. Only for real estate listings.",
+        "example": "buyer"
+      },
+      "evictionResponsibilityKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Eviction responsibility (Korean)",
+        "description": "The same in Korean.",
+        "example": "매수인"
+      },
+      "leaseMethodKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Lease method (Korean)",
+        "description": "Kind of lease in Korean."
+      },
+      "leasePeriodKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Lease period (Korean)",
+        "description": "Lease period in Korean."
+      },
+      "privateSaleAvailable": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "Private sale available",
+        "description": "true when the item can be bought directly without an auction.",
+        "example": false
+      },
+      "bundleBid": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "Bundle bid",
+        "description": "true when several items are sold together. Prices are then for the whole bundle.",
+        "example": false
+      },
+      "jointBidAllowed": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "Joint bid allowed",
+        "description": "true when several people may bid together.",
+        "example": false
+      },
+      "proxyBidAllowed": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "Proxy bid allowed",
+        "description": "true when an agent may bid for you.",
+        "example": true
+      },
+      "bidAmountsPublic": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "Bid amounts public",
+        "description": "true when all bid amounts are published.",
+        "example": false
+      },
+      "thumbnailUrl": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Thumbnail URL",
+        "description": "Link to a photo of the item."
+      },
+      "lotPnu": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Lot pnu",
+        "description": "19-digit Korean land lot number. It can be used to look the lot up in other Korean registers.",
+        "example": "4122010200004830006"
+      },
+      "propertyId": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Property ID",
+        "description": "Number of the property on Onbid. It stays the same through all rounds.",
+        "example": "2026-1000-056515"
+      },
+      "listingId": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Listing ID",
+        "description": "Internal Onbid number of the listing.",
+        "example": 1573873
+      },
+      "noticeId": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Notice ID",
+        "description": "Internal Onbid number of the notice.",
+        "example": 909460
+      },
+      "auctionId": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Auction ID",
+        "description": "Internal Onbid number of the auction.",
+        "example": 10109738
+      },
+      "auctionRound": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Auction round",
+        "description": "Round of the auction.",
+        "example": "3"
+      },
+      "auctionConditionId": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Auction condition ID",
+        "description": "Internal Onbid number of this item in this round.",
+        "example": 6324328
+      },
+      "updatedAt": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Updated at",
+        "description": "When the listing was last changed on Onbid."
+      },
+      "source": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Source",
+        "description": "Where the data comes from.",
+        "example": "onbid.co.kr (KAMCO) via data.go.kr"
+      },
+      "fetchedAt": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Fetched at",
+        "description": "When this row was read, UTC."
+      },
+      "changeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Change type",
+        "description": "Only with onlyNew: first_run (saved on the first run), new, or updated (a watched value changed since the last run).",
+        "example": "new"
+      },
+      "changes": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Changes",
+        "description": "Only with onlyNew: for updated records, a list of {field, before, after}. Empty for new records."
+      }
+    },
+    "additionalProperties": true
+  },
   "views": {
     "overview": {
       "title": "Auction results by notice",
       "transformation": {
         "fields": [
           "propertyName",
-          "usageCategoryKo",
+          "usageCategory",
+          "provinceEn",
+          "cityEn",
           "resultStatus",
           "appraisalKrw",
           "minimumBidKrw",
@@ -25,8 +944,16 @@
             "label": "Property name",
             "format": "text"
           },
-          "usageCategoryKo": {
+          "usageCategory": {
             "label": "Usage category",
+            "format": "text"
+          },
+          "provinceEn": {
+            "label": "Province",
+            "format": "text"
+          },
+          "cityEn": {
+            "label": "City",
             "format": "text"
           },
           "resultStatus": {
@@ -69,10 +996,10 @@
       "transformation": {
         "fields": [
           "propertyName",
-          "usageCategoryKo",
-          "province",
-          "city",
-          "statusKo",
+          "usageCategory",
+          "provinceEn",
+          "cityEn",
+          "status",
           "appraisalKrw",
           "minimumBidKrw",
           "failedRounds",
@@ -97,19 +1024,19 @@
             "label": "Property name",
             "format": "text"
           },
-          "usageCategoryKo": {
+          "usageCategory": {
             "label": "Usage category",
             "format": "text"
           },
-          "province": {
+          "provinceEn": {
             "label": "Province",
             "format": "text"
           },
-          "city": {
+          "cityEn": {
             "label": "City",
             "format": "text"
           },
-          "statusKo": {
+          "status": {
             "label": "Status",
             "format": "text"
           },
@@ -169,13 +1096,13 @@
       "transformation": {
         "fields": [
           "itemTitle",
-          "maker",
+          "makerEn",
           "model",
           "modelYear",
           "mileageKm",
           "fuel",
-          "province",
-          "statusKo",
+          "provinceEn",
+          "status",
           "minimumBidKrw",
           "bidEnd",
           "similarSales.count",
@@ -193,7 +1120,7 @@
             "label": "Item title",
             "format": "text"
           },
-          "maker": {
+          "makerEn": {
             "label": "Maker",
             "format": "text"
           },
@@ -213,11 +1140,11 @@
             "label": "Fuel",
             "format": "text"
           },
-          "province": {
+          "provinceEn": {
             "label": "Province",
             "format": "text"
           },
-          "statusKo": {
+          "status": {
             "label": "Status",
             "format": "text"
           },
@@ -249,13 +1176,13 @@
       "transformation": {
         "fields": [
           "itemTitle",
-          "usageCategoryKo",
+          "usageCategory",
           "itemDescriptionKo",
           "maker",
           "model",
           "manufactureYear",
-          "province",
-          "statusKo",
+          "provinceEn",
+          "status",
           "minimumBidKrw",
           "bidStart",
           "bidEnd",
@@ -269,7 +1196,7 @@
             "label": "Item title",
             "format": "text"
           },
-          "usageCategoryKo": {
+          "usageCategory": {
             "label": "Usage category",
             "format": "text"
           },
@@ -289,11 +1216,11 @@
             "label": "Manufacture year",
             "format": "text"
           },
-          "province": {
+          "provinceEn": {
             "label": "Province",
             "format": "text"
           },
-          "statusKo": {
+          "status": {
             "label": "Status",
             "format": "text"
           },
@@ -321,7 +1248,7 @@
       "transformation": {
         "fields": [
           "itemTitle",
-          "usageCategoryKo",
+          "usageCategory",
           "modelYear",
           "mileageKm",
           "appraisalKrw",
@@ -339,7 +1266,7 @@
             "label": "Item title",
             "format": "text"
           },
-          "usageCategoryKo": {
+          "usageCategory": {
             "label": "Usage category",
             "format": "text"
           },
@@ -383,6 +1310,7 @@
       "transformation": {
         "fields": [
           "noticeTitle",
+          "noticeTypeEn",
           "agency",
           "assetCategory",
           "disposalMethod",
@@ -397,6 +1325,10 @@
         "properties": {
           "noticeTitle": {
             "label": "Notice title",
+            "format": "text"
+          },
+          "noticeTypeEn": {
+            "label": "Notice type",
             "format": "text"
           },
           "agency": {
@@ -436,8 +1368,8 @@
         "fields": [
           "rank",
           "itemTitle",
-          "usageCategoryKo",
-          "statusKo",
+          "usageCategory",
+          "status",
           "appraisalKrw",
           "minimumBidKrw",
           "minimumBidToAppraisalPct",
@@ -457,11 +1389,11 @@
             "label": "Item title",
             "format": "text"
           },
-          "usageCategoryKo": {
+          "usageCategory": {
             "label": "Usage category",
             "format": "text"
           },
-          "statusKo": {
+          "status": {
             "label": "Status",
             "format": "text"
           },

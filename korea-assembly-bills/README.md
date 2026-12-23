@@ -18,6 +18,44 @@ Turn on **Add party and vote details**:
 - Bills also get the party of the lead proposer, the number of co-proposers per party and, once there was a vote, the count and how each party voted
 - Vote results also get the votes per party
 
+## Only new and changed bills
+
+Turn on **Only new and changed** (`onlyNew`) and put the Actor on a schedule. The first run returns the newest results up to `maxItems` and remembers everything that matches. Every later run with the same filters returns, and charges, only new bills and bills that moved: committee, committee decision, result or plenary date. It works for votes and lawmakers too.
+
+```json
+{"dataType": "bills", "billName": "artificial intelligence", "onlyNew": true}
+```
+
+`changeType` is `first_run`, `new` or `updated`, and `changes` shows the old and the new value:
+
+```json
+{"changeType": "updated", "changes": [{"field": "status", "before": "proposed", "after": "decided"}]}
+```
+
+Two schedules with the same filters share one memory. Give each its own `trackerName` to keep them apart.
+
+## For AI agents
+
+| Question | Input |
+| --- | --- |
+| Which AI bills were proposed lately? | `{"dataType": "bills", "billName": "artificial intelligence", "maxItems": 20}` |
+| Which bills passed lately? | `{"dataType": "voteResults", "maxItems": 20}` |
+| How did each lawmaker vote on a bill? | `{"dataType": "memberVotes", "billIds": ["PRC_…"], "maxItems": 300}` with the `billId` of a vote result |
+| Who sits for a party? | `{"dataType": "members", "party": "People Power Party"}` |
+
+A bill, shortened:
+
+```json
+{
+  "billNameKo": "소득세법 일부개정법률안",
+  "billNameEn": "Income Tax Act (Partial Amendment)",
+  "billType": "partial_amendment",
+  "proposedDate": "2026-12-01",
+  "status": "proposed",
+  "coProposerCount": 9
+}
+```
+
 ## Use cases
 
 - Companies and law firms: new Korean bills on AI, privacy, e-commerce or crypto, and who is behind them
@@ -28,7 +66,9 @@ Turn on **Add party and vote details**:
 
 - The bill list holds bills proposed by lawmakers. Government bills and committee alternatives are not in it, but they are in the vote results.
 - Many bills are merged into a committee alternative (`merged_into_alternative`). They then have no vote of their own.
-- Field names are English. Korean text is kept in fields that end in `Ko`. Search words are written in Korean.
+- Search in English or Korean: bill topics (`artificial intelligence`, `crypto`), law names (`Income Tax Act`), committees, parties and lawmakers (`Kang Kyungsook`).
+- Results, committees, parties and constituencies come in English. Original text is in fields that end in `Ko`.
+- `billNameEn` is an unofficial translation of the law name. It covers most bills, and stays empty when the law is not known to this Actor.
 - Party names of the proposers come from the current member list, so former lawmakers have none.
 
 ## Pricing

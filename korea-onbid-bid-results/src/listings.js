@@ -1,15 +1,15 @@
 // What is on offer now: real estate, vehicles, or equipment and goods. One API each, with mostly the same fields.
 import { Actor, log } from 'apify';
 import { ASSET_CATEGORY_EN, categoryCodes, CATEGORY_FIELDS, SOURCE, usageCategory } from './codes.js';
-import { fetchPage, kstDateTime, mapFields, num, PAGE_SIZE } from './lib.js';
+import { competitionEn, evictionEn, fuelEn, listingStatusEn, makerEn, placeEn, priceBasisEn, pricingEn, provinceEn, useEn } from './english.js';
+import { fetchPage, kstDateTime, mapFields, num, PAGE_SIZE, readAll } from './lib.js';
 
-const FUEL = { 가솔린: 'gasoline', 휘발유: 'gasoline', 디젤: 'diesel', 경유: 'diesel', LPG: 'lpg', 전기: 'electric', 하이브리드: 'hybrid', 수소: 'hydrogen', CNG: 'cng' };
 const CONVERT = {
     num, date: kstDateTime, yn: (v) => (v === 'Y' ? true : v === 'N' ? false : null),
     assetCategory: (v) => ASSET_CATEGORY_EN[v] ?? v,
     disposal: (v) => ({ '0001': 'sale', '0002': 'lease' }[v] ?? v),
     bidMethod: (v) => ({ '0001': 'internet', '0002': 'onsite' }[v] ?? v),
-    fuel: (v) => FUEL[v] ?? null,
+    fuel: fuelEn,
     transmission: (v) => ({ 오토: 'automatic', 자동: 'automatic', 수동: 'manual' }[v] ?? null),
 };
 
@@ -71,7 +71,12 @@ export function toListing(item, propertyType) {
     const row = { propertyType, usageCategoryKo: usageCategory(item), ...mapFields(item, kind.fields, kind.dropped, CONVERT), source: SOURCE, fetchedAt: new Date().toISOString() };
     // Onbid sends 0 when the first price is not published.
     row.firstRoundMinimumBidKrw ||= null;
-    return row;
+    return Object.assign(row, {
+        usageCategory: useEn(row.usageCategoryKo), status: listingStatusEn(row.statusKo),
+        provinceEn: provinceEn(row.province), cityEn: placeEn(row.city), townEn: placeEn(row.town),
+        pricingMethod: pricingEn(row.pricingMethodKo), competitionType: competitionEn(row.competitionTypeKo), priceBasis: priceBasisEn(row.priceBasisKo),
+        ...(propertyType === 'realEstate' ? { evictionResponsibility: evictionEn(row.evictionResponsibilityKo) } : { makerEn: makerEn(row.maker) }),
+    });
 }
 
 /** False for listings without a real bid date (placeholder year 2999) and for ended bidding. */
@@ -81,22 +86,29 @@ export function isScheduled(row, now = new Date()) {
 }
 
 export function matches(row, propertyType, { region = '', keyword = '' }) {
-    const texts = [row.province, row.city, row.town, ...KINDS[propertyType].searched.map((f) => row[f])].filter(Boolean).map(String);
-    return [region, keyword].map((w) => String(w ?? '').trim()).filter(Boolean).every((w) => texts.some((t) => t.includes(w)));
+    const texts = [row.province, row.city, row.town, ...KINDS[propertyType].searched.map((f) => row[f])].filter(Boolean).map((t) => String(t).toLowerCase());
+    return [...[region].flat(), keyword].map((w) => String(w ?? '').trim().toLowerCase()).filter(Boolean).every((w) => texts.some((t) => t.includes(w)));
 }
 
 /** addTo(row) can add more columns, for example past prices. */
-export async function listings(input, serviceKey, addTo = (r) => r) {
+export async function listings(input, serviceKey, addTo = (r) => r, track = null) {
     const propertyType = KINDS[input.propertyType] ? input.propertyType : 'realEstate';
     const maxItems = Math.min(Number(input.maxItems ?? 100), 5000);
     const maxPages = Number(input.maxPages ?? 50);
     const params = { serviceKey, resultType: 'json', numOfRows: String(PAGE_SIZE), prptDivCd: categoryCodes(input.assetCategories), pvctTrgtYn: input.privateSaleOnly ? 'Y' : 'N' };
     log.info(`Searching Onbid ${propertyType} listings, up to ${maxItems} results`);
+    const read = (items) => items.map((i) => toListing(i, propertyType)).filter((r) => (input.includeUnscheduled || isScheduled(r)) && matches(r, propertyType, input));
+    if (track) {
+        // A listing can be new anywhere in the list, so all of it is read.
+        const tracker = await track({ maxItems, id: (r) => `${r.propertyId}|${r.auctionConditionId}`, watch: ['minimumBidKrw', 'appraisalKrw', 'bidStart', 'bidEnd', 'privateSaleAvailable'] });
+        await readAll((page, size) => fetchPage(KINDS[propertyType].endpoint, { ...params, numOfRows: String(size), pageNo: String(page) }), (items) => tracker.save(tracker.take(read(items)).map(addTo)));
+        return tracker.finish();
+    }
     let pushed = 0;
     for (let page = 1; pushed < maxItems && page <= maxPages; page++) {
         const { items, totalCount } = await fetchPage(KINDS[propertyType].endpoint, { ...params, pageNo: String(page) });
         if (!items.length) break;
-        const rows = items.map((i) => toListing(i, propertyType)).filter((r) => (input.includeUnscheduled || isScheduled(r)) && matches(r, propertyType, input)).slice(0, maxItems - pushed).map(addTo);
+        const rows = read(items).slice(0, maxItems - pushed).map(addTo);
         if (rows.length) await Actor.pushData(rows);
         pushed += rows.length;
         log.info(`Page ${page}: saved ${rows.length} of ${items.length} listings (total ${pushed}, ${totalCount} in Onbid)`);
