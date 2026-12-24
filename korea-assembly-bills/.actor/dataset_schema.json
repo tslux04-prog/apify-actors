@@ -1,16 +1,652 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "type": "object",
+    "properties": {
+      "billNumber": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bill number",
+        "description": "Public number of the bill.",
+        "example": "2224262"
+      },
+      "billNameEn": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Bill name (English)",
+        "description": "English name of the bill, for about 85% of bills. Unofficial translation. null when the law is not in the list.",
+        "example": "Income Tax Act (Partial Amendment)"
+      },
+      "billNameKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bill name (Korean)",
+        "description": "Name of the bill in Korean.",
+        "example": "소득세법 일부개정법률안"
+      },
+      "lawNameKo": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Law name (Korean)",
+        "description": "Name of the law that the bill changes or creates, in Korean.",
+        "example": "소득세법"
+      },
+      "billType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Bill type",
+        "description": "partial_amendment, full_amendment, new_law, repeal, resolution, budget, consent, settlement_of_accounts, assembly_rule or other.",
+        "example": "partial_amendment"
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Status",
+        "description": "For bills: proposed (no committee yet), in_committee or decided.",
+        "example": "in_committee"
+      },
+      "result": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Result",
+        "description": "passed, passed_amended, merged_into_alternative (its content went into a committee bill, which is the usual way to pass), merged_into_amendment, discarded, withdrawn, rejected, expired or other. null while the bill is open.",
+        "example": "passed"
+      },
+      "resultKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Result (Korean)",
+        "description": "Result in Korean.",
+        "example": "원안가결"
+      },
+      "proposedDate": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Proposed date",
+        "description": "Date of the proposal.",
+        "example": "2026-12-22"
+      },
+      "committee": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Committee",
+        "description": "Committee in English. null for some temporary committees.",
+        "example": "National Policy Committee"
+      },
+      "committeeKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Committee (Korean)",
+        "description": "Committee in Korean. null while none is assigned.",
+        "example": "정무위원회"
+      },
+      "committeeReferralDate": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Committee referral date",
+        "description": "Date on which the bill went to the committee."
+      },
+      "committeeDecisionDate": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Committee decision date",
+        "description": "Date of the committee decision."
+      },
+      "committeeResult": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Committee result",
+        "description": "Decision of the committee, with the same values as result.",
+        "example": "merged_into_alternative"
+      },
+      "committeeResultKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Committee result (Korean)",
+        "description": "The same in Korean."
+      },
+      "legislationCommitteeDate": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Legislation committee date",
+        "description": "Date of the decision of the Legislation and Judiciary Committee, the last step before the plenary vote."
+      },
+      "legislationCommitteeResult": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Legislation committee result",
+        "description": "Its decision, with the same values as result."
+      },
+      "legislationCommitteeResultKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Legislation committee result (Korean)",
+        "description": "The same in Korean."
+      },
+      "plenaryDate": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Plenary date",
+        "description": "Date of the plenary decision."
+      },
+      "proposerKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Proposer (Korean)",
+        "description": "Proposers as published, in Korean.",
+        "example": "장철민의원 등 10인"
+      },
+      "leadProposerKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Lead proposer (Korean)",
+        "description": "Lead proposer in Korean. Two names are separated by a comma.",
+        "example": "장철민"
+      },
+      "leadProposerEn": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Lead proposer (English)",
+        "description": "Only with addDetails: lead proposer in English, from the current member list.",
+        "example": "JANG CHEOLMIN"
+      },
+      "leadProposerParty": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Lead proposer party",
+        "description": "Only with addDetails: party of the lead proposer in English. null when a proposer is not a member any more.",
+        "example": "Democratic Party of Korea"
+      },
+      "coProposersKo": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Co proposers (Korean)",
+        "description": "Names of the co-proposers in Korean."
+      },
+      "coProposerCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Co proposer count",
+        "description": "Number of co-proposers.",
+        "example": 9
+      },
+      "coProposersByParty": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Co proposers by party",
+        "description": "Only with addDetails: number of co-proposers per party.",
+        "example": {
+          "Democratic Party of Korea": 9
+        }
+      },
+      "plenaryVote": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Plenary vote",
+        "description": "Only with addDetails: voteDate, votesCast, yes, no, abstain, absent, yesPct and byParty. null when there was no vote."
+      },
+      "leadProposerMemberCodes": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Lead proposer member codes",
+        "description": "Codes of the lead proposers. They match memberCode in members."
+      },
+      "coProposerMemberCodes": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Co proposer member codes",
+        "description": "Codes of the co-proposers."
+      },
+      "voteDate": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Vote date",
+        "description": "Date of the plenary vote, with time for memberVotes.",
+        "example": "2026-12-10"
+      },
+      "votesCast": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Votes cast",
+        "description": "Number of votes cast.",
+        "example": 222
+      },
+      "yes": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Yes",
+        "description": "Votes in favor.",
+        "example": 222
+      },
+      "no": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "No",
+        "description": "Votes against.",
+        "example": 0
+      },
+      "abstain": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Abstain",
+        "description": "Abstentions.",
+        "example": 0
+      },
+      "absent": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Absent",
+        "description": "Lawmakers who did not vote.",
+        "example": 77
+      },
+      "members": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Members",
+        "description": "Number of lawmakers at the time of the vote.",
+        "example": 299
+      },
+      "yesPct": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Yes (%)",
+        "description": "Yes votes as a percentage of the votes cast.",
+        "example": 100
+      },
+      "byParty": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "By party",
+        "description": "Only with addDetails on voteResults: yes, no, abstain and absent for each party."
+      },
+      "billKind": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Bill kind",
+        "description": "Only for voteResults: law, consent, budget, resolution, motion, approval, settlement_of_accounts or assembly_rule.",
+        "example": "law"
+      },
+      "billKindKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bill kind (Korean)",
+        "description": "The same in Korean.",
+        "example": "법률안"
+      },
+      "nameEn": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Name (English)",
+        "description": "Name of the lawmaker in English, family name first. null in memberVotes for former members.",
+        "example": "KANG KYUNGSOOK"
+      },
+      "nameKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Name (Korean)",
+        "description": "Name of the lawmaker in Korean.",
+        "example": "강경숙"
+      },
+      "party": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Party",
+        "description": "Party in English.",
+        "example": "People Power Party"
+      },
+      "partyKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Party (Korean)",
+        "description": "Party in Korean.",
+        "example": "국민의힘"
+      },
+      "vote": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Vote",
+        "description": "Only for memberVotes: yes, no, abstain or absent.",
+        "example": "yes"
+      },
+      "voteKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Vote (Korean)",
+        "description": "The same in Korean.",
+        "example": "찬성"
+      },
+      "constituency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Constituency",
+        "description": "Constituency in English. A to E are the numbered parts of a district.",
+        "example": "Seoul Gangnam-gu A"
+      },
+      "constituencyKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Constituency (Korean)",
+        "description": "Constituency in Korean.",
+        "example": "서울 강남구갑"
+      },
+      "electionType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Election type",
+        "description": "constituency or proportional (party list).",
+        "example": "constituency"
+      },
+      "termCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Term count",
+        "description": "Number of terms served, with the current one.",
+        "example": 2
+      },
+      "position": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Position",
+        "description": "Role in the committee: chair, party_whip or member.",
+        "example": "member"
+      },
+      "committees": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Committees",
+        "description": "Only for members: committees in English. Some temporary committees stay Korean."
+      },
+      "committeesKo": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Committees (Korean)",
+        "description": "The same in Korean."
+      },
+      "gender": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Gender",
+        "description": "male or female.",
+        "example": "female"
+      },
+      "birthDate": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Birth date",
+        "description": "Date of birth as published."
+      },
+      "phone": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Phone",
+        "description": "Office phone number."
+      },
+      "email": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Email",
+        "description": "Office email address."
+      },
+      "homepage": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Homepage",
+        "description": "Website."
+      },
+      "officeKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Office (Korean)",
+        "description": "Office in the Assembly building, in Korean."
+      },
+      "careerKo": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Career (Korean)",
+        "description": "Career in Korean."
+      },
+      "detailUrl": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Detail URL",
+        "description": "Official page of the bill, in Korean."
+      },
+      "membersUrl": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Members URL",
+        "description": "Official page with all proposers."
+      },
+      "billUrl": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bill URL",
+        "description": "Official page of the bill, for memberVotes."
+      },
+      "billId": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Bill ID",
+        "description": "ID of the bill. Use it in billIds to get the votes.",
+        "example": "PRC_18D5829D757A430586B1CF9FA64AC1"
+      },
+      "memberCode": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Member code",
+        "description": "Code of the lawmaker, the same in all data types.",
+        "example": "T2T8225E"
+      },
+      "assemblyTerm": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Assembly term",
+        "description": "Number of the National Assembly.",
+        "example": 22
+      },
+      "source": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Source",
+        "description": "Where the data comes from."
+      },
+      "changeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Change type",
+        "description": "Only with onlyNew: first_run (saved on the first run), new, or updated (a watched value changed since the last run).",
+        "example": "new"
+      },
+      "changes": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Changes",
+        "description": "Only with onlyNew: for updated records, a list of {field, before, after}. Empty for new records."
+      }
+    },
+    "additionalProperties": true
+  },
   "views": {
     "overview": {
       "title": "Bills",
       "transformation": {
         "fields": [
           "billNumber",
+          "billNameEn",
           "billNameKo",
           "leadProposerKo",
           "proposedDate",
-          "committeeKo",
+          "committee",
           "status",
           "result",
           "detailUrl"
@@ -21,6 +657,10 @@
         "properties": {
           "billNumber": {
             "label": "Bill number",
+            "format": "text"
+          },
+          "billNameEn": {
+            "label": "Bill name",
             "format": "text"
           },
           "billNameKo": {
@@ -35,7 +675,7 @@
             "label": "Proposed date",
             "format": "date"
           },
-          "committeeKo": {
+          "committee": {
             "label": "Committee",
             "format": "text"
           },
@@ -59,12 +699,13 @@
       "transformation": {
         "fields": [
           "billNumber",
+          "billNameEn",
           "billNameKo",
-          "leadProposerKo",
+          "leadProposerEn",
           "leadProposerParty",
           "coProposersByParty",
           "proposedDate",
-          "committeeKo",
+          "committee",
           "status",
           "result",
           "plenaryVote.yes",
@@ -83,11 +724,15 @@
             "label": "Bill number",
             "format": "text"
           },
+          "billNameEn": {
+            "label": "Bill name",
+            "format": "text"
+          },
           "billNameKo": {
             "label": "Bill name",
             "format": "text"
           },
-          "leadProposerKo": {
+          "leadProposerEn": {
             "label": "Lead proposer",
             "format": "text"
           },
@@ -103,7 +748,7 @@
             "label": "Proposed date",
             "format": "date"
           },
-          "committeeKo": {
+          "committee": {
             "label": "Committee",
             "format": "text"
           },
@@ -139,6 +784,7 @@
       "transformation": {
         "fields": [
           "billNameKo",
+          "billNameEn",
           "voteDate",
           "result",
           "votesCast",
@@ -148,7 +794,7 @@
           "absent",
           "yesPct",
           "byParty",
-          "committeeKo",
+          "committee",
           "detailUrl"
         ]
       },
@@ -156,6 +802,10 @@
         "component": "table",
         "properties": {
           "billNameKo": {
+            "label": "Bill name",
+            "format": "text"
+          },
+          "billNameEn": {
             "label": "Bill name",
             "format": "text"
           },
@@ -195,7 +845,7 @@
             "label": "Votes by party",
             "format": "object"
           },
-          "committeeKo": {
+          "committee": {
             "label": "Committee",
             "format": "text"
           },
@@ -211,10 +861,12 @@
       "transformation": {
         "fields": [
           "nameKo",
+          "nameEn",
           "party",
-          "constituencyKo",
+          "constituency",
           "vote",
           "billNameKo",
+          "billNameEn",
           "voteDate",
           "billUrl"
         ]
@@ -226,11 +878,15 @@
             "label": "Name (Korean)",
             "format": "text"
           },
+          "nameEn": {
+            "label": "Name",
+            "format": "text"
+          },
           "party": {
             "label": "Party",
             "format": "text"
           },
-          "constituencyKo": {
+          "constituency": {
             "label": "Constituency",
             "format": "text"
           },
@@ -239,6 +895,10 @@
             "format": "text"
           },
           "billNameKo": {
+            "label": "Bill name",
+            "format": "text"
+          },
+          "billNameEn": {
             "label": "Bill name",
             "format": "text"
           },
@@ -260,10 +920,10 @@
           "nameEn",
           "nameKo",
           "party",
-          "constituencyKo",
+          "constituency",
           "electionType",
           "termCount",
-          "mainCommitteeKo"
+          "committees"
         ]
       },
       "display": {
@@ -281,7 +941,7 @@
             "label": "Party",
             "format": "text"
           },
-          "constituencyKo": {
+          "constituency": {
             "label": "Constituency",
             "format": "text"
           },
@@ -293,8 +953,8 @@
             "label": "Terms",
             "format": "number"
           },
-          "mainCommitteeKo": {
-            "label": "Main committee",
+          "committees": {
+            "label": "Committees",
             "format": "text"
           }
         }

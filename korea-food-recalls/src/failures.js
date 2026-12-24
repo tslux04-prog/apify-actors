@@ -1,5 +1,6 @@
 // 식품안전나라 OpenAPI, 검사부적합(국내).
 import { SOURCE } from './api.js';
+import { limitEn, measured, productTypeEn, resultEn, testEn, testType } from './english.js';
 
 export const FAILURES = 'I2620';
 const FIELDS = {
@@ -18,8 +19,10 @@ export function toFailure(item) {
     out.registeredAt = iso(out.registeredAt);
     out.manufactureDate = iso(out.manufactureDateKo);
     out.expiryDate = iso(out.expiryKo);
-    const rv = String(out.resultKo ?? '').match(/(-?\d+(?:\.\d+)?)/); out.resultValue = rv ? Number(rv[1]) : null;
-    const un = String(out.resultKo ?? '').match(/[\d.]+\s*([^\d\s].*)$/); out.resultUnit = un ? un[1].trim() : null;
+    Object.assign(out, measured(out.resultKo), {
+        productType: productTypeEn(out.productTypeKo), failedTest: testEn(out.failedTestItemKo), problemType: testType(out.failedTestItemKo),
+        limit: limitEn(out.standardKo), result: resultEn(out.resultKo),
+    });
     out.source = SOURCE;
     return out;
 }

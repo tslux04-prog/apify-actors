@@ -16,38 +16,40 @@
         "2. Put translations in and fit them"
       ],
       "default": "translate",
-      "description": "Run \"extract\" first to get every paragraph with a stable id. Translate those texts, then run \"translate\" with the same deck and the translations."
+      "description": "extract: returns every paragraph with a stable id, free of charge. translate: puts your translations into the deck, shrinks what overflows and returns PPTX, PDF and the slides to check. Run extract first, translate the texts yourself, then run translate with the same deck.",
+      "prefill": "extract"
     },
     "pptxUrl": {
       "title": "PowerPoint file URL",
       "type": "string",
       "editor": "textfield",
-      "description": "Direct download link to the original .pptx file (up to 100 MB)."
+      "description": "Direct download link to the original .pptx file, up to 100 MB. Old .ppt files do not work. Give this or pptxBase64. Use the same file in both steps.",
+      "prefill": "https://raw.githubusercontent.com/tslux04-prog/apify-actors/main/pptx-translation-fitter/examples/sample-ko.pptx"
     },
     "pptxBase64": {
       "title": "PowerPoint file as Base64",
       "type": "string",
       "editor": "hidden",
-      "description": "Alternative to pptxUrl for agents: the .pptx file encoded as Base64."
+      "description": "The .pptx file encoded as Base64, for agents that have no link. Used when pptxUrl is empty."
     },
     "translations": {
       "title": "Translations by segment id",
       "type": "object",
       "editor": "json",
-      "description": "Object of {\"segment id\": \"translated text\"} from the extract step, for example {\"s2/sh3/p0\": \"Lead time is <r2>2.4 days</r2>\"}. Keep the <rN> tags around words that should keep their special formatting. Use \\n for a line break. An array of {id, text} also works.",
+      "description": "For translate. Object of {\"segment id\": \"translated text\"} with the ids from extract, for example {\"s2/sh3/p0\": \"Lead time is <r2>2.4 days</r2>\"}. Keep the <rN> tags around the words that carry special formatting. Use \\n for a line break. A list of {id, text} also works. Texts without a translation stay as they are and are reported.",
       "prefill": {}
     },
     "replacements": {
       "title": "Translations by source text",
       "type": "array",
       "editor": "json",
-      "description": "Optional. [{\"source\": \"원문\", \"target\": \"translation\"}]. A paragraph whose whole text equals the source is replaced. Use this when you have a translation memory instead of segment ids."
+      "description": "For translate, instead of or together with translations. List of {\"source\": \"원문\", \"target\": \"translation\"}. A paragraph is replaced when its whole text equals source. Useful with a translation memory."
     },
     "targetLanguage": {
       "title": "Target language",
       "type": "string",
       "editor": "textfield",
-      "description": "Language tag written into the text so PowerPoint spell-checks correctly, for example en-US, de-DE, ja-JP.",
+      "description": "For translate. Language tag of the new text, for example en-US, de-DE or ja-JP. PowerPoint uses it for spell-checking. It does not translate anything.",
       "default": "en-US"
     },
     "minFontSize": {
@@ -56,31 +58,32 @@
       "minimum": 6,
       "maximum": 40,
       "default": 10,
-      "description": "Text is never shrunk below this size. If it still does not fit, the slide is listed for review instead."
+      "description": "For translate. Text is never made smaller than this, 6 to 40 pt. If it still does not fit, the slide is listed in reviewSlideNumbers."
     },
     "fontMap": {
       "title": "Font replacements",
       "type": "object",
       "editor": "json",
-      "description": "Optional. Change fonts for the target language, for example {\"맑은 고딕\": \"Arial\"}."
+      "description": "For translate, optional. Fonts to replace, for example {\"맑은 고딕\": \"Arial\"}."
     },
     "includeNotes": {
       "title": "Include speaker notes",
       "type": "boolean",
       "default": true,
-      "description": "Extract and translate speaker notes too."
+      "description": "true also reads and translates the speaker notes. Use the same value in both steps."
     },
     "autoFit": {
       "title": "Fit text automatically",
       "type": "boolean",
       "default": true,
-      "description": "Shrink overflowing text and resize table rows. Turn off to only replace the text."
+      "description": "For translate. false only replaces the text and leaves sizes as they are."
     },
     "renderPreview": {
       "title": "Make PDF preview",
       "type": "boolean",
       "default": true,
-      "description": "Render the translated deck to PDF and save an image of each slide that needs review."
+      "description": "For translate. Creates a PDF of the whole deck and an image of each slide to check. false is faster."
     }
-  }
+  },
+  "description": "Two steps. 1: mode \"extract\" returns every text of the deck with an id, free of charge. 2: mode \"translate\" puts your translations into the same deck and fits them."
 }

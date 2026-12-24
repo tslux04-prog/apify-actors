@@ -1,5 +1,6 @@
 // 식품안전나라 OpenAPI, 회수·판매중지 정보.
 import { SOURCE } from './api.js';
+import { problemType, productTypeEn, reasonEn } from './english.js';
 
 export const RECALLS = 'I0490';
 const FIELDS = {
@@ -32,6 +33,9 @@ export function toRecall(item) {
     out.expiryDate = ex ? ex[1] : null;
     out.expiryType = /소비기한/.test(out.expiryKo ?? '') ? 'use_by' : /유통기한/.test(out.expiryKo ?? '') ? 'sell_by' : null;
     out.foodCategory = { 가공식품: 'processed_food', 축산물: 'livestock_product', 농산물: 'agricultural_product', 수산물: 'fishery_product', 건강기능식품: 'health_functional_food', 식품첨가물: 'food_additive', '기구 및 용기·포장': 'utensil_container_packaging', 기구용기포장: 'utensil_container_packaging', 주류: 'alcoholic_beverage', '즉석판매제조가공업 제조식품': 'made_to_order_food', 기타: 'other' }[out.foodCategoryKo] ?? null;
+    out.productType = productTypeEn(out.productTypeKo);
+    out.recallReason = reasonEn(out.recallReasonKo);
+    out.problemType = problemType(out.recallReasonKo);
     out.source = SOURCE;
     return out;
 }

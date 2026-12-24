@@ -10,7 +10,39 @@ Unsafe food products in South Korea in one search: official recalls, sales stops
 | Failed inspections | Product, failed test, legal limit, measured result, barcode, expiry date |
 | Both, newest first | One list. `recordType` says `recall` or `inspection_failure` |
 
-One row per record. Add a Korean keyword to follow a product, company, ingredient or problem, for example 김치 (kimchi) or 대장균 (E. coli).
+One row per record. Add a keyword in English or Korean to follow a product, company, ingredient or problem, for example `kimchi`, `E. coli`, `peanut` or 김치.
+
+## Alerts: only new and changed records
+
+Turn on **Only new and changed** (`onlyNew`) and put the Actor on a schedule. The first run returns the newest records up to `maxItems` and remembers everything that matches. Every later run with the same filters returns, and charges, only new records and recalls whose grade or reason changed. An empty result means nothing happened.
+
+```json
+{"dataType": "both", "keyword": "kimchi", "onlyNew": true}
+```
+
+`changeType` is `first_run`, `new` or `updated`, and `changes` shows the old and the new value.
+
+Two schedules with the same filters share one memory. Give each its own `trackerName` to keep them apart.
+
+## For AI agents
+
+| Question | Input |
+| --- | --- |
+| What was recalled lately in Korea? | `{"dataType": "recalls", "maxItems": 20}` |
+| Which products failed a pesticide test? | `{"dataType": "inspectionFailures", "keyword": "pesticide", "maxItems": 50}` |
+| Is this barcode affected? | `{"dataType": "both", "keyword": "8801234567890"}` |
+
+A failed inspection, shortened:
+
+```json
+{
+  "recordType": "inspection_failure",
+  "productTypeKo": "상추", "productType": "Lettuce",
+  "failedTestItemKo": "터부포스", "failedTest": "Terbufos",
+  "problemType": "pesticide_residue",
+  "standardKo": "0.01 mg/kg 이하", "limit": "≤ 0.01 mg/kg"
+}
+```
 
 ## Use cases
 
@@ -22,7 +54,7 @@ One row per record. Add a Korean keyword to follow a product, company, ingredien
 
 - A product can be in both lists.
 - Failed inspections cover products made in South Korea, not imports.
-- Field names are English. Korean text is kept in fields that end in `Ko`.
+- Product type, failed test, legal limit, result and recall reason come in English. `problemType` groups them, for example `pesticide_residue`. Original text is in fields that end in `Ko`. Product and company names stay Korean.
 
 ## Pricing
 

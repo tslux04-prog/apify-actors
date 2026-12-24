@@ -24,6 +24,43 @@ Turn on **Add what similar items sold for** to add past sales to every property 
 
 `middleHalfOfAppraisalPct` shows how far the sales are apart. `roughPriceKrw` is the appraisal multiplied by the median share, and stays empty when the sales differ too much, as they often do for land. It is a quick orientation, not a valuation. Condition, tenants and partial ownership are not considered.
 
+## Only new and changed items
+
+Turn on **Only new and changed** (`onlyNew`) and put the Actor on a schedule. The first run returns the current results up to `maxItems` and remembers everything that matches. Every later run with the same filters returns, and charges, only what is new or changed: new items and bidding rounds, changed minimum bids or dates, new results.
+
+```json
+{"dataType": "listings", "region": "Seoul", "keyword": "apartment", "onlyNew": true}
+```
+
+`changeType` is `first_run`, `new` or `updated`, and `changes` shows the old and the new value:
+
+```json
+{"changeType": "updated", "changes": [{"field": "minimumBidKrw", "before": 900000, "after": 700000}]}
+```
+
+Two schedules with the same filters share one memory. Give each its own `trackerName` to keep them apart.
+
+## For AI agents
+
+| Question | Input |
+| --- | --- |
+| What is on offer in Seoul? | `{"dataType": "listings", "region": "Seoul", "maxItems": 20}` |
+| What did Hyundai vehicles sell for? | `{"dataType": "soldPrices", "propertyType": "vehicle", "keyword": "Hyundai", "maxItems": 50}` |
+| Which auctions open next? | `{"dataType": "notices", "maxItems": 20}` |
+
+A row for an item on offer, shortened:
+
+```json
+{
+  "propertyName": "경기도 평택시 장당동 483-6 201호 근린생활시설",
+  "usageCategory": "Real estate > Commercial and office building > Neighborhood shops and services",
+  "provinceEn": "Gyeonggi-do", "cityEn": "Pyeongtaek-si", "townEn": "Jangdang-dong",
+  "status": "upcoming",
+  "appraisalKrw": 256000000, "minimumBidKrw": 373248000, "failedRounds": 1,
+  "buildingAreaSqm": 94.113, "disposalMethod": "sale", "bidMethod": "internet"
+}
+```
+
 ## Use cases
 
 - Investors: find properties whose minimum bid has dropped and see what similar ones went for
@@ -33,7 +70,8 @@ Turn on **Add what similar items sold for** to add past sales to every property 
 ## Good to know
 
 - Prices are in Korean won (KRW), times are Korea time.
-- Field names are English. Korean text is kept in fields that end in `Ko`. Names, places and keywords are written in Korean, for example 서울 (Seoul) or 현대 (Hyundai).
+- Search in English or Korean: `Seoul`, `Gangnam-gu, Seoul`, `apartment`, `Hyundai` and `forest land` all work, and so do 서울 and 현대. If no Korean word is known for yours, the run says so.
+- Uses, places, status, bidding method, fuel and car makers come in English next to the Korean original. Original text is in fields that end in `Ko`; for places and makers the English is in `provinceEn`, `cityEn`, `townEn` and `makerEn`. Item names and notice titles stay Korean.
 - Many vehicles and goods have no published appraisal or minimum bid.
 - Up to 6,000 past sales are read. In busy periods they can cover less than 90 days.
 - Not affiliated with KAMCO.

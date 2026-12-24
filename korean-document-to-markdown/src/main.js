@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { Actor, log } from 'apify';
 
 // Parsing engine: kordoc (MIT, https://github.com/chrisryugj/kordoc). Keep it offline: no model downloads, no telemetry.
@@ -60,15 +61,36 @@ const options = {
     ...(input.password ? { password: String(input.password) } : {}),
 };
 
+const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+// "Only new and changed": the hash of every converted file is kept in a named store of the user. Other output settings have their own memory.
+const seenStore = input.onlyNew ? await Actor.openKeyValueStore('korean-document-seen') : null;
+const seenKey = sha256(JSON.stringify([String(input.trackerName ?? '').trim(), outputFormat, tableFormat, input.pages ?? null])).slice(0, 24);
+const seen = (await seenStore?.getValue(seenKey)) ?? {};
+const affordable = () => Actor.getChargingManager().calculateMaxEventChargeCountWithinLimit('document-converted') ?? Infinity;
+
 let ok = 0;
+let unchanged = 0;
 let failed = 0;
 for (const [i, url] of urls.entries()) {
+    if (affordable() <= 0) {
+        log.warning(`The spending limit of this run is reached. ${urls.length - i} documents were not converted.`);
+        break;
+    }
     const row = { url, fileName: null, success: false, fileType: null, error: null };
     try {
         if (!/^https?:\/\//i.test(url)) throw new Error('Only http(s) URLs are supported');
         const { buffer, fileName } = await download(url, maxBytes);
         row.fileName = fileName;
         row.fileSizeBytes = buffer.length;
+        row.contentHash = sha256(buffer);
+        if (seenStore) {
+            if (seen[url] === row.contentHash) {
+                unchanged++;
+                log.info(`[${i + 1}/${urls.length}] ${fileName ?? url}: unchanged, skipped`);
+                continue;
+            }
+            row.changeType = seen[url] ? 'updated' : 'new';
+        }
         const result = await parse(buffer, { ...options, signal: AbortSignal.timeout(PARSE_TIMEOUT_MS) });
         row.fileType = result.fileType ?? null;
         if (!result.success) throw new Error(`${result.code ? `${result.code}: ` : ''}${result.error}`);
@@ -107,6 +129,7 @@ for (const [i, url] of urls.entries()) {
         row.warnings = [...new Set((result.warnings ?? []).map((w) => w.code))];
         await Actor.pushData(row);
         try { await Actor.charge({ eventName: 'document-converted' }); } catch (e) { log.debug(`charge skipped: ${e.message}`); }
+        seen[url] = row.contentHash;
         ok++;
         log.info(`[${i + 1}/${urls.length}] ${row.fileType} ${row.fileName ?? url}: ${row.charCount} chars, ${row.tableCount} tables`);
     } catch (e) {
@@ -116,5 +139,7 @@ for (const [i, url] of urls.entries()) {
         log.warning(`[${i + 1}/${urls.length}] ${url}: ${row.error}`);
     }
 }
-log.info(`Done. ${ok} converted, ${failed} failed.`);
-await Actor.exit();
+await seenStore?.setValue(seenKey, seen);
+const summary = `${ok} converted, ${failed} failed${seenStore ? `, ${unchanged} unchanged and skipped` : ''}.`;
+log.info(summary);
+await Actor.exit({ statusMessage: summary });

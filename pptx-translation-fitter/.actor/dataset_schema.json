@@ -1,6 +1,155 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Status",
+        "description": "ok or error.",
+        "example": "ok"
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Error",
+        "description": "What went wrong. Only when status is error."
+      },
+      "mode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Mode",
+        "description": "extract or translate.",
+        "example": "translate"
+      },
+      "slideCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Slide count",
+        "description": "Only for extract: number of slides. Translate is charged per slide.",
+        "example": 4
+      },
+      "segments": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Segments",
+        "description": "Only for extract: list of {id, slide, where, text}. Translate each text and send it back with its id. <rN> tags mark words with their own formatting."
+      },
+      "howToTranslate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "How to translate",
+        "description": "Only for extract: instructions for the next step."
+      },
+      "translatedPptxUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Translated pptx URL",
+        "description": "Link to the finished PowerPoint file."
+      },
+      "previewPdfUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Preview pdf URL",
+        "description": "Link to the PDF of the finished deck. null when the preview is off or failed."
+      },
+      "previewError": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Preview error",
+        "description": "Why the preview failed. The PowerPoint file is still complete."
+      },
+      "segmentsTotal": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Segments total",
+        "description": "Number of texts in the deck.",
+        "example": 15
+      },
+      "segmentsTranslated": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Segments translated",
+        "description": "Number of texts that were replaced.",
+        "example": 15
+      },
+      "missingSegmentIds": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Missing segment ids",
+        "description": "Ids of texts that got no translation and are still in the original language."
+      },
+      "unknownSegmentIds": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Unknown segment ids",
+        "description": "Ids from your input that do not exist in this deck. Usually the deck is not the one used for extract."
+      },
+      "reviewSlideNumbers": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Review slide numbers",
+        "description": "Slides that a person should look at before delivery. Empty means nothing was found.",
+        "example": [
+          2
+        ]
+      },
+      "slidesToReview": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Slides to review",
+        "description": "Details per slide: needsReview, previewImageUrl and reasons with reason, severity (review or info) and detail."
+      },
+      "adjustments": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Adjustments",
+        "description": "Every automatic change: {slide, shape, action, fromPt, toPt}. action is font_reduced, table_font_reduced or table_rows_taller."
+      },
+      "fontsSubstitutedForMeasuring": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Fonts substituted for measuring",
+        "description": "Fonts that were measured with a similar font. Check the fit of these in PowerPoint."
+      }
+    },
+    "additionalProperties": true
+  },
   "views": {
     "overview": {
       "title": "Overview",

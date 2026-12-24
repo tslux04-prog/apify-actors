@@ -18,27 +18,40 @@
         "Both, newest first"
       ],
       "default": "recalls",
-      "description": "Choose the data."
+      "description": "What to return. recalls: official recalls and sales stops. inspectionFailures: products made in Korea that failed a safety test. both: one list, newest first; recordType tells them apart."
     },
     "keyword": {
       "title": "Keyword",
       "type": "string",
       "editor": "textfield",
-      "description": "Optional, in Korean: product, company, reason or failed test, e.g. 김치, 대장균, 농심."
+      "description": "Product, company, reason, failed test or barcode, in English or Korean, for example \"kimchi\", \"E. coli\", \"cadmium\", \"peanut\", 김치 or 농심. English words are searched in the English fields and, when a translation is known, in the Korean ones. Company and product names are mostly in Korean."
+    },
+    "onlyNew": {
+      "title": "Only new and changed",
+      "type": "boolean",
+      "default": false,
+      "description": "For scheduled runs, for example a daily recall alert. The first run returns the newest records up to maxItems and remembers all that match. Later runs with the same filters return, and charge, only new records and recalls whose grade or reason changed. An empty result means nothing happened. changeType and changes say what is different."
+    },
+    "trackerName": {
+      "title": "Memory name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Only with onlyNew, optional. Each name has its own memory. Set a different name when two schedules use the same filters, or a new name to start again with a full first run."
     },
     "registeredDate": {
       "title": "Registered on (YYYY-MM-DD)",
       "type": "string",
       "editor": "textfield",
-      "description": "Optional. Only records registered on this date."
+      "description": "Only records registered on this day, format 2026-12-31. For everything since the last run use onlyNew instead."
     },
     "maxItems": {
       "title": "Max results",
       "type": "integer",
-      "description": "Newest first. You are charged per result, so set a limit.",
+      "description": "Most rows to return, 1 to 20000, newest first. You pay per row. The official lists hold only a few hundred records at a time. The run also stops at its spending limit.",
       "minimum": 1,
       "maximum": 20000,
       "default": 100
     }
-  }
+  },
+  "description": "Search South Korean food recalls and failed safety tests. All fields are optional. English and Korean search words both work."
 }

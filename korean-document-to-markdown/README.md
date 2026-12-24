@@ -14,6 +14,8 @@ Turn Korean Hangul word processor files into Markdown that AI models and RAG pip
 | Field | Meaning |
 | --- | --- |
 | `fileUrls` | Direct download links, one per document |
+| `onlyNew` | For schedules: skip files that did not change since the last run, free of charge |
+| `trackerName` | Optional, with `onlyNew`: a separate memory for this schedule |
 | `outputFormat` | `markdown` (default), `chunks` or `plain` |
 | `tableFormat` | `gfm` (Markdown tables only, default) or `html` (merged tables kept as HTML) |
 | `pages` | Optional section range, e.g. `1-3` |
@@ -40,6 +42,10 @@ One dataset item per URL:
 ```
 
 Very large results are saved to the run's key-value store and linked in `outputUrl`. Failed downloads or unreadable files are listed with `success: false` and an `error`, and are not charged.
+
+## Only new and changed files
+
+With `onlyNew` the Actor remembers the content of every converted file. On the next run with the same output settings, unchanged files are skipped, give no row and are not charged. A new version behind the same link is converted again, with `changeType` set to `updated`. `contentHash` is the SHA-256 of the file.
 
 ## Pricing
 

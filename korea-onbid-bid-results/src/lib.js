@@ -70,8 +70,28 @@ export async function fetchPage(endpoint, params) {
     }
 }
 
+/** Reads every page, for runs that compare everything with the last run. Pages are large, and the size that the API really returns is respected. */
+export async function readAll(read, onItems, { size = 1000, maxPages = 400 } = {}) {
+    let first = await read(1, size).catch((e) => { log.warning(`Pages of ${size} were refused (${e.message.slice(0, 200)}). Trying ${PAGE_SIZE}.`); size = PAGE_SIZE; return read(1, size); });
+    const total = first.totalCount;
+    if (first.items.length && first.items.length < size && first.items.length < total) size = first.items.length;
+    const pages = Math.min(maxPages, Math.ceil(total / size));
+    onItems(first.items);
+    first = null;
+    for (let from = 2; from <= pages; from += 3) {
+        const batch = Array.from({ length: Math.min(3, pages - from + 1) }, (_, i) => read(from + i, size));
+        for (const { items } of await Promise.all(batch)) onItems(items);
+    }
+    log.info(`Read ${total} records in ${pages} pages of ${size}`);
+    if (pages * size < total) log.warning(`Only the first ${pages * size} of ${total} records were compared.`);
+}
+
 // Pages through an API until maxItems rows are saved. toRows(item) returns rows (0 or more) to save.
-export async function crawl({ endpoint, params, maxItems, toRows, maxPages = 100, label = 'API' }) {
+export async function crawl({ endpoint, params, maxItems, toRows, maxPages = 100, label = 'API', tracker = null }) {
+    if (tracker) {
+        await readAll((page, size) => fetchPage(endpoint, { ...params, pageNo: String(page), numOfRows: String(size) }), (items) => tracker.save(tracker.take(items.flatMap(toRows))));
+        return tracker.finish();
+    }
     let pushed = 0;
     let logged = false;
     for (let page = 1; pushed < maxItems && page <= maxPages; page++) {

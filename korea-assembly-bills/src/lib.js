@@ -22,6 +22,18 @@ export async function asmPage(key, service, params, page, size) {
     if (code && code !== 'INFO-000') throw new Error(`Assembly API ${service} error ${code}`);
     return { rows: parts[1]?.row ?? [], total };
 }
+/** Every row of a service, for runs that compare everything with the last run. */
+export async function asmAll(key, service, params) {
+    const size = 1000;
+    const first = await asmPage(key, service, params, 1, size);
+    const all = [...first.rows];
+    const pages = Math.min(200, Math.ceil(first.total / size));
+    for (let from = 2; from <= pages; from += 4) {
+        const batch = Array.from({ length: Math.min(4, pages - from + 1) }, (_, i) => asmPage(key, service, params, from + i, size));
+        for (const { rows } of await Promise.all(batch)) all.push(...rows);
+    }
+    return all;
+}
 export const clean = (v) => { if (typeof v === 'string') v = v.trim(); return v === '' || v === undefined ? null : v; };
 export function mapFields(item, fields) {
     const out = {};

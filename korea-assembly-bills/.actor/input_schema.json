@@ -20,43 +20,55 @@
         "Lawmakers"
       ],
       "default": "bills",
-      "description": "Choose the data."
+      "description": "What to return. bills: bills proposed by lawmakers, newest first. voteResults: count of each plenary vote. memberVotes: how every lawmaker voted, about 300 rows per bill. members: current lawmakers."
     },
     "billName": {
       "title": "Bill name contains",
       "type": "string",
       "editor": "textfield",
-      "description": "Optional, in Korean, e.g. 인공지능, 개인정보, 전자상거래. For bills and both kinds of votes."
+      "description": "For bills, voteResults and memberVotes. A word in the Korean bill name. Common English topics and law names are translated, for example \"artificial intelligence\", \"crypto\", \"privacy\" or \"Income Tax Act\". For anything else use Korean, for example 인공지능."
+    },
+    "onlyNew": {
+      "title": "Only new and changed",
+      "type": "boolean",
+      "default": false,
+      "description": "For scheduled runs. The first run returns the newest results up to maxItems and remembers everything that matches. Later runs with the same filters return, and charge, only new bills and bills that moved: committee, committee decision, result or plenary date. Works for votes and lawmakers too. changeType and changes say what happened."
+    },
+    "trackerName": {
+      "title": "Memory name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Only with onlyNew, optional. Each name has its own memory. Set a different name when two schedules use the same filters, or a new name to start again with a full first run."
     },
     "addDetails": {
       "title": "Add party and vote details",
       "type": "boolean",
       "default": false,
-      "description": "For bills: party of the proposers, the plenary vote and how each party voted. For vote results: how each party voted. Takes longer."
+      "description": "For bills: adds the English name and party of the lead proposer, co-proposers by party, the plenary vote and how each party voted. For voteResults: adds the votes by party. Slower."
     },
     "proposer": {
       "title": "Proposer",
       "type": "string",
       "editor": "textfield",
-      "description": "For bills. Optional, in Korean: lawmaker name."
+      "description": "For bills. Name of a current lawmaker in English (\"Lee Ju-hee\") or Korean. Former lawmakers can be found by their Korean name only."
     },
     "committee": {
       "title": "Committee",
       "type": "string",
       "editor": "textfield",
-      "description": "For bills. Optional, in Korean, e.g. 과학기술정보방송통신위원회."
+      "description": "For bills. Committee in English or Korean, for example \"Health and Welfare\", \"National Policy\" or 과학기술정보방송통신위원회."
     },
     "result": {
       "title": "Result",
       "type": "string",
       "editor": "textfield",
-      "description": "For bills. Optional, in Korean, e.g. 원안가결, 수정가결, 대안반영폐기, 철회."
+      "description": "For bills. passed, passed_amended, merged_into_alternative, discarded, withdrawn, rejected or expired. Korean words such as 원안가결 also work. Leave empty for all bills, also those still open."
     },
     "billIds": {
       "title": "Bill IDs",
       "type": "array",
       "editor": "stringList",
-      "description": "For votes by lawmaker. Optional: billId values such as PRC_... from a bills run. Empty means the most recent votes."
+      "description": "For memberVotes. billId values from a bills or voteResults run, for example PRC_18D5829D757A430586B1CF9FA64AC1. Empty means the most recent votes."
     },
     "maxBills": {
       "title": "Number of recent votes",
@@ -64,24 +76,24 @@
       "default": 3,
       "minimum": 1,
       "maximum": 500,
-      "description": "For votes by lawmaker without Bill IDs. Each bill gives about 300 rows, one per lawmaker."
+      "description": "For memberVotes without billIds: how many of the most recent votes to read, 1 to 500. Each has about 300 rows, so set maxItems to 300 times this number."
     },
     "party": {
       "title": "Party",
       "type": "string",
       "editor": "textfield",
-      "description": "For lawmakers. Optional, in Korean, e.g. 더불어민주당, 국민의힘."
+      "description": "For members. Party in English or Korean, for example \"People Power Party\", \"Democratic Party\" or 국민의힘."
     },
     "memberName": {
       "title": "Lawmaker name",
       "type": "string",
       "editor": "textfield",
-      "description": "For lawmakers. Optional, in Korean."
+      "description": "For members. Name in English, in any order (\"Kang Kyungsook\", \"Kyung-sook Kang\"), or in Korean."
     },
     "assemblyTerm": {
       "title": "Assembly term",
       "type": "integer",
-      "description": "22 is the current National Assembly (2024-2028). The lawmaker list is always the current one.",
+      "description": "Number of the National Assembly, 16 to 30. 22 is the current one (2024 to 2028). members always returns the current one.",
       "minimum": 16,
       "maximum": 30,
       "default": 22
@@ -89,10 +101,11 @@
     "maxItems": {
       "title": "Max results",
       "type": "integer",
-      "description": "Newest first. You are charged per result, so set a limit. For all votes on one bill use 300.",
+      "description": "Most rows to return, 1 to 50000, newest first. You pay per row, so set only what you need. For all votes on one bill use 300. The run also stops at its spending limit.",
       "minimum": 1,
       "maximum": 50000,
       "default": 100
     }
-  }
+  },
+  "description": "Search bills, votes and lawmakers of the South Korean National Assembly. Pick dataType first; every other field is optional. English and Korean search words both work."
 }

@@ -1,6 +1,200 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Url",
+        "description": "Link from the input."
+      },
+      "success": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "title": "Success",
+        "description": "false when the file could not be downloaded or read. Such rows have an error and are not charged.",
+        "example": true
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Error",
+        "description": "What went wrong. null on success."
+      },
+      "fileName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "File name",
+        "description": "File name from the server.",
+        "example": "plan.hwp"
+      },
+      "fileType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "File type",
+        "description": "Detected type: hwp, hwpx, hwp3, hwpml, pdf, docx or xlsx.",
+        "example": "hwp"
+      },
+      "markdown": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Markdown",
+        "description": "Full text as Markdown. Missing with outputFormat chunks and for very large documents, see outputUrl."
+      },
+      "chunks": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Chunks",
+        "description": "Only with outputFormat chunks: list of {id, type, breadcrumb, page, text}. breadcrumb is the path of headings above the text."
+      },
+      "chunkCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Chunk count",
+        "description": "Number of chunks.",
+        "example": 12
+      },
+      "outputUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Output URL",
+        "description": "Link to the result when it is too large for one row. Otherwise missing."
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Note",
+        "description": "Explains why outputUrl is used."
+      },
+      "title": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Title",
+        "description": "Title from the document properties."
+      },
+      "author": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Author",
+        "description": "Author from the document properties."
+      },
+      "createdAt": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Created at",
+        "description": "Creation date from the document properties."
+      },
+      "modifiedAt": {
+        "type": [
+          "string",
+          "number",
+          "null"
+        ],
+        "title": "Modified at",
+        "description": "Last change from the document properties."
+      },
+      "pageCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Page count",
+        "description": "Number of sections, which roughly match pages.",
+        "example": 3
+      },
+      "tableCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Table count",
+        "description": "Number of tables.",
+        "example": 2
+      },
+      "charCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Char count",
+        "description": "Length of the Markdown text in characters. Divide by about 1.5 to estimate tokens of Korean text.",
+        "example": 4180
+      },
+      "outline": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Outline",
+        "description": "Headings as a list of {level, text}."
+      },
+      "warnings": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "title": "Warnings",
+        "description": "Codes of problems that did not stop the conversion, for example skipped images."
+      },
+      "fileSizeBytes": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "File size bytes",
+        "description": "Size of the file.",
+        "example": 48640
+      },
+      "contentHash": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Content hash",
+        "description": "SHA-256 of the file. It is the same as long as the file does not change."
+      },
+      "changeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "title": "Change type",
+        "description": "Only with onlyNew: new (first time) or updated (the file behind the link changed).",
+        "example": "updated"
+      }
+    },
+    "additionalProperties": true
+  },
   "views": {
     "overview": {
       "title": "Overview",
