@@ -27,10 +27,10 @@ export async function asmAll(key, service, params) {
     const size = 1000;
     const first = await asmPage(key, service, params, 1, size);
     const all = [...first.rows];
-    for (let page = 2; all.length < first.total && page <= 200; page++) {
-        const { rows } = await asmPage(key, service, params, page, size);
-        if (!rows.length) break;
-        all.push(...rows);
+    const pages = Math.min(200, Math.ceil(first.total / size));
+    for (let from = 2; from <= pages; from += 4) {
+        const batch = Array.from({ length: Math.min(4, pages - from + 1) }, (_, i) => asmPage(key, service, params, from + i, size));
+        for (const { rows } of await Promise.all(batch)) all.push(...rows);
     }
     return all;
 }

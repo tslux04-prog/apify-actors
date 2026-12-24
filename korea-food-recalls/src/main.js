@@ -46,8 +46,9 @@ const what = ['inspectionFailures', 'both'].includes(input.dataType) ? input.dat
 // With "only new and changed" every record is compared. There are only a few hundred.
 const limit = input.onlyNew ? Infinity : maxItems;
 let rows;
+// One list after the other: the API refuses a second request while the first is open.
 if (input.dataType === 'inspectionFailures') rows = await failures(limit);
-else if (input.dataType === 'both') rows = (await Promise.all([recalls(limit), failures(limit)])).flat().sort(newestFirst).slice(0, limit);
+else if (input.dataType === 'both') rows = [...await recalls(limit), ...await failures(limit)].sort(newestFirst).slice(0, limit);
 else rows = await recalls(limit);
 let saved = rows.length;
 if (input.onlyNew) {

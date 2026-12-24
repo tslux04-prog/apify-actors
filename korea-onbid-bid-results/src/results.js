@@ -167,24 +167,31 @@ function propertyRows(noticeRow, detail) {
     return rows;
 }
 
-/** Reads the prices of new and changed notices only. A notice keeps its number through several rounds. */
-export async function trackNotices(tracker, notices, withPrices) {
-    for (const notice of notices) {
-        const key = String(notice.noticeId);
-        const values = [notice.auctionRound, notice.bidOpening, notice.resultStatusCode];
-        if (!tracker.isNewGroup(key, values)) continue;
-        if (tracker.room > 0) {
-            const known = tracker.hasGroup(key);
-            // Older rounds of a known notice were there in earlier runs, also when they did not fit under maxItems then.
-            const priced = await withPrices(notice);
-            if (!priced) { tracker.waiting++; continue; }
-            const rows = priced.filter((r) => !known || !tracker.lastDay || String(r.bidOpening).slice(0, 10) >= tracker.lastDay);
-            const waiting = tracker.waiting;
-            tracker.save(tracker.take(rows));
-            if (tracker.waiting > waiting && !tracker.firstRun) continue;
-        } else if (!tracker.firstRun) { tracker.waiting++; continue; }
-        tracker.markGroup(key, values);
+/** Reads the prices of new and changed notices only. The list has one entry per round and auction, so one notice can have many. */
+export async function trackNotices(tracker, entries, withPrices) {
+    const notices = new Map();
+    for (const e of entries) {
+        const key = String(e.noticeId);
+        if (!notices.has(key)) notices.set(key, []);
+        notices.get(key).push(e);
     }
+    let read = 0;
+    for (const [key, list] of notices) {
+        const parts = [...new Set(list.map((e) => `${e.auctionId}|${e.auctionRound}|${e.bidOpening}|${e.resultStatusCode}`))];
+        if (!tracker.isNewGroup(key, parts)) continue;
+        if (tracker.room > 0) {
+            // Older rounds of a known notice were there in earlier runs, also when they did not fit under maxItems then.
+            const since = tracker.groupSince(key);
+            read++;
+            const priced = await withPrices(list);
+            if (!priced) { tracker.waiting++; tracker.keepGroupWaiting(key); continue; }
+            const waiting = tracker.waiting;
+            tracker.save(tracker.take(since ? priced.filter((r) => String(r.bidOpening).slice(0, 10) >= since) : priced));
+            if (tracker.waiting > waiting && !tracker.firstRun) { tracker.keepGroupWaiting(key); continue; }
+        } else if (!tracker.firstRun) { tracker.waiting++; tracker.keepGroupWaiting(key); continue; }
+        tracker.markGroup(key, parts);
+    }
+    log.info(`${entries.length} list entries, ${notices.size} notices, ${read} read because they are new or changed`);
 }
 
 export async function auctionResults(input, serviceKey, track = null) {
@@ -209,14 +216,20 @@ export async function auctionResults(input, serviceKey, track = null) {
 
     log.info(`Searching Onbid bid results: ${propertyType}, bid opening ${from} to ${to}, up to ${maxItems} results`);
 
-    const tracker = await track?.({ maxItems, id: (r) => (r.propertyId ? `${r.propertyId}|${r.auctionId}|${r.auctionRound}|${r.bidOpening}` : `notice|${r.noticeId}|${r.auctionRound}`), watch: ['resultStatus', 'resultStatusKo', 'winningBidKrw'] });
-    const withPrices = async (notice) => {
+    const tracker = await track?.({ maxItems, id: (r) => (r.propertyId ? `${r.noticeId}|${r.propertyId}|${r.auctionRound}|${r.bidOpening}` : `notice|${r.noticeId}|${r.auctionId}|${r.auctionRound}`), watch: ['resultStatus', 'resultStatusKo', 'winningBidKrw'] });
+    // The detail API answers for the whole notice, so the other list entries of the same notice would repeat its rows.
+    const priced = new Set();
+    const withPrices = async (entries) => {
+        const [notice] = entries;
+        if (priced.has(notice.noticeNumber)) return [];
         const details = input.includePrices === false ? [] : await fetchDetails(serviceKey, notice.noticeNumber);
         // Without prices a tracked notice waits for the next run, because it would not be read again.
         if (tracker && !details) return null;
         const props = propertyRows(notice, details);
-        return props.length ? props : [notice];
+        if (props.length) priced.add(notice.noticeNumber);
+        return props.length ? props : entries;
     };
+    const tracked = [];
 
     let pushed = 0;
     for (let page = 1; tracker || pushed < maxItems; page++) {
@@ -247,14 +260,14 @@ export async function auctionResults(input, serviceKey, track = null) {
 
         const notices = items.map((item) => normalize(item, propertyType));
         if (tracker) {
-            await trackNotices(tracker, notices, withPrices);
+            tracked.push(...notices);
             if (page * PAGE_SIZE >= totalCount) break;
             continue;
         }
         let saved = 0;
         for (const notice of notices) {
             if (pushed >= maxItems) break;
-            const rows = (await withPrices(notice)).slice(0, maxItems - pushed);
+            const rows = (await withPrices([notice])).slice(0, maxItems - pushed);
             await Actor.pushData(rows);
             pushed += rows.length;
             saved += rows.length;
@@ -264,5 +277,6 @@ export async function auctionResults(input, serviceKey, track = null) {
         if (page * PAGE_SIZE >= totalCount) break;
     }
 
+    if (tracker) await trackNotices(tracker, tracked, withPrices);
     return tracker ? tracker.finish() : pushed;
 }

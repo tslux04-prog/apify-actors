@@ -60,12 +60,24 @@ export class Tracker {
 
     save(rows) { this.found.push(...rows); }
 
-    /** Groups are records that need another request to read, for example a notice. An unchanged group need not be read. */
-    isNewGroup(key, values = []) { return Boolean(this.#compare(this.groups, key, values)); }
+    /**
+     * Groups are records that need another request to read, for example a notice. `parts` are the entries of the group in
+     * the list, for example its rounds. A group without a new part need not be read. Parts that left the list do not count.
+     */
+    isNewGroup(key, parts = []) {
+        const old = this.groups[key];
+        if (!old || parts.some((p) => !old[0].includes(p))) return true;
+        old[1] = this.today;
+        return false;
+    }
 
-    hasGroup(key) { return key in this.groups; }
+    /** The day from which rows of a group that was seen before can be new. Null for a group never seen. */
+    groupSince(key) { return this.groups[key] ? (this.groups[key][2] ?? this.lastDay) : null; }
 
-    markGroup(key, values = []) { this.groups[key] = [values, this.today]; }
+    markGroup(key, parts = []) { this.groups[key] = [parts, this.today]; }
+
+    /** The rows of a known group did not all fit: the next run looks from the same day on. */
+    keepGroupWaiting(key) { if (this.groups[key]) this.groups[key] = [this.groups[key][0], this.today, this.groupSince(key)]; }
 
     /** Rows of a group that was read completely need no memory of their own. */
     forget(ids) { for (const id of ids) delete this.items[id]; }
