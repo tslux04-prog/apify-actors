@@ -1,6 +1,8 @@
-# Korea Public Auctions: Listings, Results & Sold Prices (Onbid / KAMCO)
+# Korea Public Auctions: Onbid (KAMCO) Property, Cars & Sold Prices
 
 All data of **Onbid**, the official public auction site of South Korea, in one place. Government agencies, tax offices, banks and trust companies sell real estate, vehicles and equipment there. The data comes from the official open APIs on data.go.kr.
+
+**$5 per 1,000 rows. No API key or Korean account needed. English or Korean search.**
 
 ## Choose what you need
 
@@ -78,7 +80,9 @@ A row for an item on offer, shortened:
 
 ## Pricing
 
-Pay per row.
+**$5.00 per 1,000 rows** ($0.005 per row), less with a paid Apify plan: $4.50 (Bronze), $4.00 (Silver), $3.50 (Gold). Nothing found costs nothing, apart from the start fee of $0.00005 per GB of memory.
+
+Example: a daily run with `onlyNew` that finds 10 new items costs about $0.05.
 
 ## Source
 

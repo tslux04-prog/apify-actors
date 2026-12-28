@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "korea-onbid-bid-results",
-  "title": "Korea Public Auctions: Listings, Results & Sold Prices (Onbid)",
+  "title": "Korea Public Auctions: Onbid (KAMCO) Property, Cars & Prices",
   "description": "Real estate, vehicles and equipment in South Korean public auctions (Onbid / KAMCO): what is on offer now, what similar items sold for, auction results with winning bids, upcoming notices and price-drop rankings. Official open data.",
   "version": "0.1",
   "input": "./input_schema.json",
