@@ -1,6 +1,8 @@
-# Korean HWP / HWPX Document to Markdown
+# HWP to Markdown: Korean HWP / HWPX Document Converter
 
 Turn Korean Hangul word processor files into Markdown that AI models and RAG pipelines can read. Most Korean government notices, tender documents and internal reports are shared as `.hwp` or `.hwpx`, which general AI tools cannot open.
+
+**$0.015 per document, whatever its length. Failed files are free.**
 
 ## What it does
 
@@ -49,7 +51,9 @@ With `onlyNew` the Actor remembers the content of every converted file. On the n
 
 ## Pricing
 
-Pay per event: you pay only for each successfully converted document (`document-converted`).
+**$0.015 per converted document**, less with a paid Apify plan: $0.0135 (Bronze), $0.012 (Silver), $0.0105 (Gold). The number of pages does not matter. Failed and unchanged files are not charged. The start fee is $0.00005 per GB of memory.
+
+Example: 100 documents cost about $1.50.
 
 ## Notes
 

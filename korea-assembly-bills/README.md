@@ -1,6 +1,8 @@
-# Korea National Assembly: Bills, Votes & Lawmakers (열린국회정보)
+# South Korea Parliament: Bills, Votes & Lawmakers (National Assembly, 열린국회정보)
 
 Follow a bill in the parliament of South Korea from its proposal to the vote. The data comes from the National Assembly's official open API, not scraping.
+
+**$3 per 1,000 rows. No API key needed. English or Korean search.**
 
 ## Choose what you need
 
@@ -73,7 +75,9 @@ A bill, shortened:
 
 ## Pricing
 
-Pay per result.
+**$3.00 per 1,000 rows** ($0.003 per row), less with a paid Apify plan: $2.70 (Bronze), $2.40 (Silver), $2.10 (Gold). Nothing found costs nothing, apart from the start fee of $0.00005 per GB of memory.
+
+Example: the 50 newest AI bills cost about $0.15. All votes on one bill, about 300 rows, cost about $0.90.
 
 ## Source
 

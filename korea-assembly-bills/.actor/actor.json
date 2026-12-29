@@ -1,7 +1,7 @@
 {
   "actorSpecification": 1,
   "name": "korea-assembly-bills",
-  "title": "Korea National Assembly: Bills, Votes & Lawmakers (열린국회정보)",
+  "title": "South Korea Parliament: Bills, Votes & Lawmakers",
   "description": "Follow the South Korean parliament: bills with proposer, committee and status, plenary vote results, how every lawmaker and party voted, and the list of current members. Official open data, English field names.",
   "version": "0.1",
   "input": "./input_schema.json",

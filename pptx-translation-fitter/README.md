@@ -1,6 +1,8 @@
-# PPTX Translation Fitter – put translations back into PowerPoint
+# PowerPoint Translation Fitter: Put Translated Text Back into PPTX
 
 Translating a deck is easy. Delivering it is not: English runs 30–60% longer than Korean, so titles wrap, text spills out of boxes, table rows push into the footer, and the bold or coloured words lose their formatting. This Actor takes the **original .pptx and your approved translations** and returns an **editable, delivery-ready PPTX**, a **PDF preview**, and the **exact slides a person should check**.
+
+**Extracting the text is free. Fitting costs $0.10 per slide.**
 
 ![Original, text replaced only, and this Actor](examples/before-after.png)
 
@@ -47,7 +49,9 @@ Charts, SmartArt, WordArt and text inside images are not edited; slides that con
 
 ## Pricing
 
-Extract is free. Translate is charged per slide of the delivered deck (event `translated-slide`).
+**Extract is free. Translate costs $0.10 per slide** of the delivered deck, less with a paid Apify plan: $0.09 (Bronze), $0.08 (Silver), $0.07 (Gold). The start fee is $0.00005 per GB of memory.
+
+Example: a deck of 20 slides costs about $2.
 
 ## Local test
 

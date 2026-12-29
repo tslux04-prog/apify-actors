@@ -1,6 +1,8 @@
-# Korea Food Safety: Recalls & Failed Inspections (MFDS / 식품안전나라)
+# Korea Food Recalls & Failed Safety Inspections (MFDS / 식품안전나라)
 
 Unsafe food products in South Korea in one search: official recalls, sales stops and products that failed a safety test. The data comes from the open API of the Ministry of Food and Drug Safety (Food Safety Korea), not scraping.
+
+**$3 per 1,000 records. No API key needed. English or Korean search.**
 
 ## Choose what you need
 
@@ -58,7 +60,9 @@ A failed inspection, shortened:
 
 ## Pricing
 
-Pay per result.
+**$3.00 per 1,000 records** ($0.003 per record), less with a paid Apify plan: $2.70 (Bronze), $2.40 (Silver), $2.10 (Gold). Nothing found costs nothing, apart from the start fee of $0.00005 per GB of memory.
+
+Example: the 100 newest recalls cost about $0.30. A daily alert with `onlyNew` costs only for new records.
 
 ## Source
 
