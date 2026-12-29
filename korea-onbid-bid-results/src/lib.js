@@ -49,25 +49,42 @@ function extractPage(json) {
     return { header, items, totalCount: Number(body.totalCount ?? items.length) };
 }
 
-export async function fetchPage(endpoint, params) {
-    const url = `${endpoint}?${new URLSearchParams(params)}`;
+// Short failures of data.go.kr. A refused key or a used-up quota does not get better with a retry.
+const BUSY = /SERVICETIMEOUT|SERVICE_TIMEOUT|HTTP_ERROR|APPLICATION_ERROR/;
+const TRIES = 5;
+
+/** Reads one answer of data.go.kr. Timeouts and answers that are not JSON are tried again. */
+export async function fetchJson(url) {
     for (let attempt = 1; ; attempt++) {
-        const res = await fetch(url, { headers: { Accept: 'application/json' } });
-        const text = await res.text();
-        let json;
-        try { json = JSON.parse(text); } catch {
-            if (attempt >= 3) throw new Error(`API returned non-JSON (HTTP ${res.status}): ${text.slice(0, 300)}`);
-            log.warning(`Non-JSON answer (HTTP ${res.status}), retrying in ${attempt * 2}s`);
-            await new Promise((r) => setTimeout(r, attempt * 2000));
-            continue;
+        let problem;
+        try {
+            const res = await fetch(url, { headers: { Accept: 'application/json' } });
+            const text = await res.text();
+            try {
+                const json = JSON.parse(text);
+                const gateway = json.OpenAPI_ServiceResponse?.cmmMsgHeader;
+                if (!gateway || !BUSY.test(gateway.errMsg)) return json;
+                problem = `data.go.kr is not answering: ${gateway.errMsg} (${gateway.returnAuthMsg})`;
+            } catch {
+                problem = `API returned non-JSON (HTTP ${res.status}): ${text.slice(0, 300)}`;
+            }
+        } catch (e) {
+            problem = `No connection to the API: ${e.cause?.code ?? e.message}`;
         }
-        const page = extractPage(json);
-        const code = page.header.resultCode ?? json.resultCode;
-        if (code && !['00', '0', '000', 'INFO-000'].includes(String(code))) {
-            throw new Error(`API error ${code}: ${page.header.resultMsg ?? json.resultMsg}`);
-        }
-        return page;
+        if (attempt >= TRIES) throw new Error(problem);
+        log.warning(`${problem.slice(0, 150)}. Retrying in ${attempt * 2}s`);
+        await new Promise((r) => setTimeout(r, attempt * 2000));
     }
+}
+
+export async function fetchPage(endpoint, params) {
+    const json = await fetchJson(`${endpoint}?${new URLSearchParams(params)}`);
+    const page = extractPage(json);
+    const code = page.header.resultCode ?? json.resultCode;
+    if (code && !['00', '0', '000', 'INFO-000'].includes(String(code))) {
+        throw new Error(`API error ${code}: ${page.header.resultMsg ?? json.resultMsg}`);
+    }
+    return page;
 }
 
 /** Reads every page, for runs that compare everything with the last run. Pages are large, and the size that the API really returns is respected. */
