@@ -2,7 +2,7 @@
 import { Actor, log } from 'apify';
 import { ASSET_CATEGORY_EN, BID_METHOD, categoryCodes, DISPOSAL_METHOD, PROPERTY_TYPE, toYmd } from './codes.js';
 import { competitionEn, fuelEn, noticeTypeEn, placeFromAddress, priceBasisEn, pricingEn, useEn } from './english.js';
-import { addDays, kstDateTime, num, todayKst } from './lib.js';
+import { addDays, fetchJson, kstDateTime, num, todayKst } from './lib.js';
 
 // Request URL of 한국자산관리공사_차세대 온비드 공고 입찰결과목록 조회서비스 (data.go.kr 15157222),
 // base + operation, e.g. https://apis.data.go.kr/B010003/<service>/<operation>. Filled in after the API application.
@@ -22,11 +22,9 @@ let detailsAvailable = true;
 async function fetchDetails(serviceKey, noticeNumber) {
     if (!detailsAvailable || !noticeNumber) return null;
     const params = new URLSearchParams({ serviceKey, resultType: 'json', pageNo: '1', numOfRows: '100', pbancMngNo: noticeNumber });
-    const res = await fetch(`${DETAIL_ENDPOINT}?${params}`, { headers: { Accept: 'application/json' } });
-    const text = await res.text();
     let json;
-    try { json = JSON.parse(text); } catch {
-        log.warning(`Detail API unavailable (HTTP ${res.status}): ${text.slice(0, 200)}. Continuing without prices.`);
+    try { json = await fetchJson(`${DETAIL_ENDPOINT}?${params}`); } catch (e) {
+        log.warning(`Detail API unavailable: ${e.message}. Continuing without prices.`);
         detailsAvailable = false;
         return null;
     }
@@ -236,21 +234,9 @@ export async function auctionResults(input, serviceKey, track = null) {
         const params = new URLSearchParams({ ...baseParams, pageNo: String(page) });
         const url = `${ENDPOINT}?${params}`;
 
-        let json;
-        for (let attempt = 1; ; attempt++) {
-            const res = await fetch(url, { headers: { Accept: 'application/json' } });
-            const text = await res.text();
-            try {
-                json = JSON.parse(text);
-                break;
-            } catch {
-                // The gateway answers errors (bad key, quota) in XML.
-                if (attempt >= 3) throw new Error(`Onbid API returned non-JSON (HTTP ${res.status}): ${text.slice(0, 300)}`);
-                log.warning(`Non-JSON answer (HTTP ${res.status}), retrying in ${attempt * 2}s`);
-                await new Promise((r) => setTimeout(r, attempt * 2000));
-            }
-        }
-
+        const json = await fetchJson(url);
+        const refused = json.OpenAPI_ServiceResponse?.cmmMsgHeader;
+        if (refused) throw new Error(`data.go.kr refused the request: ${refused.errMsg} (${refused.returnAuthMsg})`);
         const { header, items, totalCount } = extractPage(json);
         if (header.resultCode && !['00', '0', '000'].includes(String(header.resultCode))) {
             throw new Error(`Onbid API error ${header.resultCode}: ${header.resultMsg}`);
