@@ -54,7 +54,7 @@
         "HTML for merged tables (keeps rowspan / colspan)"
       ],
       "default": "gfm",
-      "description": "gfm: Markdown tables; merged cells are repeated so that every row can be read alone. html: tables with merged or nested cells stay HTML with rowspan and colspan, the rest is Markdown."
+      "description": "gfm: Markdown tables; cells merged over rows and headings merged over columns are repeated. Other cells merged over columns keep their value in the first column. html: tables with merged or nested cells stay HTML with rowspan and colspan, the rest is Markdown."
     },
     "pages": {
       "title": "Sections to read",
