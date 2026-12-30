@@ -141,6 +141,15 @@
         "description": "Number of tables.",
         "example": 2
       },
+      "unreadImageCount": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "title": "Unread image count",
+        "description": "Number of images in the document. Text inside them is not read, so check the original when it is above 0.",
+        "example": 1
+      },
       "charCount": {
         "type": [
           "number",
@@ -164,7 +173,7 @@
           "null"
         ],
         "title": "Warnings",
-        "description": "Codes of problems that did not stop the conversion, for example skipped images."
+        "description": "Codes of problems that did not stop the conversion. IMAGE_NOT_READ: the document has images, and text inside them is missing from the result."
       },
       "fileSizeBytes": {
         "type": [

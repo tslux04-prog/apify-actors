@@ -3,7 +3,7 @@ import { Actor, log } from 'apify';
 
 // Parsing engine: kordoc (MIT, https://github.com/chrisryugj/kordoc). Keep it offline: no model downloads, no telemetry.
 process.env.KORDOC_OFFLINE = '1';
-const { parse, blocksToChunks } = await import('kordoc');
+const { parse, blocksToChunks, blocksToMarkdown } = await import('kordoc');
 
 const DOWNLOAD_TIMEOUT_MS = 60_000;
 const PARSE_TIMEOUT_MS = 120_000;
@@ -43,6 +43,63 @@ function fileNameOf(res, url) {
 
 function countTables(blocks) {
     return (blocks ?? []).filter((b) => b.type === 'table').length;
+}
+
+// Images are not read (no OCR). Count them, so that a deadline inside an image is reported as unread and not as missing.
+const IMAGE_REF = /!\[[^\]]*\]\((image_\d+\.\w+)\)|<img\b[^>]*?\bsrc="(image_\d+\.\w+)"[^>]*>/g;
+const markImages = (text) => text.replace(IMAGE_REF, (_, a, b) => `[Image not read: ${a ?? b}]`);
+function countImages(blocks) {
+    let n = 0;
+    for (const b of blocks ?? []) {
+        if (b.type === 'image') n++;
+        n += countImages(b.children) + countImages(b.footnoteBlocks);
+        for (const cell of (b.table?.cells ?? []).flat()) {
+            n += cell.blocks?.length ? countImages(cell.blocks) : (cell.text?.match(IMAGE_REF)?.length ?? 0);
+        }
+    }
+    return n;
+}
+
+// kordoc writes a heading that spans several columns only above the first one. Repeat it above every column it covers.
+// Only for the heading rows: repeating amounts or long notes in the body would suggest values that are not there.
+function repeatMergedHeadings(block) {
+    const { cells, cols } = block.table;
+    const depth = Math.max(1, ...(cells[0] ?? []).map((c) => c.rowSpan ?? 1));
+    if (depth >= cells.length) return null;
+    let changed = false;
+    const rows = cells.map((row, r) => {
+        if (r >= depth) return row;
+        const out = row.map((c) => ({ ...c }));
+        for (let c = 0; c < out.length; c++) {
+            const span = out[c].colSpan ?? 1;
+            if (span < 2 || span >= cols || !out[c].text?.trim() || out[c].text.length > 60) continue;
+            for (let k = c + 1; k < Math.min(c + span, out.length); k++) out[k] = { ...out[c], colSpan: 1 };
+            out[c].colSpan = 1;
+            changed = true;
+        }
+        return out;
+    });
+    return changed ? { ...block, table: { ...block.table, cells: rows } } : null;
+}
+function withMergedHeadings(blocks, markdown, plain) {
+    const strip = (line) => (plain ? line.replace(/\*\*|<\/?u>/g, '') : line);
+    const lines = markdown.split('\n');
+    let from = 0;
+    const out = blocks.map((block) => {
+        const fixed = block.type === 'table' ? repeatMergedHeadings(block) : null;
+        if (!fixed) return block;
+        const [a, b] = [block, fixed].map((x) => blocksToMarkdown([x], { tableFormat: 'gfm' }).split('\n').map(strip));
+        if (a.length !== b.length) return block;
+        a.forEach((line, i) => {
+            if (line === b[i]) return;
+            const at = lines.indexOf(line, from);
+            if (at < 0) return;
+            lines[at] = b[i];
+            from = at + 1;
+        });
+        return fixed;
+    });
+    return { blocks: out, markdown: lines.join('\n') };
 }
 
 await Actor.init();
@@ -95,7 +152,14 @@ for (const [i, url] of urls.entries()) {
         row.fileType = result.fileType ?? null;
         if (!result.success) throw new Error(`${result.code ? `${result.code}: ` : ''}${result.error}`);
 
-        const md = (result.markdown ?? '').replace(/\n{3,}/g, '\n\n').trim();
+        const { blocks, markdown } = tableFormat === 'gfm'
+            ? withMergedHeadings(result.blocks ?? [], result.markdown ?? '', outputFormat === 'plain')
+            : { blocks: result.blocks ?? [], markdown: result.markdown ?? '' };
+        const unreadImageCount = countImages(blocks);
+        if (unreadImageCount && !markdown.replace(IMAGE_REF, '').trim()) {
+            throw new Error('ONLY_IMAGES: The document has no text, only images (a scan). Images are not read.');
+        }
+        const md = markImages(markdown).replace(/\n{3,}/g, '\n\n').trim();
         const meta = result.metadata ?? {};
         Object.assign(row, {
             success: true,
@@ -104,13 +168,14 @@ for (const [i, url] of urls.entries()) {
             createdAt: meta.createdAt || null,
             modifiedAt: meta.modifiedAt || null,
             pageCount: result.pageCount ?? meta.pageCount ?? null,
-            tableCount: countTables(result.blocks),
+            tableCount: countTables(blocks),
+            unreadImageCount,
             charCount: md.length,
             outline: (result.outline ?? []).map((o) => ({ level: o.level, text: o.text })),
         });
         if (outputFormat === 'chunks') {
-            row.chunks = blocksToChunks(result.blocks ?? [], { ...(tableFormat === 'gfm' ? { tableFormat: 'gfm' } : {}) })
-                .map((c) => ({ id: c.id, type: c.type, breadcrumb: c.breadcrumb, page: c.page ?? null, text: c.text }));
+            row.chunks = blocksToChunks(blocks, { ...(tableFormat === 'gfm' ? { tableFormat: 'gfm' } : {}) })
+                .map((c) => ({ id: c.id, type: c.type, breadcrumb: c.breadcrumb, page: c.page ?? null, text: markImages(c.text) }));
             row.chunkCount = row.chunks.length;
         } else {
             row.markdown = md;
@@ -126,7 +191,7 @@ for (const [i, url] of urls.entries()) {
             delete row.chunks;
             row.note = 'Output too large for one dataset item, download it from outputUrl.';
         }
-        row.warnings = [...new Set((result.warnings ?? []).map((w) => w.code))];
+        row.warnings = [...new Set([...(result.warnings ?? []).map((w) => w.code), ...(unreadImageCount ? ['IMAGE_NOT_READ'] : [])])];
         await Actor.pushData(row);
         try { await Actor.charge({ eventName: 'document-converted' }); } catch (e) { log.debug(`charge skipped: ${e.message}`); }
         seen[url] = row.contentHash;

@@ -36,6 +36,7 @@ One dataset item per URL:
   "fileType": "hwp",
   "pageCount": 1,
   "tableCount": 1,
+  "unreadImageCount": 0,
   "charCount": 176,
   "outline": [],
   "markdown": "2027년 공공데이터 개방 추진계획\n\nⅠ 개요 ...\n\n| 구분 | 금액(백만원) | 비고 |\n| --- | --- | --- |\n| 인건비 | 120 | 3명 |",
@@ -57,6 +58,8 @@ Example: 100 documents cost about $1.50.
 
 ## Notes
 
-- Text inside images is not read (OCR is off).
+- Text inside images is not read (OCR is off). It is reported, not dropped silently: `unreadImageCount` counts the images, `warnings` has `IMAGE_NOT_READ`, and `[Image not read: image_001.png]` marks the place in `markdown` and `chunks`. `plain` has no mark in the text.
+- A document that has only images, such as a scan, is listed with `success: false` and is not charged.
+- Merged cells: with `gfm`, cells merged over rows and headings merged over columns are repeated. Use `html` to keep the exact layout.
 - Parsing runs entirely inside the Actor; documents are not sent to any other service.
 - Parsing engine: [kordoc](https://github.com/chrisryugj/kordoc) (MIT).
